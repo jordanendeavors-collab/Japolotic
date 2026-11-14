@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jordan Family Emergency Plan</title>
+<style>
+:root{--bg:#f6f5f1;--card:#ffffff;--ink:#1f2328;--mute:#5c636d;--line:#e2dfd7;--acc:#b8322a;--acc2:#1f3a68;--ok:#2e8b57;--warn:#d98a00;--chip:#f0ede6;--mapbg:#fbfaf7}
+[data-theme=dark]{--bg:#121417;--card:#1b1e23;--ink:#e8e6e1;--mute:#a3a9b1;--line:#2c3138;--acc:#ff6b5e;--acc2:#8fb0ff;--ok:#59c48a;--warn:#ffb340;--chip:#252a31;--mapbg:#161a1f}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+h1,h2,h3{font-family:Georgia,Cambria,"Times New Roman",serif;line-height:1.2;margin:.2em 0 .4em}
+h1{font-size:1.9rem}h2{font-size:1.45rem;margin-top:0}h3{font-size:1.1rem;display:inline}
+a{color:var(--acc2)}
+.wrap{max-width:820px;margin:0 auto;padding:14px}
+.hero{background:linear-gradient(135deg,#1f3a68,#b8322a);color:#fff;border-radius:18px;padding:22px 18px;margin-bottom:14px}
+.hero p{margin:.4em 0}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.18);border-radius:99px;padding:2px 10px;font-size:.8rem;margin-bottom:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+details.card>summary{cursor:pointer;list-style:none}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary:after{content:"＋";float:right;color:var(--mute)}
+details[open].card>summary:after{content:"－"}
+.sm{font-size:.85rem;color:var(--mute)}
+.nowrap{white-space:nowrap}
+.rules{counter-reset:r;list-style:none;padding:0;margin:0}
+.rules li{counter-increment:r;padding:8px 0 8px 40px;position:relative;border-bottom:1px dashed var(--line)}
+.rules li:last-child{border:0}
+.rules li:before{content:counter(r);position:absolute;left:0;top:7px;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;text-align:center;font-weight:700;line-height:28px}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+.pin{display:inline-block;width:22px;height:22px;border-radius:50%;color:#fff;font-size:.75rem;text-align:center;line-height:22px;font-weight:700}
+.mlink{font-size:.78rem}
+.map{width:100%;max-width:420px;display:block;margin:6px auto}
+.mapbg{fill:var(--mapbg);stroke:var(--line)}
+.ring{fill:none;stroke:var(--mute);stroke-opacity:.35;stroke-dasharray:4 4}
+.ringlab{font-size:10px;fill:var(--mute)}
+.esc{stroke:#2e8b57;stroke-width:3;stroke-opacity:.75}
+.ptnum{font-size:10px;font-weight:700;fill:var(--ink)}
+.homedot{fill:var(--acc);stroke:#fff;stroke-width:2}
+.homelab{font-size:10px;font-weight:700;fill:var(--acc)}
+.north{font-size:12px;font-weight:700;fill:var(--mute)}
+.northarr{fill:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;color:var(--mute);justify-content:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:middle}
+.legend i.tri{border-radius:0;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:10px solid #d98a00;background:none}
+.legend i.escl{border-radius:0;height:3px;width:16px;background:#2e8b57}
+.callout{border-left:5px solid var(--warn);background:var(--chip);padding:10px 12px;border-radius:8px;margin:10px 0}
+.callout.red{border-color:var(--acc)}
+.callout.green{border-color:var(--ok)}
+.grid2{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:640px){.grid2{grid-template-columns:1fr 1fr}}
+.chip{display:inline-block;background:var(--chip);border-radius:8px;padding:2px 8px;margin:2px 2px;font-size:.85rem}
+.big{font-size:1.15rem;font-weight:700}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+nav.toc a{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px 11px;text-decoration:none;color:var(--ink);font-size:.88rem}
+.ck{list-style:none;padding:0;margin:8px 0 0}
+.ck li{padding:6px 0;border-bottom:1px dashed var(--line)}
+.ck input{transform:scale(1.25);margin-right:8px;accent-color:var(--ok)}
+.ck input:checked+span{text-decoration:line-through;color:var(--mute)}
+.calc{display:none}
+.js .calc{display:block}
+.js .nojs{display:none}
+.ctrl{margin:10px 0}
+.ctrl label{display:block;font-weight:600;margin-bottom:4px}
+input[type=range]{width:100%}
+.num{display:flex;gap:8px;flex-wrap:wrap}
+.num div{flex:1;min-width:90px}
+.num input,.fill input,.fill textarea{width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:1rem}
+.out{columns:1}
+@media(min-width:640px){.out{columns:2}}
+.out .grp{break-inside:avoid;margin-bottom:10px}
+.out .grp h4{margin:.2em 0;font-size:.95rem;color:var(--acc)}
+.out .row{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:3px 0;font-size:.92rem}
+.out .row b{white-space:nowrap;margin-left:8px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button,.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 12px;font-size:.9rem}
+.seg button.on{background:var(--acc2);color:#fff;border-color:var(--acc2)}
+.themebtn{position:fixed;right:12px;bottom:12px;z-index:9;border-radius:99px;padding:10px 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.15);display:none}
+.js .themebtn{display:block}
+.fill .f{margin:8px 0}
+.fill label{font-size:.85rem;color:var(--mute)}
+.meter{display:flex;align-items:center;gap:8px;margin:5px 0}
+.meter .bar{flex:1;height:10px;border-radius:99px;background:var(--chip);overflow:hidden}
+.meter .bar span{display:block;height:100%;background:linear-gradient(90deg,var(--ok),var(--warn),var(--acc))}
+.meter .lab{width:150px;font-size:.88rem}
+footer{color:var(--mute);font-size:.8rem;text-align:center;padding:20px 0 70px}
+@media print{.themebtn,nav.toc{display:none}.card{break-inside:avoid}body{background:#fff}}
+</style></head>
+<body>
+<div class="wrap">
+<header class="hero">
+<span class="tag">JORDAN FAMILY · OFFLINE EDITION · NOV 2026</span>
+<h1>The Jordan Family Guide to the Mildly Apocalyptic</h1>
+<p>Hi. It's Wayne. No, I haven't joined a bunker cult, bought a tactical llama, or started talking about "the grid" at Thanksgiving. (Okay, maybe a little about the grid.)</p>
+<p>Here's the deal. We're spread across three states. If the power, phones, or internet go down, nobody's Googling anything. So this page lives <b>on your phone, offline, forever</b>. It covers what's near you, where to hide, how to get out, what to stock, and how we find each other.</p>
+<p>Laugh at it now. Read it once. Save it. That's all I ask. ❤️</p>
+</header>
+
+<nav class="toc"><a href="#first">Start here</a><a href="#save">Save it</a><a href="#comms">Comms</a><a href="#pa">PA</a><a href="#md">MD</a><a href="#az">AZ</a><a href="#shelter">It's happening</a><a href="#calc">Supplies</a><a href="#lists">Checklists</a><a href="#numbers">Numbers</a><a href="#fill">Fill-in</a></nav>
+
+<section id="first" class="card">
+<h2>🚨 If you read nothing else</h2>
+<ol class="rules">
+<li><b>Most emergencies = stay home.</b> Leave only when officials say so, or your house isn't safe.</li>
+<li><b>Get inside, stay inside, stay tuned.</b> Battery or crank radio on, phone on low power.</li>
+<li><b>Text the hub.</b> East Coast hit? Text Wayne. AZ hit? Text Dad. Check in at 7 PM Eastern.</li>
+<li><b>Water first, food second, everything else third.</b></li>
+<li><b>Generators, grills, and camp stoves go OUTSIDE.</b> Carbon monoxide kills more people after storms than the storms do.</li>
+</ol>
+</section>
+
+
+<section id="save" class="card">
+<h2>📲 Save this to your phone (do it now, takes 60 seconds)</h2>
+<div class="grid2">
+<div><h3>iPhone</h3><ol>
+<li>Tap the file in the text or email.</li>
+<li>Tap the <b>Share</b> button (square with an arrow), then <b>Save to Files</b>, then <b>On My iPhone</b>.</li>
+<li>To open it later: <b>Files</b> app, then On My iPhone, then tap it. It works in airplane mode.</li>
+<li>Backup: in the share sheet tap <b>Print</b>, pinch out on the preview, then Share, then <b>Save to Files</b> as a PDF.</li></ol>
+<p class="sm">iPhone's preview may not run the calculator or keep your checkmarks. The "no-calculator" tables are there for that.</p></div>
+<div><h3>Android</h3><ol>
+<li>Tap the file, then <b>Download</b>.</li>
+<li>Open the <b>Files</b> app, go to Downloads, and tap it. Choose <b>Chrome</b>.</li>
+<li>Everything works offline, including the calculator and checkmarks.</li>
+<li>Optional: in Chrome, tap ⋮, then <b>Download</b> or <b>Add to Home screen</b>.</li></ol></div>
+</div>
+<div class="callout green"><b>Also do these:</b> screenshot your house's section into Photos (screenshots always work). Download Google Maps <b>offline areas</b>: Google Maps, then your profile picture, then <b>Offline maps</b>, then Select your own map, and drag it over your home and your escape route. And <b>print one copy for the fridge</b>.</div>
+</section>
+
+
+<section id="odds" class="card">
+<h2>🎲 The Threat-o-Meter (what actually happens)</h2>
+<p class="sm">Hollywood wants you worried about zombies. Statistics want you to have flashlights.</p>
+<div class="meter"><div class="lab">Multi-day power outage</div><div class="bar"><span style="width:92%"></span></div></div><div class="meter"><div class="lab">Severe storm / tornado warning</div><div class="bar"><span style="width:85%"></span></div></div><div class="meter"><div class="lab">Extreme heat (AZ) / ice storm (PA, MD)</div><div class="bar"><span style="width:80%"></span></div></div><div class="meter"><div class="lab">Flood or washed-out roads</div><div class="bar"><span style="width:60%"></span></div></div><div class="meter"><div class="lab">Cell network down</div><div class="bar"><span style="width:45%"></span></div></div><div class="meter"><div class="lab">Hazmat spill / train wreck</div><div class="bar"><span style="width:25%"></span></div></div><div class="meter"><div class="lab">Nuclear plant incident</div><div class="bar"><span style="width:6%"></span></div></div><div class="meter"><div class="lab">Actual war / 'the big one'</div><div class="bar"><span style="width:3%"></span></div></div><div class="meter"><div class="lab">Zombies</div><div class="bar"><span style="width:0.5%"></span></div></div>
+<p class="sm">Prep for the top of the list, and you're about 90% ready for the bottom.</p>
+</section>
+
+
+<section id="comms" class="card">
+<h2>📡 How we find each other when the phones go out</h2>
+<ol class="rules">
+<li><b>Text, don't call.</b> Texts get through when calls won't. Keep them short: "OK, home, all 4 safe."</li>
+<li><b>Out-of-area hub:</b> whoever is <i>not</i> in the disaster becomes the hub. If the East Coast is hit, check in with <b>Wayne (AZ)</b>. If Arizona is hit, check in with <b>Dad (MD)</b>. Everyone texts the hub, and the hub texts everyone.</li>
+<li><b>Daily check-in time: 7:00 PM Eastern</b> (Arizona: 5 PM in winter, 4 PM in summer, since AZ doesn't do daylight saving). Even if you have nothing new to say, send "still OK."</li>
+<li><b>Code word</b> for "this is real, follow the plan, no debate": write it in the Fill-In section and say it out loud to everyone once.</li>
+<li><b>Phones:</b> turn on Emergency Alerts, keep the phone above 50%, and use Low Power Mode. Turn off what you don't need. <b>Your phone can also text by satellite</b> on newer iPhones and many Androids. Find it in Settings now, not during the disaster.</li>
+</ol>
+
+<h3>Radio plan</h3>
+<p class="sm">Listening needs no license. Talking on GMRS needs a cheap license (one per family, no test). Talking on ham bands needs a ham license.</p>
+<table><thead><tr><th>What</th><th>Where to tune</th></tr></thead><tbody><tr><td>Family walkie-talkies (FRS/GMRS), main</td><td><b>Channel 3 (462.6125), no privacy code</b></td></tr><tr><td>Family walkie-talkies, backup / travelers</td><td><b>Channel 20 (462.675)</b></td></tr><tr><td>CB radio</td><td><b>Ch 9 emergency · Ch 19 highway / truckers</b></td></tr><tr><td>Wayne's HF watch (listen with an SSB shortwave radio)</td><td><b>7.185 MHz LSB at 7 PM ET · night backup 3.888 LSB · day backup 14.240 USB</b></td></tr><tr><td>Disaster ham nets (listen)</td><td><b>Hurricane Watch 14.325 / 7.268 · SATERN 14.265 / 7.265</b></td></tr><tr><td>Air Force HF (HFGCS), listen only</td><td><b>8.992 & 11.175 MHz USB</b></td></tr><tr><td>Time check (radio's working?)</td><td><b>WWV 5, 10, 15 MHz</b></td></tr></tbody></table>
+<div class="callout"><b>Best $60–90 you'll spend:</b> a shortwave radio <b>with SSB</b> for each house. Then you can hear Wayne from 2,000 miles away with no cell towers, no internet, and no license. Add a hand-crank NOAA weather radio, and you'll hear the news even if the power and phones are both down.</div>
+</section>
+
+
+<section id="pa" class="card">
+<h2>🏡 Chester County, PA</h2>
+<p class="sm">For: West Chester &amp; Downingtown / Thorndale</p>
+<svg viewBox="0 0 340 340" class="map" role="img" aria-label="Distance map for Chester County, PA">
+<rect x="0" y="0" width="340" height="340" rx="14" class="mapbg"/>
+<circle cx="170.0" cy="170.0" r="30.4" class="ring"/>
+<text x="174.0" y="196.4" class="ringlab">10 mi</text>
+<circle cx="170.0" cy="170.0" r="76.0" class="ring"/>
+<text x="174.0" y="242.0" class="ringlab">25 mi</text>
+<circle cx="170.0" cy="170.0" r="152.0" class="ring"/>
+<text x="174.0" y="318.0" class="ringlab">50 mi</text>
+<line x1="170.0" y1="170.0" x2="30.2" y2="170.0" class="esc" marker-end="url(#arrpa)"/>
+<line x1="170.0" y1="170.0" x2="55.4" y2="89.8" class="esc" marker-end="url(#arrpa)"/>
+<defs><marker id="arrpa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2e8b57"/></marker></defs>
+<path d="M184.1,112.1 L190.1,123.1 L178.1,123.1 z" fill="#d98a00" stroke="#fff" stroke-width="1"/>
+<path d="M74.1,209.5 L80.1,220.5 L68.1,220.5 z" fill="#d98a00" stroke="#fff" stroke-width="1"/>
+<path d="M192.5,271.9 L198.5,282.9 L186.5,282.9 z" fill="#d98a00" stroke="#fff" stroke-width="1"/>
+<circle cx="181.2" cy="232.8" r="5" fill="#2c4a8a" stroke="#fff" stroke-width="1.2"/>
+<circle cx="250.6" cy="187.6" r="5" fill="#2c4a8a" stroke="#fff" stroke-width="1.2"/>
+<circle cx="254.5" cy="123.1" r="5" fill="#2c4a8a" stroke="#fff" stroke-width="1.2"/>
+<circle cx="96.2" cy="277.1" r="5" fill="#2c4a8a" stroke="#fff" stroke-width="1.2"/>
+<circle cx="318.8" cy="162.1" r="5" fill="#2c4a8a" stroke="#fff" stroke-width="1.2"/>
+<circle cx="198.0" cy="316.3" r="5" fill="#2c4a8a" stroke="#fff" stroke-width="1.2"/>
+<circle cx="46.2" cy="87.1" r="5" fill="#2c4a8a" stroke="#fff" stroke-width="1.2"/>
+<circle cx="252.1" cy="174.9" r="5" fill="#7a7f87" stroke="#fff" stroke-width="1.2"/>
+<circle cx="28.4" cy="123.7" r="5" fill="#7a7f87" stroke="#fff" stroke-width="1.2"/>
+<text x="184.1" y="109.1" class="ptnum" text-anchor="middle">1</text>
+<text x="74.1" y="206.5" class="ptnum" text-anchor="middle">2</text>
+<text x="192.5" y="268.9" class="ptnum" text-anchor="middle">3</text>
+<text x="181.2" y="223.8" class="ptnum" text-anchor="middle">4</text>
+<text x="250.6" y="204.6" class="ptnum" text-anchor="middle">5</text>
+<text x="254.5" y="114.1" class="ptnum" text-anchor="middle">6</text>
+<text x="96.2" y="268.1" class="ptnum" text-anchor="middle">7</text>
+<text x="318.8" y="153.1" class="ptnum" text-anchor="middle">8↗</text>
+<text x="198.0" y="307.3" class="ptnum" text-anchor="middle">9↗</text>
+<text x="46.2" y="78.1" class="ptnum" text-anchor="middle">10↗</text>
+<text x="252.1" y="165.9" class="ptnum" text-anchor="middle">11</text>
+<text x="28.4" y="114.7" class="ptnum" text-anchor="middle">12↗</text>
+<circle cx="170.0" cy="170.0" r="7" class="homedot"/><text x="170.0" y="190.0" text-anchor="middle" class="homelab">HOME</text>
+<text x="318" y="26" class="north">N</text><path d="M322,32 l-5,12 l5,-3 l5,3 z" class="northarr"/>
+</svg>
+<div class="legend"><span><i style="background:#2c4a8a"></i>Military</span><span><i class="tri"></i>Nuclear</span><span><i style="background:#b23a48"></i>Other hazard</span><span><i style="background:#7a7f87"></i>City</span><span><i class="escl"></i>Way out</span></div><p class="sm">Straight-line miles, not driving miles. A ↗ means it's past the outer ring. Green arrows: <b>W</b>: US-30 / Turnpike west to Lancaster, then the mountains · <b>NW</b>: US-322 to Harrisburg, then Tuscarora / Rothrock forest</p>
+<details><summary class="big">What's nearby (tap)</summary><table class="pts"><thead><tr><th>#</th><th>What &amp; why it matters</th><th>Distance</th></tr></thead><tbody><tr><td><span class="pin" style="background:#d98a00">1</span></td><td><b>Limerick nuclear plant</b><div class="sm">Nuclear plant · Outside its 10-mile zone, but inside the 50-mile food/water watch zone. If it ever has a problem, go WEST or SOUTH-WEST.</div><a class="mlink" href="https://maps.google.com/?q=40.224,-75.587">map (online)</a></td><td class="nowrap"><span class="sm">West Chester:</span> 18 mi N<br><span class="sm">Thorndale:</span> 18 mi NNE</td></tr><tr><td><span class="pin" style="background:#d98a00">2</span></td><td><b>Peach Bottom nuclear plant</b><div class="sm">Nuclear plant · Lancaster/York County line. If this one has a problem, go NORTH-EAST.</div><a class="mlink" href="https://maps.google.com/?q=39.759,-76.269">map (online)</a></td><td class="nowrap"><span class="sm">West Chester:</span> 38 mi WSW<br><span class="sm">Thorndale:</span> 32 mi WSW</td></tr><tr><td><span class="pin" style="background:#d98a00">3</span></td><td><b>Salem / Hope Creek nuclear (NJ)</b><div class="sm">Nuclear plant · Across the Delaware. If this one has a problem, go NORTH.</div><a class="mlink" href="https://maps.google.com/?q=39.463,-75.536">map (online)</a></td><td class="nowrap"><span class="sm">West Chester:</span> 35 mi S<br><span class="sm">Thorndale:</span> 38 mi SSE</td></tr><tr><td><span class="pin" style="background:#2c4a8a">4</span></td><td><b>New Castle Air Guard Base (DE)</b><div class="sm">Military · 166th Airlift Wing at Wilmington airport. Closest military air base to you.</div><a class="mlink" href="https://maps.google.com/?q=39.678,-75.606">map (online)</a></td><td class="nowrap"><span class="sm">West Chester:</span> 20 mi S<br><span class="sm">Thorndale:</span> 23 mi SSE</td></tr><tr><td><span class="pin" style="background:#2c4a8a">5</span></td><td><b>Navy Yard / NSA Philadelphia</b><div class="sm">Military · Navy offices and shipyard in South Philly. Philly itself is the big thing to stay away from.</div><a class="mlink" href="https://maps.google.com/?q=39.892,-75.175">map (online)</a></td><td class="nowrap"><span class="sm">West Chester:</span> 23 mi ESE<br><span class="sm">Thorndale:</span> 31 mi ESE</td></tr><tr><td><span class="pin" style="background:#2c4a8a">6</span></td><td><b>Horsham Air Guard Station</b><div class="sm">Military · Old Willow Grove air station. Guard and drone units.</div><a class="mlink" href="https://maps.google.com/?q=40.199,-75.148">map (online)</a></td><td class="nowrap"><span class="sm">West Chester:</span> 29 mi NE<br><span class="sm">Thorndale:</span> 35 mi ENE</td></tr><tr><td><span class="pin" style="background:#2c4a8a">7</span></td><td><b>Aberdeen Proving Ground (MD)</b><div class="sm">Military · Big Army test and research base.</div><a class="mlink" href="https://maps.google.com/?q=39.466,-76.13">map (online)</a></td><td class="nowrap"><span class="sm">West Chester:</span> 44 mi SW<br><span class="sm">Thorndale:</span> 42 mi SSW</td></tr><tr><td><span class="pin" style="background:#2c4a8a">8</span></td><td><b>Joint Base McGuire-Dix-Lakehurst (NJ)</b><div class="sm">Military · Huge Air Force/Army base. A major strategic site.</div><a class="mlink" href="https://maps.google.com/?q=40.016,-74.592">map (online)</a></td><td class="nowrap"><span class="sm">West Chester:</span> 54 mi E<br><span class="sm">Thorndale:</span> 61 mi E</td></tr><tr><td><span class="pin" style="background:#2c4a8a">9</span></td><td><b>Dover Air Force Base (DE)</b><div class="sm">Military · Big cargo jets.</div><a class="mlink" href="https://maps.google.com/?q=39.13,-75.466">map (online)</a></td><td class="nowrap"><span class="sm">West Chester:</span> 58 mi S<br><span class="sm">Thorndale:</span> 61 mi SSE</td></tr><tr><td><span class="pin" style="background:#2c4a8a">10</span></td><td><b>Fort Indiantown Gap</b><div class="sm">Military · PA National Guard HQ, on the way to the mountains. Where the Guard stages during state disasters.</div><a class="mlink" href="https://maps.google.com/?q=40.437,-76.585">map (online)</a></td><td class="nowrap"><span class="sm">West Chester:</span> 61 mi WNW<br><span class="sm">Thorndale:</span> 54 mi NW</td></tr><tr><td><span class="pin" style="background:#7a7f87">11</span></td><td><b>Philadelphia</b><div class="sm">City / town · Biggest city in the area. Don't drive toward it in an emergency.</div><a class="mlink" href="https://maps.google.com/?q=39.9526,-75.1652">map (online)</a></td><td class="nowrap"><span class="sm">West Chester:</span> 23 mi E<br><span class="sm">Thorndale:</span> 31 mi E</td></tr><tr><td><span class="pin" style="background:#7a7f87">12</span></td><td><b>Harrisburg</b><div class="sm">City / town · State capital, gateway to the ridges.</div><a class="mlink" href="https://maps.google.com/?q=40.2732,-76.8867">map (online)</a></td><td class="nowrap"><span class="sm">West Chester:</span> 71 mi WNW<br><span class="sm">Thorndale:</span> 63 mi WNW</td></tr></tbody></table></details>
+
+<div class="callout green"><b>The good news:</b> both houses are outside the 10-mile zone of all three nuclear plants (Limerick, Peach Bottom, Salem). Your main risks are boring ones: severe storms, flooding, ice storms, long power outages.</div>
+
+<h3>Where to shelter</h3>
+<ul>
+<li><b>Tornado / severe storm:</b> basement, interior wall, under the stairs or a sturdy table. No basement: smallest interior room on the lowest floor. Southeast PA gets tornado warnings most years (remember Ida, 2021).</li>
+<li><b>Fallout / "the big one":</b> <b>your basement IS the bomb shelter.</b> Go to the corner farthest from windows, with as much dirt and concrete around you as possible. Stay put at least 24 hours unless officials say otherwise.</li>
+<li><b>If you're out:</b> get into the middle of a big brick or concrete building, or an underground parking garage. Cars are terrible shelters.</li>
+<li><b>Chemical spill / train or truck wreck:</b> go inside, shut the HVAC off, pick an interior room, and tape plastic over its vents and doors.</li>
+</ul>
+
+<h3>Getting out of Dodge</h3>
+<ul>
+<li><b>Never toward Philly.</b> Head <b>west on US-30 or the PA Turnpike</b> toward Lancaster, or <b>north-west on US-322</b> toward Harrisburg and the ridge country (Tuscarora, Rothrock, Michaux state forests).</li>
+<li>Pick the direction by the problem: <b>Limerick → go W/SW. Peach Bottom → go NE. Salem (NJ) → go N.</b> Go across the wind, never downwind.</li>
+<li>Sisters, pick <b>one rally point</b> both houses can reach without the highway (a church, a relative, a park). Write it in the Fill-In section.</li>
+<li>Save a <b>Google Maps offline area</b> that covers Chester County out to Harrisburg (instructions below).</li>
+</ul>
+
+<h3>Radio &amp; alerts</h3>
+<table><thead><tr><th>What</th><th>Where to tune</th></tr></thead><tbody><tr><td>NOAA Weather Radio (Chester Co.)</td><td><b>162.425 MHz (Hibernia Park) · backup 162.475 (Philly)</b></td></tr><tr><td>News / emergency AM</td><td><b>KYW 1060 AM (all-news, Philly)</b></td></tr><tr><td>Public radio</td><td><b>WHYY 90.9 FM</b></td></tr><tr><td>Text / email alerts</td><td><b>Sign up: readychesco.org</b></td></tr><tr><td>Free KI (iodine) pills</td><td><b>chesco.org/ki (only if within 10 mi of a plant)</b></td></tr></tbody></table>
+
+<h3>Local numbers</h3>
+<table><tbody><tr><td>PECO: outage, gas leak, downed wire</td><td class="nowrap"><a href="tel:18008414141"><b>1-800-841-4141</b></a></td></tr><tr><td>PA road conditions</td><td class="nowrap"><a href="tel:511"><b>511</b></a></td></tr><tr><td>Chester County Health Dept (KI)</td><td><b>chesco.org/ki</b></td></tr></tbody></table>
+</section>
+
+
+<section id="md" class="card">
+<h2>🦀 California, MD (St. Mary's County)</h2>
+<p class="sm">For: Dad &amp; Marilyn</p>
+<svg viewBox="0 0 340 340" class="map" role="img" aria-label="Distance map for California, MD (St. Mary's County)">
+<rect x="0" y="0" width="340" height="340" rx="14" class="mapbg"/>
+<circle cx="170.0" cy="170.0" r="30.4" class="ring"/>
+<text x="174.0" y="196.4" class="ringlab">10 mi</text>
+<circle cx="170.0" cy="170.0" r="76.0" class="ring"/>
+<text x="174.0" y="242.0" class="ringlab">25 mi</text>
+<circle cx="170.0" cy="170.0" r="152.0" class="ring"/>
+<text x="174.0" y="318.0" class="ringlab">50 mi</text>
+<line x1="170.0" y1="170.0" x2="100.1" y2="48.9" class="esc" marker-end="url(#arrmd)"/>
+<line x1="170.0" y1="170.0" x2="38.6" y2="217.8" class="esc" marker-end="url(#arrmd)"/>
+<defs><marker id="arrmd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2e8b57"/></marker></defs>
+<path d="M180.8,135.9 L186.8,146.9 L174.8,146.9 z" fill="#d98a00" stroke="#fff" stroke-width="1"/>
+<circle cx="189.3" cy="149.1" r="5" fill="#b23a48" stroke="#fff" stroke-width="1.2"/>
+<circle cx="185.7" cy="173.0" r="5" fill="#2c4a8a" stroke="#fff" stroke-width="1.2"/>
+<circle cx="183.1" cy="202.6" r="5" fill="#2c4a8a" stroke="#fff" stroke-width="1.2"/>
+<circle cx="82.3" cy="163.5" r="5" fill="#2c4a8a" stroke="#fff" stroke-width="1.2"/>
+<circle cx="61.2" cy="108.8" r="5" fill="#2c4a8a" stroke="#fff" stroke-width="1.2"/>
+<circle cx="38.9" cy="122.9" r="5" fill="#2c4a8a" stroke="#fff" stroke-width="1.2"/>
+<circle cx="111.2" cy="62.6" r="5" fill="#2c4a8a" stroke="#fff" stroke-width="1.2"/>
+<circle cx="83.5" cy="42.3" r="5" fill="#7a7f87" stroke="#fff" stroke-width="1.2"/>
+<circle cx="148.9" cy="171.9" r="5" fill="#7a7f87" stroke="#fff" stroke-width="1.2"/>
+<text x="180.8" y="132.9" class="ptnum" text-anchor="middle">1</text>
+<text x="200.3" y="153.1" class="ptnum" text-anchor="middle">2</text>
+<text x="196.7" y="177.0" class="ptnum" text-anchor="middle">3</text>
+<text x="183.1" y="219.6" class="ptnum" text-anchor="middle">4</text>
+<text x="82.3" y="154.5" class="ptnum" text-anchor="middle">5</text>
+<text x="61.2" y="99.8" class="ptnum" text-anchor="middle">6</text>
+<text x="38.9" y="113.9" class="ptnum" text-anchor="middle">7</text>
+<text x="111.2" y="53.6" class="ptnum" text-anchor="middle">8</text>
+<text x="83.5" y="33.3" class="ptnum" text-anchor="middle">9</text>
+<text x="148.9" y="162.9" class="ptnum" text-anchor="middle">10</text>
+<circle cx="170.0" cy="170.0" r="7" class="homedot"/><text x="170.0" y="190.0" text-anchor="middle" class="homelab">HOME</text>
+<text x="318" y="26" class="north">N</text><path d="M322,32 l-5,12 l5,-3 l5,3 z" class="northarr"/>
+</svg>
+<div class="legend"><span><i style="background:#2c4a8a"></i>Military</span><span><i class="tri"></i>Nuclear</span><span><i style="background:#b23a48"></i>Other hazard</span><span><i style="background:#7a7f87"></i>City</span><span><i class="escl"></i>Way out</span></div><p class="sm">Straight-line miles, not driving miles. A ↗ means it's past the outer ring. Green arrows: <b>N</b>: MD-235 / MD-5 north to US-301 (main way off the peninsula) · <b>SW</b>: US-301 south over the Potomac bridge into Virginia</p>
+<details><summary class="big">What's nearby (tap)</summary><table class="pts"><thead><tr><th>#</th><th>What &amp; why it matters</th><th>Distance</th></tr></thead><tbody><tr><td><span class="pin" style="background:#d98a00">1</span></td><td><b>Calvert Cliffs nuclear plant</b><div class="sm">Nuclear plant · California (20619) is INSIDE its 10-mile emergency planning zone. Free KI pills from the county health department. Know your zone (6 or 7).</div><a class="mlink" href="https://maps.google.com/?q=38.434,-76.442">map (online)</a></td><td class="nowrap">10 mi NNE</td></tr><tr><td><span class="pin" style="background:#b23a48">2</span></td><td><b>Cove Point LNG terminal</b><div class="sm">Other hazard · Natural-gas export terminal in Lusby. If there's ever an incident, shelter inside or head north-west.</div><a class="mlink" href="https://maps.google.com/?q=38.4,-76.39">map (online)</a></td><td class="nowrap">9 mi NE</td></tr><tr><td><span class="pin" style="background:#2c4a8a">3</span></td><td><b>NAS Patuxent River</b><div class="sm">Military · Right next door. Major Navy air test center. Also a resource: Navy medical and emergency services are close by.</div><a class="mlink" href="https://maps.google.com/?q=38.286,-76.412">map (online)</a></td><td class="nowrap">5 mi E</td></tr><tr><td><span class="pin" style="background:#2c4a8a">4</span></td><td><b>Webster Field (St. Inigoes)</b><div class="sm">Military · Pax River's outlying airfield, down the peninsula.</div><a class="mlink" href="https://maps.google.com/?q=38.145,-76.428">map (online)</a></td><td class="nowrap">12 mi SSE</td></tr><tr><td><span class="pin" style="background:#2c4a8a">5</span></td><td><b>NSF Dahlgren (VA)</b><div class="sm">Military · Navy weapons research, across the Potomac.</div><a class="mlink" href="https://maps.google.com/?q=38.33,-77.04">map (online)</a></td><td class="nowrap">29 mi W</td></tr><tr><td><span class="pin" style="background:#2c4a8a">6</span></td><td><b>NSF Indian Head</b><div class="sm">Military · Navy energetics (explosives) research.</div><a class="mlink" href="https://maps.google.com/?q=38.59,-77.17">map (online)</a></td><td class="nowrap">41 mi WNW</td></tr><tr><td><span class="pin" style="background:#2c4a8a">7</span></td><td><b>Marine Corps Base Quantico (VA)</b><div class="sm">Military · Large Marine Corps base.</div><a class="mlink" href="https://maps.google.com/?q=38.522,-77.305">map (online)</a></td><td class="nowrap">46 mi WNW</td></tr><tr><td><span class="pin" style="background:#2c4a8a">8</span></td><td><b>Joint Base Andrews</b><div class="sm">Military · Home of Air Force One. Part of the DC target area. Treat all of DC as a 'don't go' zone.</div><a class="mlink" href="https://maps.google.com/?q=38.811,-76.867">map (online)</a></td><td class="nowrap">40 mi NNW</td></tr><tr><td><span class="pin" style="background:#7a7f87">9</span></td><td><b>Washington, DC</b><div class="sm">City / town · Don't evacuate toward DC.</div><a class="mlink" href="https://maps.google.com/?q=38.9072,-77.0369">map (online)</a></td><td class="nowrap">51 mi NW</td></tr><tr><td><span class="pin" style="background:#7a7f87">10</span></td><td><b>Leonardtown</b><div class="sm">City / town · County seat. Health department, emergency services, reception center.</div><a class="mlink" href="https://maps.google.com/?q=38.2912,-76.6355">map (online)</a></td><td class="nowrap">7 mi W</td></tr></tbody></table></details>
+
+<div class="callout red"><b>Dad, read this one twice:</b> California, MD is <b>inside the 10-mile emergency zone for Calvert Cliffs nuclear plant</b>, and Pax River is next door. Three things to do this month:
+<ol><li>Get your free <b>potassium iodide (KI) pills</b> from the St. Mary's County Health Department (<b>smchd.org/ki</b>). Only take them when officials tell you to.</li>
+<li>Look up which <b>evacuation zone</b> you're in (6 or 7) on the county's emergency page and write it below.</li>
+<li>Learn the <b>siren sound</b>. A steady siren means "turn on the radio," not "run." The county tests them a few times a year.</li></ol></div>
+
+<h3>Where to shelter</h3>
+<ul>
+<li><b>Nuclear plant alert:</b> usually the order is <b>shelter in place first</b>. Get inside, close the windows, shut off the HVAC, and listen to the radio. Only leave if they call your zone. The reception center is in Leonardtown.</li>
+<li><b>Fallout / "the big one":</b> basement if you have one. If not, the center of the house, away from windows, with as much stuff between you and the outside as you can get (pile up furniture, books, filled water jugs). Stay in 24+ hours.</li>
+<li><b>Tornado:</b> southern Maryland is real tornado country (La Plata, 2002, was an F4). Use the lowest floor, an interior room, no windows.</li>
+<li><b>Hurricane / nor'easter:</b> the bigger risks are long power outages, downed trees, and storm surge near the water. If they call an evacuation, go early.</li>
+</ul>
+
+<h3>The big-property advantage (and its weak spot)</h3>
+<ul>
+<li><b>Well water?</b> When the power goes out, the pump stops and so does your water. Get a generator hookup with a transfer switch (by an electrician), or a hand pump for the well, and store water anyway.</li>
+<li><b>Propane tank:</b> keep it above 50% from October to April. Run the generator <b>outside, 20 feet from the house</b>, never in the garage.</li>
+<li>Chainsaw, fuel, and a tarp. After storms, the roads off the peninsula fill up with fallen trees.</li>
+<li>Honestly, with land, water, and fuel, <b>staying put beats running</b> for almost everything except a plant evacuation order.</li>
+</ul>
+
+<h3>Getting out (if they call it)</h3>
+<ul>
+<li>You're on a peninsula, so there are only a few ways out: <b>MD-235 / MD-5 north to US-301</b>, or <b>US-301 south over the Potomac bridge into Virginia</b>.</li>
+<li>For a <b>plant problem, don't take Rt 4 over the Thomas Johnson Bridge</b>. That road heads straight toward Calvert Cliffs.</li>
+<li>Don't go toward DC. Family rally point: write one in the Fill-In section (a friend's place west of 301 works).</li>
+</ul>
+
+<h3>Radio &amp; alerts (the county's own list)</h3>
+<table><thead><tr><th>What</th><th>Where to tune</th></tr></thead><tbody><tr><td>AM (works at night, long range)</td><td><b>WPTX 1690 AM</b></td></tr><tr><td>FM local</td><td><b>WSMD 98.3 · WKIK 102.9 · WRAR 105.5 · WPTX 100.7 · WGRQ 95.9</b></td></tr><tr><td>DC news (regional)</td><td><b>WTOP 103.5 FM</b></td></tr><tr><td>NOAA Weather Radio</td><td><b>Scan all 7. Try 162.400 (Baltimore) & 162.550 (Manassas, VA) first</b></td></tr><tr><td>Marine VHF (near the water)</td><td><b>Ch 16 (156.800 MHz), Coast Guard distress, listen only</b></td></tr><tr><td>County TV</td><td><b>Cable Channel 95</b></td></tr></tbody></table>
+
+<h3>Local numbers</h3>
+<table><tbody><tr><td>St. Mary's Emergency Info Hotline (during emergencies)</td><td class="nowrap"><a href="tel:3014754911"><b>301-475-4911</b></a></td></tr><tr><td>St. Mary's Emergency Management</td><td class="nowrap"><a href="tel:3014758016"><b>301-475-8016</b></a></td></tr><tr><td>St. Mary's County Health Dept</td><td class="nowrap"><a href="tel:3014754330"><b>301-475-4330</b></a></td></tr><tr><td>SMECO outage</td><td class="nowrap"><a href="tel:18777476326"><b>1-877-747-6326</b></a></td></tr><tr><td>SMECO downed line / tree on wire</td><td class="nowrap"><a href="tel:18884403311"><b>1-888-440-3311</b></a></td></tr><tr><td>MD road conditions</td><td class="nowrap"><a href="tel:511"><b>511</b></a></td></tr></tbody></table>
+</section>
+
+
+<section id="az" class="card">
+<h2>🌵 Gilbert, AZ</h2>
+<p class="sm">For: Wayne's crew</p>
+<svg viewBox="0 0 340 340" class="map" role="img" aria-label="Distance map for Gilbert, AZ">
+<rect x="0" y="0" width="340" height="340" rx="14" class="mapbg"/>
+<circle cx="170.0" cy="170.0" r="38.0" class="ring"/>
+<text x="174.0" y="204.0" class="ringlab">25 mi</text>
+<circle cx="170.0" cy="170.0" r="76.0" class="ring"/>
+<text x="174.0" y="242.0" class="ringlab">50 mi</text>
+<circle cx="170.0" cy="170.0" r="152.0" class="ring"/>
+<text x="174.0" y="318.0" class="ringlab">100 mi</text>
+<line x1="170.0" y1="170.0" x2="239.9" y2="48.9" class="esc" marker-end="url(#arraz)"/>
+<line x1="170.0" y1="170.0" x2="309.3" y2="157.8" class="esc" marker-end="url(#arraz)"/>
+<defs><marker id="arraz" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2e8b57"/></marker></defs>
+<path d="M75.9,159.8 L81.9,170.8 L69.9,170.8 z" fill="#d98a00" stroke="#fff" stroke-width="1"/>
+<circle cx="181.8" cy="174.7" r="5" fill="#b23a48" stroke="#fff" stroke-width="1.2"/>
+<circle cx="156.4" cy="159.0" r="5" fill="#2c4a8a" stroke="#fff" stroke-width="1.2"/>
+<circle cx="150.5" cy="161.4" r="5" fill="#2c4a8a" stroke="#fff" stroke-width="1.2"/>
+<circle cx="118.0" cy="150.7" r="5" fill="#2c4a8a" stroke="#fff" stroke-width="1.2"/>
+<circle cx="250.6" cy="294.3" r="5" fill="#2c4a8a" stroke="#fff" stroke-width="1.2"/>
+<circle cx="254.2" cy="292.8" r="5" fill="#2c4a8a" stroke="#fff" stroke-width="1.2"/>
+<circle cx="145.0" cy="159.9" r="5" fill="#7a7f87" stroke="#fff" stroke-width="1.2"/>
+<circle cx="210.3" cy="77.7" r="5" fill="#7a7f87" stroke="#fff" stroke-width="1.2"/>
+<circle cx="257.9" cy="165.2" r="5" fill="#7a7f87" stroke="#fff" stroke-width="1.2"/>
+<circle cx="179.1" cy="21.3" r="5" fill="#7a7f87" stroke="#fff" stroke-width="1.2"/>
+<text x="75.9" y="156.8" class="ptnum" text-anchor="middle">1</text>
+<text x="192.8" y="178.7" class="ptnum" text-anchor="middle">2</text>
+<text x="156.4" y="150.0" class="ptnum" text-anchor="middle">3</text>
+<text x="150.5" y="178.4" class="ptnum" text-anchor="middle">4</text>
+<text x="118.0" y="141.7" class="ptnum" text-anchor="middle">5</text>
+<text x="250.6" y="285.3" class="ptnum" text-anchor="middle">6</text>
+<text x="254.2" y="272.8" class="ptnum" text-anchor="middle">7↗</text>
+<text x="145.0" y="150.9" class="ptnum" text-anchor="middle">8</text>
+<text x="210.3" y="68.7" class="ptnum" text-anchor="middle">9</text>
+<text x="257.9" y="156.2" class="ptnum" text-anchor="middle">10</text>
+<text x="179.1" y="12.3" class="ptnum" text-anchor="middle">11↗</text>
+<circle cx="170.0" cy="170.0" r="7" class="homedot"/><text x="170.0" y="190.0" text-anchor="middle" class="homelab">HOME</text>
+<text x="318" y="26" class="north">N</text><path d="M322,32 l-5,12 l5,-3 l5,3 z" class="northarr"/>
+</svg>
+<div class="legend"><span><i style="background:#2c4a8a"></i>Military</span><span><i class="tri"></i>Nuclear</span><span><i style="background:#b23a48"></i>Other hazard</span><span><i style="background:#7a7f87"></i>City</span><span><i class="escl"></i>Way out</span></div><p class="sm">Straight-line miles, not driving miles. A ↗ means it's past the outer ring. Green arrows: <b>NE</b>: SR-87 (Beeline) to Payson and the Rim · <b>E</b>: US-60 east through Superior to Globe</p>
+<details><summary class="big">What's nearby (tap)</summary><table class="pts"><thead><tr><th>#</th><th>What &amp; why it matters</th><th>Distance</th></tr></thead><tbody><tr><td><span class="pin" style="background:#d98a00">1</span></td><td><b>Palo Verde nuclear plant</b><div class="sm">Nuclear plant · Biggest nuclear plant in the US, far west of Phoenix. Gilbert is well outside its zones. If it has a problem, go EAST.</div><a class="mlink" href="https://maps.google.com/?q=33.388,-112.862">map (online)</a></td><td class="nowrap">62 mi W</td></tr><tr><td><span class="pin" style="background:#b23a48">2</span></td><td><b>Gateway Airport (old Williams AFB)</b><div class="sm">Other hazard · Civilian now, but ex-military with a lot of aerospace and defense work nearby.</div><a class="mlink" href="https://maps.google.com/?q=33.3078,-111.655">map (online)</a></td><td class="nowrap">8 mi ESE</td></tr><tr><td><span class="pin" style="background:#2c4a8a">3</span></td><td><b>Papago Park Military Reservation</b><div class="sm">Military · AZ National Guard HQ / state emergency management (DEMA).</div><a class="mlink" href="https://maps.google.com/?q=33.4578,-111.9447">map (online)</a></td><td class="nowrap">12 mi NW</td></tr><tr><td><span class="pin" style="background:#2c4a8a">4</span></td><td><b>Goldwater Air Guard Base (Sky Harbor)</b><div class="sm">Military · 161st Air Refueling Wing at the Phoenix airport.</div><a class="mlink" href="https://maps.google.com/?q=33.4342,-112.0116">map (online)</a></td><td class="nowrap">14 mi WNW</td></tr><tr><td><span class="pin" style="background:#2c4a8a">5</span></td><td><b>Luke Air Force Base</b><div class="sm">Military · F-35 training base, West Valley.</div><a class="mlink" href="https://maps.google.com/?q=33.535,-112.383">map (online)</a></td><td class="nowrap">36 mi WNW</td></tr><tr><td><span class="pin" style="background:#2c4a8a">6</span></td><td><b>Davis-Monthan AFB (Tucson)</b><div class="sm">Military · Big Air Force base and aircraft boneyard.</div><a class="mlink" href="https://maps.google.com/?q=32.166,-110.883">map (online)</a></td><td class="nowrap">97 mi SSE</td></tr><tr><td><span class="pin" style="background:#2c4a8a">7</span></td><td><b>Fort Huachuca</b><div class="sm">Military · Army intelligence HQ, Sierra Vista.</div><a class="mlink" href="https://maps.google.com/?q=31.555,-110.349">map (online)</a></td><td class="nowrap">150 mi SE</td></tr><tr><td><span class="pin" style="background:#7a7f87">8</span></td><td><b>Phoenix downtown</b><div class="sm">City / town · Don't drive into it during an emergency.</div><a class="mlink" href="https://maps.google.com/?q=33.4484,-112.074">map (online)</a></td><td class="nowrap">18 mi WNW</td></tr><tr><td><span class="pin" style="background:#7a7f87">9</span></td><td><b>Payson / Mogollon Rim</b><div class="sm">City / town · Cooler, higher, more water. Get-out destination #1.</div><a class="mlink" href="https://maps.google.com/?q=34.2309,-111.3251">map (online)</a></td><td class="nowrap">66 mi NNE</td></tr><tr><td><span class="pin" style="background:#7a7f87">10</span></td><td><b>Globe</b><div class="sm">City / town · US-60 east through the mountains.</div><a class="mlink" href="https://maps.google.com/?q=33.3942,-110.7865">map (online)</a></td><td class="nowrap">58 mi E</td></tr><tr><td><span class="pin" style="background:#7a7f87">11</span></td><td><b>Flagstaff</b><div class="sm">City / town · 7,000 ft, pine country. Long-haul fallback.</div><a class="mlink" href="https://maps.google.com/?q=35.1983,-111.6513">map (online)</a></td><td class="nowrap">128 mi N</td></tr></tbody></table></details>
+
+<div class="callout red"><b>Arizona's #1 killer isn't bombs, it's heat.</b> A summer power outage at 115°F is a real emergency within hours, especially for kids and grandparents. Plan for <b>2 gallons of water per person per day</b>, plus a backup way to cool at least one room (power station + fan, or a generator).</div>
+
+<h3>Where to shelter</h3>
+<ul>
+<li><b>No basements here.</b> For fallout, use the most central room or hallway with the fewest outside walls and windows, and pile mass around it (mattresses, bookshelves, filled water containers). Stay put 24+ hours.</li>
+<li><b>Out and about:</b> underground parking garages or the middle of big concrete buildings (hospitals, campus buildings, big-box stores) beat a car every time.</li>
+<li><b>Monsoon / haboob:</b> stay inside. Driving: <i>Pull Aside, Stay Alive</i> — get off the road, lights off, foot off the brake.</li>
+<li><b>Flash flood:</b> never drive into a flooded wash. "Turn around, don't drown" is the law here (the Stupid Motorist Law).</li>
+<li><b>Palo Verde:</b> about 60 miles west and well outside its zones. If anything happens there, go <b>east</b> and stay tuned.</li>
+</ul>
+
+<h3>Getting out of Dodge</h3>
+<ul>
+<li><b>NE: SR-87 (Beeline) to Payson / the Rim.</b> Cooler, higher, and creeks nearby. First choice.</li>
+<li><b>E: US-60 through Superior to Globe</b> and the Tonto National Forest.</li>
+<li><b>N: I-17 to Flagstaff</b> as the long-haul fallback. Avoid driving west through Phoenix.</li>
+<li>Summer rule: <b>never drive the desert without a gallon of water per person in the car.</b></li>
+</ul>
+
+<h3>Storing supplies in AZ</h3>
+<ul>
+<li>Food goes <b>inside the house</b> (under about 75°F). A 110°F garage cooks shelf life down fast.</li>
+<li>Water can live in the garage if it's sealed food-grade and out of direct sun. Rotate it yearly.</li>
+<li>Idea: an <b>off-site cache</b> (a storage unit or a friend's place) on the way to Payson. Leave a few cases of water, food, and fuel there.</li>
+</ul>
+
+<h3>Radio &amp; alerts</h3>
+<table><thead><tr><th>What</th><th>Where to tune</th></tr></thead><tbody><tr><td>Maricopa County EAS stations</td><td><b>KTAR 620 AM · 92.3 FM · KMVP 98.7 FM</b></td></tr><tr><td>NOAA Weather Radio</td><td><b>162.550 MHz (South Mountain) · 162.425 (Payson / Mt. Ord) · 162.500 (Globe)</b></td></tr><tr><td>Alerts app</td><td><b>Ready Maricopa app + phone's Emergency Alerts ON</b></td></tr><tr><td>State emergency info</td><td><b>ein.az.gov</b></td></tr></tbody></table>
+
+<h3>Local numbers</h3>
+<table><tbody><tr><td>Gilbert Police (non-emergency)</td><td class="nowrap"><a href="tel:4805036500"><b>480-503-6500</b></a></td></tr><tr><td>Maricopa County Emergency Mgmt</td><td class="nowrap"><a href="tel:6022731411"><b>602-273-1411</b></a></td></tr><tr><td>APS outage</td><td class="nowrap"><a href="tel:8556882437"><b>855-688-2437</b></a></td></tr><tr><td>SRP outage / power emergency</td><td class="nowrap"><a href="tel:6022368811"><b>602-236-8811</b></a></td></tr><tr><td>Southwest Gas emergency</td><td class="nowrap"><a href="tel:6022714277"><b>602-271-4277</b></a></td></tr><tr><td>Heat relief / local help</td><td class="nowrap"><a href="tel:211"><b>211</b></a></td></tr><tr><td>AZ road conditions</td><td class="nowrap"><a href="tel:511"><b>511</b></a></td></tr></tbody></table>
+</section>
+
+
+<section id="shelter" class="card">
+<h2>🧱 The "it's actually happening" cheat sheet</h2>
+<div class="callout red"><b>Nuclear / fallout: Get inside. Stay inside. Stay tuned.</b><br>
+• Get into the most solid building you can reach in a few minutes: basement or center of the building.<br>
+• If you were outside: once you're in, take off your outer clothes, bag them, and shower or wipe down (no conditioner).<br>
+• Stay in for at least 24 hours unless officials say otherwise. Fallout radiation drops fast in the first day.<br>
+• Don't look at the flash. Don't get in the car to "outrun it."<br>
+• There are <b>no public bomb shelters</b> anymore. The old yellow-sign shelters were shut down decades ago. Your basement or the middle of a big building is the plan.</div>
+<div class="grid2">
+<div class="callout"><b>Tornado:</b> lowest floor, interior room, no windows, cover your head. Mobile homes and cars are not shelter. Get out and go to a solid building.</div>
+<div class="callout"><b>Chemical / smoke:</b> go inside, shut off the HVAC, pick an interior room, and seal its vents and doors with plastic and tape. Wear an N95 for smoke (it does nothing for chemicals).</div>
+<div class="callout"><b>Long power outage:</b> keep the fridge closed (4 hrs) and freezer closed (48 hrs full). Eat fridge food first, then freezer, then the stash. Generators go outside only.</div>
+<div class="callout"><b>Water's bad or off:</b> boil it 1 minute (3 above 6,500 ft), or add <b>8 drops of plain unscented bleach per gallon</b>, stir, and wait 30 minutes. The water heater tank holds 40–50 gallons of backup.</div>
+</div>
+</section>
+
+
+<section id="calc" class="card">
+<h2>🥫 How much stuff do we need?</h2>
+<p class="sm">Pick how many people and how long, and the list updates. All numbers are rounded up. Estimates, not gospel.</p>
+<div class="calc" id="calcbox">
+ <div class="ctrl"><label>Where</label><div class="seg" id="climate"><button data-c="1" class="on">PA / MD (1 gal/day)</button><button data-c="2">Arizona (2 gal/day)</button></div></div>
+ <div class="ctrl num">
+  <div><label>Adults</label><input id="adults" type="number" min="0" max="20" value="2"></div>
+  <div><label>Kids</label><input id="kids" type="number" min="0" max="20" value="0"></div>
+  <div><label>Dogs/cats</label><input id="pets" type="number" min="0" max="10" value="0"></div>
+ </div>
+ <div class="ctrl"><label>How long: <span id="dlab" class="chip">2 weeks</span></label><input id="days" type="range" min="7" max="90" step="1" value="14">
+ <div class="seg" style="margin-top:6px"><button data-d="7">1 wk</button><button data-d="14">2 wk</button><button data-d="30">1 mo</button><button data-d="60">2 mo</button><button data-d="90">3 mo</button></div></div>
+ <div class="out" id="out"></div>
+ <p class="sm">Food logic: the first 2 weeks are ready-to-eat cans (no cooking, no fuel). Past that, it switches to long-term staples (rice, beans, oil, sugar, powdered milk, salt), which works out to about 2,100 calories per adult per day. Fuel assumes a camp stove at about 10,000 BTU per hour with longer simmering for beans and rice. A pressure cooker cuts fuel by about half.</p>
+</div>
+<div class="nojs">
+ <p><b>No-calculator version, per person.</b> Multiply by how many people you have. Kids count as about ¾.</p>
+<table class="pts"><thead><tr><th>Time</th><th>Water</th><th>Food</th><th>TP</th></tr></thead><tbody><tr><td><b>1 week</b></td><td>7 gal (AZ: 14)</td><td>14 cans</td><td>3 rolls</td></tr><tr><td><b>2 weeks</b></td><td>14 gal (AZ: 28)</td><td>28 cans</td><td>5 rolls</td></tr><tr><td><b>1 month</b></td><td>30 gal (AZ: 60)</td><td>28 cans + 13 lb rice, 3 lb beans</td><td>10 rolls</td></tr><tr><td><b>3 months</b></td><td>90 gal (AZ: 180)</td><td>28 cans + 62 lb rice, 12 lb beans</td><td>30 rolls</td></tr></tbody></table>
+ <p class="sm">Past 2 weeks, per person per month add: 25 lb rice, 5 lb beans, 1 qt oil, 5 lb sugar or honey, 1.5 lb powdered milk, 10 oz salt. Fuel: about one 20-lb propane tank per 3 weeks for 2 people.</p>
+</div>
+</section>
+
+<section id="lists"><h2 style="margin:18px 4px 0">✅ Checklists</h2><p class="sm" style="margin:0 4px">Tap to check off. Saves on Android and computers.</p>
+<details class="card" open><summary><h3>Go-Bag (one per person, grab in 2 minutes)</h3></summary><ul class="ck"><li><label><input type="checkbox" data-ck="go-0"> <span>Water: 3 liters per person + a filter bottle (Sawyer / LifeStraw)</span></label></li><li><label><input type="checkbox" data-ck="go-1"> <span>3 days of no-cook food: bars, jerky, nut butter packets, trail mix</span></label></li><li><label><input type="checkbox" data-ck="go-2"> <span>Meds: 7-day supply + a printed list of every med and dose</span></label></li><li><label><input type="checkbox" data-ck="go-3"> <span>Copies of IDs, insurance cards, deeds, and this page printed</span></label></li><li><label><input type="checkbox" data-ck="go-4"> <span>Cash in small bills ($20s and under)</span></label></li><li><label><input type="checkbox" data-ck="go-5"> <span>Phone cable + charged power bank (20,000 mAh)</span></label></li><li><label><input type="checkbox" data-ck="go-6"> <span>Hand-crank / battery AM-FM-NOAA weather radio</span></label></li><li><label><input type="checkbox" data-ck="go-7"> <span>Headlamp + spare batteries</span></label></li><li><label><input type="checkbox" data-ck="go-8"> <span>N95 masks (smoke, dust, ash)</span></label></li><li><label><input type="checkbox" data-ck="go-9"> <span>Rain poncho, warm layer, sturdy shoes, socks</span></label></li><li><label><input type="checkbox" data-ck="go-10"> <span>Small first-aid kit + any glasses / hearing-aid batteries</span></label></li><li><label><input type="checkbox" data-ck="go-11"> <span>Toiletries, wet wipes, hand sanitizer, a few trash bags</span></label></li><li><label><input type="checkbox" data-ck="go-12"> <span>Paper map of your state with your routes highlighted</span></label></li><li><label><input type="checkbox" data-ck="go-13"> <span>Whistle, multi-tool, duct tape, lighter</span></label></li><li><label><input type="checkbox" data-ck="go-14"> <span>Pet: leash, 3 days of food, collapsible bowl, vet records</span></label></li></ul></details>
+<details class="card" open><summary><h3>Home Stash (shelter in place)</h3></summary><ul class="ck"><li><label><input type="checkbox" data-ck="home-0"> <span>Water stored, see the calculator (date it, rotate every 6–12 months)</span></label></li><li><label><input type="checkbox" data-ck="home-1"> <span>Unscented bleach (for water treatment &amp; cleaning)</span></label></li><li><label><input type="checkbox" data-ck="home-2"> <span>Food stored, see the calculator (eat-what-you-store, rotate it)</span></label></li><li><label><input type="checkbox" data-ck="home-3"> <span>Manual can opener (two of them, trust me)</span></label></li><li><label><input type="checkbox" data-ck="home-4"> <span>Camp stove + propane, or grill + charcoal (OUTDOORS ONLY)</span></label></li><li><label><input type="checkbox" data-ck="home-5"> <span>Carbon monoxide detector with battery backup</span></label></li><li><label><input type="checkbox" data-ck="home-6"> <span>Fire extinguisher (kitchen + garage)</span></label></li><li><label><input type="checkbox" data-ck="home-7"> <span>Flashlights / lanterns, one per room, plus batteries</span></label></li><li><label><input type="checkbox" data-ck="home-8"> <span>Battery or solar power station for phones and CPAP / medical gear</span></label></li><li><label><input type="checkbox" data-ck="home-9"> <span>Bucket toilet kit: 5-gal bucket, heavy bags, kitty litter or sawdust</span></label></li><li><label><input type="checkbox" data-ck="home-10"> <span>Plastic sheeting + duct tape (seal a room for smoke / chemicals / fallout)</span></label></li><li><label><input type="checkbox" data-ck="home-11"> <span>Basic tools: shut-off wrench for gas &amp; water, pry bar, work gloves</span></label></li><li><label><input type="checkbox" data-ck="home-12"> <span>Know where your gas shutoff, water main, and breaker panel are</span></label></li><li><label><input type="checkbox" data-ck="home-13"> <span>Cooler + ice plan for meds that need refrigeration</span></label></li><li><label><input type="checkbox" data-ck="home-14"> <span>Board games, cards, books (sanity is a survival item)</span></label></li></ul></details>
+<details class="card" open><summary><h3>Car Kit (lives in the trunk)</h3></summary><ul class="ck"><li><label><input type="checkbox" data-ck="car-0"> <span>Keep the tank half full, always</span></label></li><li><label><input type="checkbox" data-ck="car-1"> <span>1 gallon water per person (AZ: more, and swap it monthly in summer)</span></label></li><li><label><input type="checkbox" data-ck="car-2"> <span>Jumper cables or a jump pack</span></label></li><li><label><input type="checkbox" data-ck="car-3"> <span>Blanket(s), and in PA/MD winter: hat, gloves, hand warmers</span></label></li><li><label><input type="checkbox" data-ck="car-4"> <span>Flashlight, road flares or LED flares</span></label></li><li><label><input type="checkbox" data-ck="car-5"> <span>Snacks, phone charger, paper maps</span></label></li><li><label><input type="checkbox" data-ck="car-6"> <span>Small shovel + kitty litter for traction (PA/MD)</span></label></li><li><label><input type="checkbox" data-ck="car-7"> <span>Sunshade, hat, sunscreen, cooling towel (AZ)</span></label></li></ul></details>
+<details class="card" open><summary><h3>Documents (waterproof bag + phone photos)</h3></summary><ul class="ck"><li><label><input type="checkbox" data-ck="docs-0"> <span>Driver&#x27;s licenses, passports, birth certificates (copies)</span></label></li><li><label><input type="checkbox" data-ck="docs-1"> <span>Insurance policies: home, auto, health, life (copies)</span></label></li><li><label><input type="checkbox" data-ck="docs-2"> <span>Medication list, doctor names &amp; numbers, allergies</span></label></li><li><label><input type="checkbox" data-ck="docs-3"> <span>Deed / lease, vehicle titles</span></label></li><li><label><input type="checkbox" data-ck="docs-4"> <span>Bank &amp; credit card phone numbers (not the card numbers)</span></label></li><li><label><input type="checkbox" data-ck="docs-5"> <span>Family photos (in case someone gets separated)</span></label></li><li><label><input type="checkbox" data-ck="docs-6"> <span>This plan, printed</span></label></li></ul></details>
+</section>
+
+<section id="numbers" class="card">
+<h2>☎️ National numbers (work from anywhere)</h2>
+<table><tbody><tr><td>Emergency (you can also <b>text 911</b> in most areas)</td><td class="nowrap"><a href="tel:911"><b>911</b></a></td></tr><tr><td>Poison Control</td><td class="nowrap"><a href="tel:18002221222"><b>1-800-222-1222</b></a></td></tr><tr><td>Suicide &amp; Crisis Lifeline</td><td class="nowrap"><a href="tel:988"><b>988</b></a></td></tr><tr><td>Veterans Crisis Line</td><td class="nowrap"><a href="tel:988,thenpress1"><b>988, then press 1</b></a></td></tr><tr><td>FEMA disaster help</td><td class="nowrap"><a href="tel:18006213362"><b>1-800-621-3362</b></a></td></tr><tr><td>American Red Cross</td><td class="nowrap"><a href="tel:18007332767"><b>1-800-733-2767</b></a></td></tr><tr><td>Disaster Distress Helpline (stress, grief)</td><td class="nowrap"><a href="tel:18009855990"><b>1-800-985-5990</b></a></td></tr><tr><td>Local help: food, shelter, utilities</td><td class="nowrap"><a href="tel:211"><b>211</b></a></td></tr></tbody></table>
+</section>
+
+
+<section id="fill" class="card fill">
+<h2>✍️ Fill-in (your copy, your info)</h2>
+<p class="sm">Type it here, and on Android or a computer it saves on this device. On iPhone it may not save, so write it on the printed copy too.</p>
+<div class="f"><label>Out-of-area hub person & number</label><input data-fill="hub" placeholder="Wayne 602-318-5756"></div><div class="f"><label>Rally point #1 (walkable)</label><input data-fill="rally1" placeholder="e.g. neighbor's house / church"></div><div class="f"><label>Rally point #2 (out of town)</label><input data-fill="rally2" placeholder="e.g. relative 40+ miles away"></div><div class="f"><label>Family code word</label><input data-fill="code" placeholder="something only we'd know"></div><div class="f"><label>Evacuation zone (MD: 6 or 7)</label><input data-fill="zone" placeholder=""></div><div class="f"><label>Meds everyone takes</label><input data-fill="meds" placeholder=""></div><div class="f"><label>Doctors / pharmacy</label><input data-fill="docs" placeholder=""></div><div class="f"><label>Vet + pet microchip #</label><input data-fill="pets" placeholder=""></div>
+<div class="f"><label>Notes</label><textarea data-fill="notes" rows="3" placeholder="Gas shutoff is behind the left side of the house..."></textarea></div>
+</section>
+
+<footer>Made with love and mild paranoia by Wayne · Facts checked Nov 2026. Phone numbers and stations change, so re-check yearly.<br>Not official government guidance. When officials give instructions, follow theirs.</footer>
+</div>
+<button class="themebtn" id="themebtn">🌙 Dark</button>
+<script>
+(function(){
+ var d=document.documentElement; d.className+=' js';
+ function sg(k){try{return localStorage.getItem(k)}catch(e){return null}}
+ function ss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+ var t=sg('jfp-theme'); if(t){d.setAttribute('data-theme',t)}
+ var tb=document.getElementById('themebtn');
+ function lab(){tb.textContent=d.getAttribute('data-theme')==='dark'?'☀️ Light':'🌙 Dark'}
+ tb.onclick=function(){var n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);ss('jfp-theme',n);lab()};lab();
+ [].forEach.call(document.querySelectorAll('[data-ck]'),function(c){var k='jfp-ck-'+c.getAttribute('data-ck');if(sg(k)==='1')c.checked=true;c.onchange=function(){ss(k,c.checked?'1':'0')}});
+ [].forEach.call(document.querySelectorAll('[data-fill]'),function(c){var k='jfp-f-'+c.getAttribute('data-fill');var v=sg(k);if(v!==null)c.value=v;c.oninput=function(){ss(k,c.value)}});
+ var S={"can_days": 14, "cans_pd": 2, "rice_lb": 0.821917808219178, "beans_lb": 0.1643835616438356, "oil_qt": 0.0273972602739726, "sugar_lb": 0.1643835616438356, "milk_lb": 0.043835616438356165, "salt_oz": 0.3506849315068493, "pb_jar_pw": 0.5, "bouillon_pd": 1, "tp_rolls_pd": 0.3333333333333333, "plates_pd": 3, "vit_pd": 1, "wipes_pw": 1, "coffee_lb_p30": 1}, climate=parseFloat(sg('jfp-cl')||'1');
+ var el=function(i){return document.getElementById(i)};
+ ['adults','kids','pets','days'].forEach(function(i){var v=sg('jfp-'+i);if(v!==null)el(i).value=v});
+ function setC(){[].forEach.call(document.querySelectorAll('#climate button'),function(b){b.className=parseFloat(b.getAttribute('data-c'))===climate?'on':''})}
+ [].forEach.call(document.querySelectorAll('#climate button'),function(b){b.onclick=function(){climate=parseFloat(b.getAttribute('data-c'));ss('jfp-cl',climate);setC();calc()}});
+ [].forEach.call(document.querySelectorAll('[data-d]'),function(b){b.onclick=function(){el('days').value=b.getAttribute('data-d');calc()}});
+ ['adults','kids','pets','days'].forEach(function(i){el(i).oninput=calc});
+ function C(x){return Math.ceil(x)}
+ function F(x,dp){var p=Math.pow(10,dp||0);return (Math.ceil(x*p)/p).toLocaleString()}
+ function calc(){
+  var a=Math.max(0,+el('adults').value||0),k=Math.max(0,+el('kids').value||0),p=Math.max(0,+el('pets').value||0),D=+el('days').value;
+  ['adults','kids','pets','days'].forEach(function(i){ss('jfp-'+i,el(i).value)});
+  var pe=a+k*0.75, hh=a+k; if(hh<1){hh=1;pe=Math.max(pe,0)}
+  var wk=D/7; el('dlab').textContent=D<14?D+' days':(D%7===0&&D<=56?(D/7)+' weeks':(D>=28?(D/30).toFixed(D%30?1:0)+' months':D+' days'));
+  var canD=Math.min(D,S.can_days), stD=Math.max(0,D-S.can_days);
+  var water=(a+k)*climate*D + p*0.25*D, cookHr=stD*(1+0.25*hh)+canD*0.3;
+  var G=[
+   ['💧 Water',[['Total water',F(water)+' gal'],['55-gal barrels',C(water/55)],['or 5-gal jugs',C(water/5)],['Unscented bleach (treatment)',C(Math.max(1,D/30))+' gal'],['Filter bottles',C(hh)]]],
+   ['🥫 Ready-to-eat (first 2 wks)',[['Canned meals / soups / chili',C(pe*canD*S.cans_pd)+' cans'],['Canned fruit & veg',C(pe*canD)+' cans'],['Peanut butter (16 oz)',C(pe*wk*S.pb_jar_pw)+' jars'],['Crackers / granola (boxes)',C(pe*wk)],['Manual can openers','2']]],
+   ['🌾 Long-term staples',stD?[['Rice / pasta / oats',F(pe*stD*S.rice_lb)+' lb'],['Dry beans / lentils',F(pe*stD*S.beans_lb)+' lb'],['Cooking oil',F(pe*stD*S.oil_qt,1)+' qt'],['Sugar / honey',F(pe*stD*S.sugar_lb)+' lb'],['Powdered milk',F(pe*stD*S.milk_lb)+' lb'],['Salt',F(pe*D*S.salt_oz)+' oz']]:[['Not needed under 2 weeks','✓']]],
+   ['🧂 Spices & morale',[['Bouillon cubes',C(pe*D*S.bouillon_pd)],['Pepper, garlic, onion powder, chili, cumin, Italian',C(Math.max(1,pe*D/60))+' jar each'],['Hot sauce',C(Math.max(1,pe*D/45))+' bottles'],['Coffee / tea',F(a*D/30*S.coffee_lb_p30,1)+' lb'],['Hard candy / chocolate',C(Math.max(1,pe*wk/2))+' bags'],['Multivitamins',C(pe*D*S.vit_pd)]]],
+   ['🔥 Cooking fuel (pick one)',[['20-lb propane tanks',C(Math.max(1,cookHr/43))],['or 1-lb camp cylinders',C(Math.max(2,cookHr/1.5))],['or charcoal (15-lb bags)',C(Math.max(1,(D*(2+0.5*hh))/15))],['Lighters + matches',C(Math.max(2,D/15))+' each']]],
+   ['🧻 Sanitation',[['Toilet paper',C(pe*D*S.tp_rolls_pd)+' rolls'],['Paper plates / bowls',C(pe*D*S.plates_pd)],['Heavy trash bags',C(hh*D/3+D/3)],['Wet wipes (packs)',C(pe*wk*S.wipes_pw)],['Kitty litter (bucket toilet)',C(Math.max(1,hh*D/30))+' × 25 lb']]],
+   ['🔦 Power & light',[['AA batteries',C((4+2*hh)*wk)],['AAA batteries',C(2*hh*wk)],['Power bank / station recharge plan','solar or car'],['Lanterns / headlamps',C(hh+1)]]],
+   ['💊 Health',[['Prescription supply',D+' days each'],['Pain reliever, antacid, allergy, anti-diarrheal','1 bottle each per '+C(Math.max(1,hh/2))+' ppl'],['N95 masks',C(hh*Math.max(5,D/7))]]]
+  ];
+  if(p>0){G.push(['🐾 Pets',[['Pet food (medium dog ≈ 0.75 lb/day)',F(p*0.75*D)+' lb'],['Pet water (incl. above)',F(p*0.25*D)+' gal'],['Pet meds',D+' days']]])}
+  var h='';G.forEach(function(g){h+='<div class="grp"><h4>'+g[0]+'</h4>';g[1].forEach(function(r){h+='<div class="row"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'});h+='</div>'});
+  el('out').innerHTML=h;
+ }
+ setC();calc();
+})();
+</script>
+</body></html>
