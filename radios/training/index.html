@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Danddee Handdee Radio Training</title>
+<style>
+:root{
+  --bg:#f6f7fb;--card:#ffffff;--ink:#14213d;--mute:#5b6478;--line:#dfe3ec;
+  --accent:#1f4e9c;--accent2:#c8102e;--gold:#b8860b;--ok:#1b8a4b;--bad:#c8102e;
+  --okbg:#e6f5ec;--badbg:#fdeaea;--warnbg:#fff6dc;--chip:#eef1f8;
+  --hf:#7a4fd0;--vhf:#1f4e9c;--uhf:#1b8a4b;--rx:#8a93a8;--gmrs:#c86a10;
+  --shadow:0 1px 3px rgba(20,33,61,.08),0 4px 14px rgba(20,33,61,.06);
+}
+[data-theme=dark]{
+  --bg:#0d1220;--card:#161d30;--ink:#e8ecf5;--mute:#98a2b8;--line:#28324a;
+  --accent:#7aa7ff;--accent2:#ff5a6e;--gold:#e7b84a;--ok:#4fd18b;--bad:#ff6b7d;
+  --okbg:#10301f;--badbg:#3a1520;--warnbg:#3a300c;--chip:#1e2740;
+  --hf:#b495ff;--vhf:#7aa7ff;--uhf:#4fd18b;--rx:#6f7891;--gmrs:#ffa552;
+  --shadow:0 1px 3px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Calibri,Arial,"Helvetica Neue",sans-serif}
+h1,h2,h3,h4{font-family:Cambria,Georgia,"Times New Roman",serif;line-height:1.25;margin:1.2em 0 .5em}
+h1{font-size:1.7rem;margin:0}
+h2{font-size:1.4rem;border-bottom:3px solid var(--accent2);padding-bottom:.25em;margin-top:0}
+h3{font-size:1.15rem;color:var(--accent)}
+h4{font-size:1rem;margin:.9em 0 .3em}
+a{color:var(--accent)}
+header.top{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+.bar{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.brand{font-family:Cambria,Georgia,serif;font-weight:700;font-size:1.1rem;flex:1;min-width:200px}
+.brand small{display:block;font-family:Calibri,Arial,sans-serif;font-weight:400;color:var(--mute);font-size:.8rem}
+.btn{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:8px;padding:7px 12px;font:inherit;font-size:.9rem;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);color:#fff;border-color:var(--accent)}
+[data-theme=dark] .btn.pri{color:#0d1220}
+nav.toc{max-width:1080px;margin:0 auto;padding:0 16px 10px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}
+nav.toc a{white-space:nowrap;text-decoration:none;font-size:.85rem;padding:4px 10px;border-radius:999px;background:var(--chip);color:var(--ink);border:1px solid var(--line)}
+nav.toc a:hover{border-color:var(--accent)}
+main{max-width:1080px;margin:0 auto;padding:16px}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:0 0 18px;box-shadow:var(--shadow)}
+.lead{font-size:1.05rem}
+.muted{color:var(--mute)}
+.small{font-size:.88rem}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.box{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg)}
+.box h3,.box h4{margin-top:0}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:999px;margin:0 4px 4px 0;background:var(--chip);border:1px solid var(--line)}
+.t-ham{color:var(--vhf);border-color:var(--vhf)}
+.t-gmrs{color:var(--gmrs);border-color:var(--gmrs)}
+.t-hf{color:var(--hf);border-color:var(--hf)}
+.t-rx{color:var(--mute)}
+.call{border-left:5px solid var(--accent);background:var(--chip);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0}
+.call.warn{border-color:var(--gold);background:var(--warnbg)}
+.call.stop{border-color:var(--bad);background:var(--badbg)}
+.call.go{border-color:var(--ok);background:var(--okbg)}
+.call b:first-child{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{background:var(--chip);font-weight:700}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.tw table{margin:0}
+td.n,th.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+ol.steps{padding-left:1.3em}
+ol.steps li{margin:.35em 0}
+.tier{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+.tier .num{flex:0 0 34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+[data-theme=dark] .tier .num{color:#0d1220}
+figure{margin:14px 0}
+figure svg{width:100%;height:auto;display:block;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mute);margin-top:6px}
+svg text{font-family:Calibri,Arial,sans-serif;fill:var(--ink)}
+svg .mute{fill:var(--mute)}
+svg .ln{stroke:var(--ink);fill:none}
+svg .lnm{stroke:var(--mute);fill:none}
+svg .acc{stroke:var(--accent);fill:none}
+svg .red{stroke:var(--accent2);fill:none}
+svg .gold{stroke:var(--gold);fill:none}
+svg .okl{stroke:var(--ok);fill:none}
+svg .f-hf{fill:var(--hf)} svg .f-vhf{fill:var(--vhf)} svg .f-uhf{fill:var(--uhf)} svg .f-rx{fill:var(--rx)} svg .f-gmrs{fill:var(--gmrs)}
+svg .f-card{fill:var(--card);stroke:var(--line)}
+svg .f-chip{fill:var(--chip);stroke:var(--line)}
+svg .f-acc{fill:var(--accent)} svg .f-red{fill:var(--accent2)} svg .f-gold{fill:var(--gold)} svg .f-ok{fill:var(--ok)}
+svg .wt{fill:#fff}
+[data-theme=dark] svg .wt{fill:#0d1220}
+.calc{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.calc label{font-size:.85rem;display:flex;flex-direction:column;gap:3px}
+.calc input,.plan input,.plan select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);width:130px}
+.result{font-size:1.1rem;font-weight:700;color:var(--accent)}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.plan label{font-size:.82rem;display:flex;flex-direction:column;gap:3px;color:var(--mute)}
+.plan input{width:100%}
+details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0;background:var(--bg)}
+details summary{cursor:pointer;font-weight:700}
+.check li{list-style:none;margin:.3em 0}
+.check li::before{content:"☐ ";color:var(--accent)}
+.kbd{font-family:Consolas,monospace;background:var(--chip);border:1px solid var(--line);border-radius:5px;padding:0 5px;font-size:.88em}
+footer{max-width:1080px;margin:0 auto;padding:10px 16px 40px;color:var(--mute);font-size:.82rem}
+@media print{
+  header.top,nav.toc,.noprint{display:none!important}
+  body{background:#fff;color:#000}
+  section.card{box-shadow:none;break-inside:avoid-page;border-color:#bbb}
+  figure svg{border-color:#bbb}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <div class="brand">📡 Danddee Handdee Radio Training<small>Your radios, your repeater, and how to stay connected when the grid gets quiet</small></div>
+    <button class="btn" id="themeBtn" type="button" aria-label="Switch light or dark theme">🌓 Theme</button>
+    <button class="btn" type="button" onclick="window.print()">🖨 Print</button>
+  </div>
+  <nav class="toc" aria-label="Sections">
+    <a href="#start">Start here</a>
+    <a href="#radios">Your radios</a>
+    <a href="#bands">Bands</a>
+    <a href="#range">Range</a>
+    <a href="#repeater">Repeaters</a>
+    <a href="#outage">Outage plans</a>
+    <a href="#local">Reach your people</a>
+    <a href="#freqs">Frequencies</a>
+    <a href="#hf">HF and the X6100</a>
+    <a href="#legal">Licensing</a>
+    <a href="#when">When to use what</a>
+    <a href="#gotchas">Gotchas</a>
+    <a href="#drills">Drills</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- ============ START ============ -->
+<section class="card" id="start">
+  <h2>Start here: the 60-second version</h2>
+  <p class="lead">You have three kinds of radio in this kit. Each one solves a different distance problem, and each one has its own license rule.</p>
+  <div class="grid g3">
+    <div class="box">
+      <span class="tag t-gmrs">GMRS</span>
+      <h4>Family and neighborhood</h4>
+      <p class="small">GM-5RH. One $35 license covers your whole family, no exam. Good to about 1 to 3 miles handheld to handheld, much farther through a GMRS repeater.</p>
+    </div>
+    <div class="box">
+      <span class="tag t-ham">Ham VHF / UHF</span>
+      <h4>Town and Valley</h4>
+      <p class="small">TD-H3 Plus, AR-152 Pro, 5RH PRO, RT-910. Needs your ham license. Hit a mountaintop repeater on Usery Pass and you're talking 30 to 40 miles from a handheld.</p>
+    </div>
+    <div class="box">
+      <span class="tag t-hf">Ham HF</span>
+      <h4>State and country</h4>
+      <p class="small">Xiegu X6100. Bounces off the ionosphere. Covers Arizona with NVIS and reaches your sisters in Pennsylvania and your dad in Maryland with no towers and no internet.</p>
+    </div>
+  </div>
+  <div class="call warn"><b>One rule above all</b>Several of these radios will transmit on frequencies you are not licensed for. The radio letting you press PTT is not permission. Transmit only inside your license, except a true life-or-death emergency with no other way to call for help.</div>
+  <h3>How to use this page</h3>
+  <ol class="steps">
+    <li>Read <a href="#radios">Your radios</a> and label each one with its job.</li>
+    <li>Program the <a href="#freqs">local frequency list</a> into every ham radio in the same channel order, and the family plan into every GMRS radio.</li>
+    <li>Fill in the <a href="#local">family comms card</a>, print it, and put a copy in every go-bag and vehicle.</li>
+    <li>Run the <a href="#drills">drills</a>. A plan nobody has practiced is a wish list.</li>
+  </ol>
+</section>
+
+<!-- ============ RADIOS ============ -->
+<section class="card" id="radios">
+  <h2>Your radios, one by one</h2>
+  <p class="muted small">Specs come from the manual pages you photographed. Where a page was missing, the line says where the number came from.</p>
+
+  <div class="grid g2">
+    <div class="box">
+      <h3>TIDRADIO TD-H3 Plus</h3>
+      <span class="tag t-ham">Ham 2 m</span><span class="tag t-ham">Ham 1.25 m</span><span class="tag t-ham">Ham 70 cm</span><span class="tag t-rx">Airband RX</span><span class="tag t-rx">FM broadcast RX</span>
+      <table>
+        <tr><th>Transmit</th><td>136–174, 220–260, 350–390, 400–520 MHz</td></tr>
+        <tr><th>Receive</th><td>All of the above, plus FM 87–108 and AM airband 108–136 MHz</td></tr>
+        <tr><th>Memory</th><td>199 channels, named</td></tr>
+        <tr><th>Tones</th><td>50 CTCSS, 105 DCS, 1750 Hz burst, DTMF</td></tr>
+        <tr><th>Power</th><td>5 W class handheld</td></tr>
+        <tr><th>Extras</th><td>Dual watch, NOAA weather, programmable offset, VOX, Bluetooth programming, USB-C charge and programming, 2-pin Kenwood jack, flashlight</td></tr>
+      </table>
+      <p class="small"><b>Best job:</b> your everyday ham handheld for 2 m and 70 cm repeaters. It is also the only handheld in the kit that can transmit on the 1.25 m ham band (222–225 MHz), which is quiet and great for a private family ham channel among licensed members.</p>
+      <p class="small"><b>Watch out:</b> 136–144, 148–174, 225–260, 350–390 and 450–520 MHz are not ham bands. They belong to public safety, business, federal and marine users. Receive only.</p>
+      <p class="small"><a href="/radios/#u-tdh3">Photos and button practice for this radio</a></p>
+    </div>
+
+    <div class="box">
+      <h3>GM-5RH GMRS handheld</h3>
+      <span class="tag t-gmrs">GMRS</span><span class="tag t-rx">VHF / UHF RX</span><span class="tag t-rx">FM broadcast RX</span>
+      <table>
+        <tr><th>Transmit</th><td>22 GMRS channels plus 8 GMRS repeater channels</td></tr>
+        <tr><th>Receive</th><td>FM 88.1–108, VHF 136–260, UHF 400–520 MHz</td></tr>
+        <tr><th>Memory</th><td>Up to 999 channels</td></tr>
+        <tr><th>Scan</th><td>Channel and frequency scan, with TO, CO and SE resume modes</td></tr>
+        <tr><th>Extras</th><td>One-touch frequency search and pairing (clones settings radio to radio), DTMF, VOX, NOAA, programmable offset, 10-level squelch, power-on password, stopwatch</td></tr>
+      </table>
+      <p class="small"><b>Best job:</b> the family radio. Anyone in your immediate family can use it under your GMRS license, kids included. It also talks to plain FRS bubble-pack radios on shared channels, so neighbors without any license can join in.</p>
+      <p class="small"><b>Watch out:</b> the scramble and frequency-hopping features are not real privacy, and FCC rules bar coded messages meant to hide meaning. Leave them off.</p>
+      <p class="small"><a href="/radios/#u-gm5rh">Photos and button practice for this radio</a></p>
+    </div>
+
+    <div class="box">
+      <h3>Baofeng AR-152 Pro</h3>
+      <span class="tag t-ham">Ham VHF / UHF</span><span class="tag t-rx">6-band RX</span><span class="tag t-rx">Airband RX</span>
+      <table>
+        <tr><th>Receive</th><td>6-band, including aviation and analog public service bands</td></tr>
+        <tr><th>Memory</th><td>1,000 channels in 10 zones</td></tr>
+        <tr><th>Power</th><td>High, mid and low. Baofeng's published manual lists 10 W, 8 W and 4 W; confirm on yours in the menu</td></tr>
+        <tr><th>Battery</th><td>7.4 V high-capacity pack, DC 10 V direct charge port</td></tr>
+        <tr><th>Antenna</th><td>250 mm long antenna (better than a stub)</td></tr>
+        <tr><th>Extras</th><td>GPS position, location sharing and location requests to other compatible radios, fall-down alarm, Bluetooth app read and write, 40 mm speaker</td></tr>
+      </table>
+      <p class="small"><b>Best job:</b> the heavy hitter. Most power, biggest battery and loudest speaker, so it is the radio for the kitchen counter or the truck when the grid is down for days.</p>
+      <p class="small"><b>Watch out:</b> the fall-down alarm and GPS sharing only talk to radios that speak the same system. They are not APRS and they will not show up on public maps.</p>
+      <p class="small"><a href="/radios/#u-ar152">Photos and button practice for this radio</a></p>
+    </div>
+
+    <div class="box">
+      <h3>Baofeng 5RH PRO</h3>
+      <span class="tag t-ham">Ham VHF / UHF</span><span class="tag t-rx">FM broadcast RX</span>
+      <table>
+        <tr><th>Label</th><td>Amateur Radio, FCC ID 2AJGM-5RHPRO (orange-ringed knob)</td></tr>
+        <tr><th>Memory</th><td>640 channels in 10 zones</td></tr>
+        <tr><th>Keys</th><td>Hold <span class="kbd">#</span> to scan, hold <span class="kbd">0</span> for NOAA, hold <span class="kbd">EXIT</span> for GPS, hold <span class="kbd">*</span> to lock</td></tr>
+        <tr><th>Extras</th><td>GPS, one-touch sweep, dual watch, programmable SK1 / SK2 (1750 Hz option), Type-C and charging stand</td></tr>
+      </table>
+      <p class="small"><b>Tell it apart:</b> same body as the GM-5RH. This one has the orange-ringed knob and a phone-style keypad; the GM-5RH has a black knob and STEP / TXP / SAVE printed on its keys.</p>
+      <p class="small"><b>Best job:</b> the second ham handheld that lives on the charging stand by the door, already set to the family ham plan.</p>
+      <p class="small"><a href="/radios/#u-rh5pro">Photos and button practice for this radio</a></p>
+    </div>
+
+    <div class="box">
+      <h3>UV-32 Pro style (model to confirm)</h3>
+      <span class="tag t-ham">Ham VHF / UHF</span>
+      <table>
+        <tr><th>Source</th><td>The plain "Amateur Radio User's Manual" in your photos. Its app is Baofeng's UV-32 Pro series.</td></tr>
+        <tr><th>Memory</th><td>10 banks of 100 channels</td></tr>
+        <tr><th>Extras</th><td>Colour screen, GNSS position keys P1 / P2, sweep, emergency alarm, Bluetooth programming</td></tr>
+      </table>
+      <p class="small"><b>Open item:</b> no photo of the radio itself yet. The label under its battery settles the model.</p>
+      <p class="small"><a href="/radios/#u-uv32">Photos and button practice for this radio</a></p>
+    </div>
+
+    <div class="box">
+      <h3>Radtel RT-910 / RT-910B</h3>
+      <span class="tag t-ham">Ham 2 m</span><span class="tag t-ham">Ham 70 cm</span><span class="tag t-rx">Airband RX</span><span class="tag t-rx">FM broadcast RX</span>
+      <table>
+        <tr><th>Transmit</th><td>US version: 144–148 and 420–450 MHz (ham only)</td></tr>
+        <tr><th>Receive</th><td>AM airband 108–136, FM broadcast, NOAA weather</td></tr>
+        <tr><th>Power</th><td>High, mid, low; under 5 W</td></tr>
+        <tr><th>Extras</th><td>A/B dual band standby, zones (Menu 10, or long-press <span class="kbd">#</span>), 1750 Hz burst, emergency alert, VOX, TO/CO/SE scan, Bluetooth app on the 910B</td></tr>
+      </table>
+      <p class="small"><b>Best job:</b> the "can't get it wrong" ham radio. Because it only transmits inside the ham bands, it is the one to hand a newly licensed family member.</p>
+      <p class="small"><b>From your manual:</b> airband is automatic. Press <span class="kbd">VFO/MR</span>, type any frequency from 108 to 136 MHz, and the radio switches to AM receive by itself.</p>
+      <p class="small"><a href="/radios/#u-rt910">Photos and button practice for this radio</a></p>
+    </div>
+
+    <div class="box">
+      <h3>Retevis RT97 repeater</h3>
+      <span class="tag">Repeater</span>
+      <table>
+        <tr><th>Channels</th><td>16, selected with + and −</td></tr>
+        <tr><th>Power in</th><td>DC 12–24 V, from its adapter or vehicle power</td></tr>
+        <tr><th>Ports</th><td>ANT (antenna), 4-pin power / program. It turns on when the adapter is plugged in.</td></tr>
+        <tr><th>Versions</th><td>V/U (136–174 / 400–470 MHz) or GMRS. The label says which.</td></tr>
+        <tr><th>Display</th><td>CT and DCS tone flags, narrow-band flag, high / low power, key lock, repeat indicator bar</td></tr>
+        <tr><th>Mounting</th><td>Fixed or mobile, dust-proof housing</td></tr>
+      </table>
+      <p class="small"><b>What it does:</b> listens on one frequency and re-transmits on another, at the same moment, so weak handhelds reach each other over a much bigger area. Full detail in <a href="#repeater">Repeaters</a>.</p>
+      <p class="small"><b>Open item:</b> read the version on its label. GMRS version: it pairs with the GM-5RH repeater channels. V/U version: it serves the ham handhelds.</p>
+      <p class="small"><a href="/radios/#u-rt97">Photos and button practice for this radio</a></p>
+    </div>
+  </div>
+
+  <div class="call"><b>Labeling tip</b>Put a strip of colored tape on each antenna: orange for GMRS, blue for ham. In the dark, under stress, color beats reading a screen.</div>
+</section>
+
+<!-- ============ BANDS ============ -->
+<section class="card" id="bands">
+  <h2>Bands, explained plainly</h2>
+  <p>A band is a slice of the radio spectrum. Lower frequencies bend and bounce, so they go far. Higher frequencies travel in straight lines, so they need line of sight but fit in small antennas.</p>
+
+  <figure>
+    <svg viewBox="0 0 960 330" role="img" aria-label="Spectrum chart of HF, VHF and UHF with your radio coverage">
+      <text x="20" y="28" font-size="18" font-weight="700">Where your radios live on the spectrum</text>
+      <!-- axis segments -->
+      <rect x="40" y="50" width="280" height="34" rx="6" class="f-hf"/>
+      <rect x="330" y="50" width="280" height="34" rx="6" class="f-vhf"/>
+      <rect x="620" y="50" width="300" height="34" rx="6" class="f-uhf"/>
+      <text x="180" y="72" font-size="15" text-anchor="middle" class="wt" font-weight="700">HF  3–30 MHz</text>
+      <text x="470" y="72" font-size="15" text-anchor="middle" class="wt" font-weight="700">VHF  30–300 MHz</text>
+      <text x="770" y="72" font-size="15" text-anchor="middle" class="wt" font-weight="700">UHF  300–3000 MHz</text>
+      <text x="180" y="104" font-size="12" text-anchor="middle" class="mute">bounces off the sky · hundreds to thousands of miles</text>
+      <text x="470" y="104" font-size="12" text-anchor="middle" class="mute">line of sight · bends a little over hills</text>
+      <text x="770" y="104" font-size="12" text-anchor="middle" class="mute">line of sight · gets into buildings better</text>
+      <!-- slots -->
+      <g font-size="12">
+        <rect x="60" y="125" width="240" height="22" rx="4" class="f-hf" opacity=".85"/><text x="180" y="140" text-anchor="middle" class="wt">X6100: 160 m to 10 m ham bands</text>
+        <rect x="330" y="125" width="40" height="22" rx="4" class="f-hf" opacity=".85"/><text x="350" y="140" text-anchor="middle" class="wt">6 m</text>
+        <rect x="380" y="125" width="70" height="22" rx="4" class="f-rx"/><text x="415" y="140" text-anchor="middle" class="wt">FM 88–108</text>
+        <rect x="455" y="125" width="60" height="22" rx="4" class="f-rx"/><text x="485" y="140" text-anchor="middle" class="wt">Air 108–136</text>
+        <rect x="520" y="125" width="40" height="22" rx="4" class="f-vhf"/><text x="540" y="140" text-anchor="middle" class="wt">2 m</text>
+        <rect x="565" y="125" width="40" height="22" rx="4" class="f-rx"/><text x="585" y="140" text-anchor="middle" class="wt">NOAA</text>
+        <rect x="520" y="155" width="85" height="22" rx="4" class="f-vhf" opacity=".7"/><text x="562" y="170" text-anchor="middle" class="wt">1.25 m 222</text>
+        <rect x="640" y="125" width="70" height="22" rx="4" class="f-uhf"/><text x="675" y="140" text-anchor="middle" class="wt">70 cm 420–450</text>
+        <rect x="720" y="125" width="80" height="22" rx="4" class="f-gmrs"/><text x="760" y="140" text-anchor="middle" class="wt">GMRS / FRS 462–467</text>
+        <rect x="810" y="125" width="100" height="22" rx="4" class="f-rx"/><text x="860" y="140" text-anchor="middle" class="wt">Business / public safety</text>
+      </g>
+      <!-- legend -->
+      <g font-size="13">
+        <rect x="40" y="200" width="16" height="16" class="f-vhf"/><text x="62" y="213">Ham you can transmit on (Technician and up)</text>
+        <rect x="40" y="224" width="16" height="16" class="f-hf"/><text x="62" y="237">Ham HF (Technician: limited; General: most phone)</text>
+        <rect x="40" y="248" width="16" height="16" class="f-gmrs"/><text x="62" y="261">GMRS (your GMRS license) and FRS (no license)</text>
+        <rect x="40" y="272" width="16" height="16" class="f-rx"/><text x="62" y="285">Receive only: listen, never transmit</text>
+        <text x="520" y="213" font-weight="700">What "EHF" really is</text>
+        <text x="520" y="235" class="mute">EHF is 30–300 GHz, millimeter wave, radar and 5G backhaul.</text>
+        <text x="520" y="255" class="mute">None of your radios touch it. The band you meant is VHF,</text>
+        <text x="520" y="275" class="mute">where 2 m, 1.25 m, NOAA and airband live.</text>
+      </g>
+    </svg>
+    <figcaption>Not to scale. The left side is squeezed so the busy VHF and UHF slots stay readable.</figcaption>
+  </figure>
+
+  <h3>FM, AM and SSB in one minute</h3>
+  <div class="tw"><table>
+    <tr><th>Mode</th><th>What it is</th><th>Where you'll use it</th></tr>
+    <tr><td><b>FM</b> (narrow)</td><td>Voice rides on small changes in frequency. Quiet when no one talks, clean when signal is strong.</td><td>All VHF / UHF handheld talk: 2 m, 70 cm, 1.25 m, GMRS, FRS. Every handheld in the kit.</td></tr>
+    <tr><td><b>WFM</b> (wide)</td><td>Broadcast FM, wide and hi-fi.</td><td>Receive only: news radio on 88–108 MHz during an outage.</td></tr>
+    <tr><td><b>AM</b></td><td>Voice rides on changes in strength. Two stations on top of each other can both be heard.</td><td>Receive only on airband 108–136 MHz. Aircraft use AM on purpose so a blocked call is still heard.</td></tr>
+    <tr><td><b>SSB</b> (USB / LSB)</td><td>AM with the wasted parts stripped out. Goes far on little power.</td><td>HF voice on the X6100. LSB below 10 MHz, USB above, by convention.</td></tr>
+    <tr><td><b>CW and digital</b></td><td>Morse, FT8, JS8Call, Winlink and others.</td><td>HF on the X6100 when voice won't get through. Gets out with a fraction of the power.</td></tr>
+  </table></div>
+
+  <h3>The bands you can actually use</h3>
+  <div class="tw"><table>
+    <tr><th>Band</th><th class="n">Frequencies</th><th>Who</th><th>Which radio</th><th>Personality</th></tr>
+    <tr><td>2 m</td><td class="n">144–148 MHz</td><td>Ham, Technician+</td><td>TD-H3, AR-152, 5RH PRO, RT-910</td><td>The workhorse. Most repeaters, most people, best handheld range.</td></tr>
+    <tr><td>1.25 m</td><td class="n">222–225 MHz</td><td>Ham, Technician+</td><td>TD-H3 Plus</td><td>Quiet. Few users, few radios. A good private ham lane.</td></tr>
+    <tr><td>70 cm</td><td class="n">420–450 MHz</td><td>Ham, Technician+</td><td>TD-H3, AR-152, 5RH PRO, RT-910</td><td>Short antennas, better inside buildings, lots of linked repeaters.</td></tr>
+    <tr><td>GMRS</td><td class="n">462–467 MHz</td><td>GMRS license (family)</td><td>GM-5RH</td><td>Family and neighborhood. Talks to FRS on shared channels.</td></tr>
+    <tr><td>FRS</td><td class="n">462–467 MHz</td><td>No license</td><td>Store bubble-pack radios</td><td>Low power, fixed antennas. Perfect for neighbors and kids.</td></tr>
+    <tr><td>HF</td><td class="n">1.8–30 MHz</td><td>Ham; most phone needs General</td><td>X6100</td><td>Long distance. Changes with time of day and the sun.</td></tr>
+    <tr><td>6 m</td><td class="n">50–54 MHz</td><td>Ham, Technician+</td><td>X6100</td><td>"Magic band." Mostly local, then wide open in summer.</td></tr>
+  </table></div>
+</section>
+
+<!-- ============ RANGE ============ -->
+<section class="card" id="range">
+  <h2>Range and coverage</h2>
+  <p>On VHF and UHF, range is mostly about <b>antenna height</b>, then antenna quality, then power. Doubling power buys you surprisingly little. Getting the antenna 20 feet higher buys you a lot.</p>
+
+  <figure>
+    <svg viewBox="0 0 960 420" role="img" aria-label="Range rings from Gilbert">
+      <text x="20" y="28" font-size="18" font-weight="700">Typical talk range from your house in Gilbert</text>
+      <g transform="translate(330,225)">
+        <circle r="190" class="f-chip" opacity=".55"/><circle r="190" class="lnm" stroke-dasharray="6 5"/>
+        <circle r="135" class="f-chip" opacity=".75"/><circle r="135" class="lnm" stroke-dasharray="6 5"/>
+        <circle r="80" class="f-chip"/><circle r="80" class="lnm" stroke-dasharray="6 5"/>
+        <circle r="35" class="f-card"/><circle r="35" class="acc" stroke-width="2"/>
+        <circle r="5" class="f-red"/>
+        <text y="-40" text-anchor="middle" font-size="12" font-weight="700">1–3 mi</text>
+        <text y="-85" text-anchor="middle" font-size="12" font-weight="700">5–15 mi</text>
+        <text y="-140" text-anchor="middle" font-size="12" font-weight="700">20–40 mi</text>
+        <text y="-195" text-anchor="middle" font-size="12" font-weight="700">40+ mi linked</text>
+        <text x="8" y="18" font-size="12">Home</text>
+        <!-- Usery -->
+        <polygon points="105,-80 120,-108 135,-80" class="f-gold"/>
+        <text x="140" y="-86" font-size="12">Usery Pass repeaters</text>
+        <line x1="5" y1="-3" x2="117" y2="-95" class="gold" stroke-width="2" stroke-dasharray="4 3"/>
+        <!-- South Mountain -->
+        <polygon points="-170,-15 -155,-40 -140,-15" class="f-gold"/>
+        <text x="-235" y="-46" font-size="12">South Mtn</text>
+      </g>
+      <g font-size="13">
+        <rect x="600" y="60" width="340" height="320" rx="12" class="f-card"/>
+        <text x="618" y="88" font-weight="700">Ring by ring</text>
+        <circle cx="628" cy="112" r="7" class="f-card" stroke="var(--accent)" stroke-width="2"/><text x="644" y="117">Handheld to handheld, simplex</text>
+        <text x="644" y="135" class="mute" font-size="12">Flat suburb, walls and block fences</text>
+        <circle cx="628" cy="162" r="7" class="f-chip"/><text x="644" y="167">Base or vehicle to base, simplex</text>
+        <text x="644" y="185" class="mute" font-size="12">Antenna on the roof or a mag-mount</text>
+        <circle cx="628" cy="212" r="7" class="f-chip" opacity=".75"/><text x="644" y="217">Handheld through a mountaintop repeater</text>
+        <text x="644" y="235" class="mute" font-size="12">147.120 lists a 40-mile radius</text>
+        <circle cx="628" cy="262" r="7" class="f-chip" opacity=".55"/><text x="644" y="267">Linked repeaters, AllStar, EchoLink</text>
+        <text x="644" y="285" class="mute" font-size="12">Statewide or wider, if the links are up</text>
+        <text x="618" y="320" font-weight="700">HF is a different animal</text>
+        <text x="618" y="340" class="mute" font-size="12">NVIS: 0–300 mi. Skywave: 500–3,000+ mi.</text>
+        <text x="618" y="358" class="mute" font-size="12">See the HF section.</text>
+      </g>
+    </svg>
+    <figcaption>Rings are typical, not promises. Terrain, buildings, antenna and the other station's setup move every number.</figcaption>
+  </figure>
+
+  <h3>The horizon rule</h3>
+  <p>VHF and UHF go to the radio horizon and a little past it. Each antenna's horizon in miles is about <b>1.41 × √(height in feet)</b>. Add both antennas together.</p>
+  <figure>
+    <svg viewBox="0 0 960 230" role="img" aria-label="Line of sight between two antennas over the curve of the earth">
+      <path d="M20 200 Q480 120 940 200" class="lnm" stroke-width="3"/>
+      <text x="480" y="222" text-anchor="middle" class="mute" font-size="12">curve of the earth (exaggerated)</text>
+      <line x1="120" y1="178" x2="120" y2="128" class="ln" stroke-width="3"/>
+      <circle cx="120" cy="125" r="5" class="f-acc"/>
+      <text x="120" y="112" text-anchor="middle" font-size="13">Your antenna</text>
+      <line x1="840" y1="178" x2="840" y2="60" class="ln" stroke-width="3"/>
+      <circle cx="840" cy="57" r="5" class="f-red"/>
+      <text x="840" y="44" text-anchor="middle" font-size="13">Repeater on a peak</text>
+      <line x1="120" y1="125" x2="840" y2="57" class="acc" stroke-width="2" stroke-dasharray="7 5"/>
+      <text x="480" y="80" text-anchor="middle" font-size="14" font-weight="700">Clear path = solid copy</text>
+      <text x="300" y="155" text-anchor="middle" class="mute" font-size="12">your horizon</text>
+      <text x="660" y="155" text-anchor="middle" class="mute" font-size="12">its horizon</text>
+    </svg>
+  </figure>
+  <div class="box noprint">
+    <h4>Horizon calculator</h4>
+    <div class="calc">
+      <label>Your antenna height (ft)<input id="h1" type="number" value="5" min="0"></label>
+      <label>Other antenna height (ft)<input id="h2" type="number" value="5" min="0"></label>
+      <button class="btn pri" type="button" id="calcBtn">Calculate</button>
+      <div><div class="muted small">Line-of-sight distance</div><div class="result" id="calcOut">6.3 miles</div></div>
+    </div>
+    <p class="small muted">Try 5 ft (handheld) against 2,500 ft (a repeater on a peak above the Valley floor) and you'll see why repeaters matter. Real range in a suburb is usually well under the number, because roofs, block walls and trees soak up signal.</p>
+  </div>
+
+  <h3>Optimal setup, by band</h3>
+  <div class="tw"><table>
+    <tr><th>Band</th><th>Best situation</th><th>Weak spot</th></tr>
+    <tr><td>2 m</td><td>Outdoors, high ground, or into a repeater. Best for car to house across town.</td><td>Inside steel and concrete buildings.</td></tr>
+    <tr><td>70 cm and GMRS</td><td>In and around buildings, parking garages, inside the house.</td><td>Open distance; trees and foliage hurt it more than 2 m.</td></tr>
+    <tr><td>1.25 m</td><td>Quiet family ham channel, simplex.</td><td>Few repeaters and few radios.</td></tr>
+    <tr><td>HF NVIS (40 / 60 / 80 m)</td><td>Arizona-wide, behind mountains, no infrastructure.</td><td>Noise, antenna size, depends on time of day.</td></tr>
+    <tr><td>HF skywave (20 / 40 m)</td><td>Gilbert to Pennsylvania and Maryland.</td><td>Skips over nearby stations; changes with the sun.</td></tr>
+  </table></div>
+</section>
+
+<!-- ============ REPEATER ============ -->
+<section class="card" id="repeater">
+  <h2>Repeaters: what they do and how to use one</h2>
+  <p>A repeater is a radio on a high spot that listens on one frequency (its <b>input</b>) and re-transmits on another (its <b>output</b>) at the same time. Your handheld talks up to the mountain, and the mountain talks down to the whole Valley.</p>
+
+  <figure>
+    <svg viewBox="0 0 960 300" role="img" aria-label="Repeater flow diagram">
+      <text x="20" y="28" font-size="18" font-weight="700">How a repeater relays you</text>
+      <polygon points="400,250 480,90 560,250" class="f-chip"/>
+      <rect x="452" y="62" width="56" height="34" rx="6" class="f-acc"/>
+      <text x="480" y="84" text-anchor="middle" font-size="12" class="wt" font-weight="700">RPT</text>
+      <line x1="480" y1="62" x2="480" y2="36" class="ln" stroke-width="3"/>
+      <text x="480" y="270" text-anchor="middle" class="mute" font-size="12">Usery Pass, 147.120 / 147.720</text>
+      <!-- left HT -->
+      <rect x="90" y="190" width="40" height="70" rx="8" class="f-card"/><line x1="110" y1="190" x2="110" y2="160" class="ln" stroke-width="3"/>
+      <text x="110" y="282" text-anchor="middle" font-size="13">You in Gilbert</text>
+      <!-- right HT -->
+      <rect x="830" y="190" width="40" height="70" rx="8" class="f-card"/><line x1="850" y1="190" x2="850" y2="160" class="ln" stroke-width="3"/>
+      <text x="850" y="282" text-anchor="middle" font-size="13">Family in Scottsdale</text>
+      <!-- arrows -->
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--accent2)"/></marker>
+      <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs>
+      <path d="M125 160 Q250 70 448 76" class="red" stroke-width="3" marker-end="url(#ar)"/>
+      <text x="210" y="98" font-size="13" font-weight="700">1. You transmit on the INPUT</text>
+      <text x="210" y="116" class="mute" font-size="12">147.720 MHz + tone 162.2</text>
+      <path d="M512 76 Q700 70 835 160" class="okl" stroke-width="3" marker-end="url(#ag)"/>
+      <text x="620" y="98" font-size="13" font-weight="700">2. Repeater sends on the OUTPUT</text>
+      <text x="620" y="116" class="mute" font-size="12">147.120 MHz, everyone hears it</text>
+      <text x="480" y="160" text-anchor="middle" font-size="12">Your radio does the math:</text>
+      <text x="480" y="176" text-anchor="middle" font-size="12">listen 147.120, talk +0.600</text>
+    </svg>
+  </figure>
+
+  <h3>The three settings that make or break it</h3>
+  <div class="grid g3">
+    <div class="box"><h4>Offset (shift)</h4><p class="small">How far the input is from the output. 2 m: 0.600 MHz. 1.25 m: 1.6 MHz down. 70 cm and GMRS: 5 MHz. Direction (+ or −) is listed with every repeater.</p></div>
+    <div class="box"><h4>Tone (CTCSS / DCS)</h4><p class="small">A low hum under your voice that opens the repeater. Wrong tone and the repeater simply ignores you. Most East Valley 2 m machines use 162.2 Hz; most 70 cm use 100.0 Hz.</p></div>
+    <div class="box"><h4>Bandwidth</h4><p class="small">Ham repeaters here are wide FM (25 kHz). GMRS main channels are 20 kHz. Set narrow and you'll sound quiet and thin.</p></div>
+  </div>
+
+  <h3>Steps: program a repeater by hand (TD-H3, AR-152, 5RH PRO, RT-910)</h3>
+  <ol class="steps">
+    <li>Switch to frequency (VFO) mode with <span class="kbd">VFO/MR</span>.</li>
+    <li>Type the <b>output</b> frequency: <span class="kbd">147120</span>.</li>
+    <li>In the menu, set <b>offset</b> to 0.600 and <b>shift direction</b> to +.</li>
+    <li>Set the <b>transmit tone</b> (T-CTCSS) to 162.2. Set receive tone (R-CTCSS) to 162.2 only if you want silence until the repeater speaks.</li>
+    <li>Set power to high and bandwidth to wide.</li>
+    <li>Save it to a memory channel and give it a name, for example <span class="kbd">USERY2M</span>.</li>
+    <li>Key up briefly: "W7XXX testing." You should hear the repeater's tail (a short burst of carrier or a courtesy beep) when you let go.</li>
+  </ol>
+  <p class="small muted">Menu names differ by radio. For more than a few channels, use the Bluetooth app on the TD-H3, AR-152 or RT-910B, or CHIRP on a laptop, and clone the same file to every radio.</p>
+
+  <h3>Your RT97: setup</h3>
+  <ol class="steps">
+    <li><b>Identify it.</b> Read the FCC ID on the label and look it up. That tells you the band and whether it's certified for GMRS. This decides everything else.</li>
+    <li><b>Pick the legal home.</b> On GMRS it must be a GMRS-certified repeater, on a repeater pair (output 462.550–462.725, input 467.550–467.725), under your GMRS license. On ham, use an in-band split and coordinate the pair before putting it on the air.</li>
+    <li><b>Program one channel</b> through the power / program port: RX = input, TX = output, tone set, narrow off for ham, power low to start.</li>
+    <li><b>Antenna up.</b> A good outdoor antenna on the roof or a mast, fed with low-loss coax. Height is the whole point of a repeater.</li>
+    <li><b>Power for outages.</b> Run it from a 12 V battery with a charger or small solar panel floating it. The 12–24 V input makes this easy.</li>
+    <li><b>Test.</b> Two handhelds, one inside the house and one walking the neighborhood. Mark the spots where it drops on a map.</li>
+    <li><b>Identify.</b> On ham, the repeater must send your call sign at least every 10 minutes while in use. On GMRS, every 15 minutes.</li>
+  </ol>
+  <div class="call warn"><b>Single-antenna gotcha</b>A repeater that transmits and receives through one antenna needs a duplexer, a filter that keeps its own transmitter from deafening its receiver. If your range is great on the output but the repeater can't hear people a few blocks away, that's "desense." Lower its power or add filtering.</div>
+  <p><b>What it buys you:</b> a roof-mounted repeater in Gilbert can turn a 1-mile handheld neighborhood into a 2-to-4-mile neighborhood, and it keeps working when cell and internet are both down.</p>
+</section>
+
+<!-- ============ OUTAGE ============ -->
+<section class="card" id="outage">
+  <h2>Outage plans</h2>
+  <p>Work down the ladder. Use the simplest thing that still works, and move down only when it fails.</p>
+
+  <figure>
+    <svg viewBox="0 0 960 470" role="img" aria-label="Decision tree for which communication to use">
+      <text x="20" y="28" font-size="18" font-weight="700">What do I use right now?</text>
+      <defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--mute)"/></marker></defs>
+      <!-- Q1 -->
+      <rect x="330" y="48" width="300" height="46" rx="10" class="f-card"/>
+      <text x="480" y="77" text-anchor="middle" font-size="14" font-weight="700">Is the cell network working?</text>
+      <line x1="400" y1="94" x2="200" y2="140" class="lnm" stroke-width="2" marker-end="url(#ak)"/>
+      <line x1="560" y1="94" x2="720" y2="140" class="lnm" stroke-width="2" marker-end="url(#ak)"/>
+      <text x="280" y="115" font-size="13" font-weight="700">Yes</text>
+      <text x="650" y="115" font-size="13" font-weight="700">No</text>
+      <!-- yes branch -->
+      <rect x="40" y="142" width="320" height="86" rx="10" class="f-chip"/>
+      <text x="200" y="166" text-anchor="middle" font-size="13" font-weight="700">Internet down, cell up</text>
+      <text x="200" y="186" text-anchor="middle" font-size="12">Call and text. Texts get through when calls don't.</text>
+      <text x="200" y="204" text-anchor="middle" font-size="12">Radio for local news: NOAA 162.550, FM broadcast.</text>
+      <text x="200" y="220" text-anchor="middle" font-size="12">Check in on GMRS so the plan stays fresh.</text>
+      <!-- no branch -->
+      <rect x="560" y="142" width="340" height="46" rx="10" class="f-card"/>
+      <text x="730" y="171" text-anchor="middle" font-size="14" font-weight="700">Is the person within a few miles?</text>
+      <line x1="640" y1="188" x2="560" y2="240" class="lnm" stroke-width="2" marker-end="url(#ak)"/>
+      <line x1="820" y1="188" x2="840" y2="240" class="lnm" stroke-width="2" marker-end="url(#ak)"/>
+      <text x="580" y="212" font-size="13" font-weight="700">Yes</text>
+      <text x="842" y="212" font-size="13" font-weight="700">No</text>
+      <rect x="400" y="242" width="300" height="104" rx="10" class="f-chip"/>
+      <text x="550" y="264" text-anchor="middle" font-size="13" font-weight="700">Neighborhood</text>
+      <text x="550" y="284" text-anchor="middle" font-size="12">1. GMRS family channel (GM-5RH)</text>
+      <text x="550" y="302" text-anchor="middle" font-size="12">2. Your RT97, if it's on the air</text>
+      <text x="550" y="320" text-anchor="middle" font-size="12">3. Ham simplex 146.520 or 1.25 m</text>
+      <text x="550" y="338" text-anchor="middle" font-size="12">4. FRS for unlicensed neighbors</text>
+      <rect x="720" y="242" width="220" height="104" rx="10" class="f-chip"/>
+      <text x="830" y="264" text-anchor="middle" font-size="13" font-weight="700">Across the Valley</text>
+      <text x="830" y="284" text-anchor="middle" font-size="12">1. Usery 147.120 or 449.600</text>
+      <text x="830" y="302" text-anchor="middle" font-size="12">2. Other Valley repeaters</text>
+      <text x="830" y="320" text-anchor="middle" font-size="12">3. Base-to-base simplex</text>
+      <text x="830" y="338" text-anchor="middle" font-size="12">4. HF NVIS on 40 m / 80 m</text>
+      <line x1="830" y1="346" x2="830" y2="380" class="lnm" stroke-width="2" marker-end="url(#ak)"/>
+      <rect x="560" y="382" width="380" height="72" rx="10" class="f-card"/>
+      <text x="750" y="404" text-anchor="middle" font-size="13" font-weight="700">Out of state (sisters in PA, dad in MD)</text>
+      <text x="750" y="424" text-anchor="middle" font-size="12">X6100 on 20 m by day, 40 m by night. Pre-set schedule.</text>
+      <text x="750" y="442" text-anchor="middle" font-size="12">Or relay through a ham who has internet (radiogram).</text>
+      <!-- always -->
+      <rect x="40" y="260" width="320" height="120" rx="10" class="f-card"/>
+      <text x="200" y="284" text-anchor="middle" font-size="13" font-weight="700">Always, in every case</text>
+      <text x="200" y="306" text-anchor="middle" font-size="12">Listen first. Keep transmissions short.</text>
+      <text x="200" y="324" text-anchor="middle" font-size="12">Check in on the schedule: top of each hour.</text>
+      <text x="200" y="342" text-anchor="middle" font-size="12">Save batteries: low power, radios off between.</text>
+      <text x="200" y="360" text-anchor="middle" font-size="12">Life threat and nothing else works: any radio.</text>
+    </svg>
+  </figure>
+
+  <h3>Internet down, cell still up</h3>
+  <ol class="steps">
+    <li>Use the phone. Texts need far less network than calls and keep retrying.</li>
+    <li>Turn on NOAA weather (KEC94, 162.550 MHz from South Mountain) and FM news on any handheld.</li>
+    <li>Do a family GMRS check-in so everyone knows the radios work and are charged.</li>
+    <li>Start charging everything. An internet outage can turn into a power outage.</li>
+  </ol>
+  <p class="small"><b>Why:</b> radio is your backup, not your first move, while phones still work. Use the quiet time to get ready.</p>
+
+  <h3>Cell down (towers out or jammed with traffic)</h3>
+  <ol class="steps">
+    <li>Family switches to the GMRS plan channel at the next scheduled check-in.</li>
+    <li>You monitor 147.120 (Superstition ARC, listed as emergency-power equipped) and 146.520 simplex for news and nets.</li>
+    <li>If a net starts, check in with your call sign, location and "no traffic" or your message. Don't chit-chat on a working net.</li>
+    <li>For your sisters and dad, wait for the scheduled HF window, or pass a short message to a net station who can relay it.</li>
+  </ol>
+  <p class="small"><b>Why:</b> towers usually have a few hours of battery. After that, or during a crush of calls, they're unreliable. Repeaters on mountaintops often have bigger battery and generator backup.</p>
+
+  <h3>Everything down (power, internet, cell, maybe repeaters)</h3>
+  <ol class="steps">
+    <li>Go to simplex. Repeaters may be off the air; radio-to-radio always works within range.</li>
+    <li>Move antennas up: a handheld on the second floor or roof beats one in the kitchen.</li>
+    <li>Run the battery budget: one radio on monitor at a time, the rest off until check-in.</li>
+    <li>Bring your RT97 up on battery if you've got it set up. It becomes the neighborhood's mountaintop.</li>
+    <li>HF NVIS for Arizona-wide contact, HF skywave for out of state.</li>
+  </ol>
+  <div class="call stop"><b>Life-or-death exception</b>If someone's life is in immediate danger and no other way to call for help works, FCC rules allow you to use any radio on any frequency to get help. That's the only exception. When the danger ends, so does the exception.</div>
+</section>
+
+<!-- ============ LOCAL ============ -->
+<section class="card" id="local">
+  <h2>Reaching just your people in Gilbert</h2>
+  <p>A radio plan that works has four parts: <b>who</b>, <b>where on the dial</b>, <b>when</b>, and <b>where to meet if radio fails</b>.</p>
+
+  <figure>
+    <svg viewBox="0 0 960 420" role="img" aria-label="Family and neighborhood communication layout">
+      <text x="20" y="28" font-size="18" font-weight="700">Family and neighborhood comms layout</text>
+      <!-- house -->
+      <polygon points="390,190 480,120 570,190" class="f-acc"/>
+      <rect x="405" y="190" width="150" height="100" class="f-card"/>
+      <text x="480" y="220" text-anchor="middle" font-size="14" font-weight="700">Home base</text>
+      <text x="480" y="240" text-anchor="middle" font-size="12">AR-152 on charge</text>
+      <text x="480" y="256" text-anchor="middle" font-size="12">X6100 for HF</text>
+      <text x="480" y="272" text-anchor="middle" font-size="12">RT97 repeater on roof</text>
+      <line x1="480" y1="120" x2="480" y2="70" class="ln" stroke-width="3"/>
+      <circle cx="480" cy="66" r="5" class="f-red"/>
+      <!-- family -->
+      <g font-size="12">
+        <circle cx="150" cy="140" r="38" class="f-chip"/><text x="150" y="137" text-anchor="middle" font-weight="700">Family</text><text x="150" y="153" text-anchor="middle">GM-5RH</text>
+        <circle cx="150" cy="290" r="38" class="f-chip"/><text x="150" y="287" text-anchor="middle" font-weight="700">Vehicle</text><text x="150" y="303" text-anchor="middle">ham + GMRS</text>
+        <circle cx="810" cy="140" r="42" class="f-chip"/><text x="810" y="137" text-anchor="middle" font-weight="700">Neighbors</text><text x="810" y="153" text-anchor="middle">FRS / GMRS</text>
+        <circle cx="810" cy="290" r="42" class="f-chip"/><text x="810" y="287" text-anchor="middle" font-weight="700">School</text><text x="810" y="303" text-anchor="middle">rally point</text>
+      </g>
+      <line x1="188" y1="148" x2="405" y2="210" class="okl" stroke-width="3"/>
+      <text x="250" y="168" font-size="12" font-weight="700">GMRS plan channel</text>
+      <line x1="188" y1="282" x2="405" y2="262" class="acc" stroke-width="3"/>
+      <text x="230" y="262" font-size="12" font-weight="700">2 m simplex or repeater</text>
+      <line x1="555" y1="210" x2="768" y2="148" class="okl" stroke-width="3" stroke-dasharray="6 4"/>
+      <text x="610" y="168" font-size="12" font-weight="700">FRS / GMRS ch 1–7</text>
+      <line x1="555" y1="262" x2="768" y2="285" class="gold" stroke-width="3" stroke-dasharray="3 4"/>
+      <text x="610" y="292" font-size="12" font-weight="700">walk or drive if no answer</text>
+      <!-- out of area -->
+      <rect x="330" y="330" width="300" height="70" rx="10" class="f-card"/>
+      <text x="480" y="356" text-anchor="middle" font-size="13" font-weight="700">Usery repeaters · HF to PA and MD</text>
+      <text x="480" y="376" text-anchor="middle" font-size="12">147.120 · 449.600 · 20 m / 40 m windows</text>
+      <line x1="480" y1="290" x2="480" y2="330" class="hf" stroke="var(--hf)" stroke-width="3"/>
+    </svg>
+  </figure>
+
+  <h3>Steps to set up your family net</h3>
+  <ol class="steps">
+    <li><b>Get the GMRS license.</b> $35 for 10 years, no exam, you must be 18 or older. It covers your immediate family, including your son and in-laws, even if they don't live with you.</li>
+    <li><b>Pick a primary and a backup GMRS channel.</b> Pick a 15–22 channel for full power, add a tone so other traffic stays muted, and name it FAMILY-1. Pick a second one as FAMILY-2.</li>
+    <li><b>Program every GM-5RH the same way.</b> Use the one-touch pairing to copy the setup radio to radio.</li>
+    <li><b>Set a schedule.</b> Example: listen on FAMILY-1 at the top of every hour for 5 minutes, 7 AM to 10 PM. Radios can be off between check-ins to save battery.</li>
+    <li><b>Pick rally points</b> for when radio fails: one in the neighborhood, one outside Gilbert.</li>
+    <li><b>Add neighbors.</b> Any neighbor with a store-bought FRS radio can join on channels 1–7. Agree on one channel and one time.</li>
+    <li><b>Print the card below</b> and put it in every radio pouch, go-bag and glovebox.</li>
+  </ol>
+  <div class="call"><b>Why tones help, and why they don't hide you</b>A tone keeps your radio quiet until your family talks, so you don't hear everyone else on the channel. Everyone else can still hear you. Assume every transmission is public.</div>
+
+  <h3>Family comms card <span class="muted small noprint">(fills in and saves on this device)</span></h3>
+  <div class="plan" id="plan">
+    <label>GMRS call sign<input data-k="gmrs" placeholder="WRXX123"></label>
+    <label>Your ham call sign<input data-k="ham" placeholder="W7XXX"></label>
+    <label>FAMILY-1 (channel + tone)<input data-k="f1" placeholder="GMRS 18, tone 136.5"></label>
+    <label>FAMILY-2 (channel + tone)<input data-k="f2" placeholder="GMRS 16, tone 136.5"></label>
+    <label>Neighbor FRS channel<input data-k="frs" placeholder="FRS 3, no tone"></label>
+    <label>Ham repeater<input data-k="rpt" placeholder="147.120 +0.6, 162.2"></label>
+    <label>Ham simplex<input data-k="smp" placeholder="146.520"></label>
+    <label>Check-in schedule<input data-k="sched" placeholder="Top of hour, 5 min"></label>
+    <label>HF window to PA / MD<input data-k="hf" placeholder="7:00 PM AZ, 40 m"></label>
+    <label>Rally point 1<input data-k="r1" placeholder="Neighborhood park"></label>
+    <label>Rally point 2<input data-k="r2" placeholder="Outside Gilbert"></label>
+    <label>Out-of-state contact<input data-k="oos" placeholder="Name and number"></label>
+  </div>
+  <p class="noprint"><button class="btn" type="button" id="clearPlan">Clear card</button> <span class="small muted" id="planNote"></span></p>
+</section>
+
+<!-- ============ FREQS ============ -->
+<section class="card" id="freqs">
+  <h2>Frequencies</h2>
+  <p class="muted small">Repeater details checked against RepeaterBook's Arizona listings on November 29, 2026. Repeaters change. Re-check before you rely on one, and listen before you transmit.</p>
+
+  <h3>East Valley ham repeaters to program first</h3>
+  <div class="tw"><table>
+    <tr><th class="n">Output</th><th>Offset</th><th class="n">Tone</th><th>Call</th><th>Site</th><th>Notes</th></tr>
+    <tr><td class="n">147.120</td><td>+0.6</td><td class="n">162.2</td><td>WB7TJD</td><td>Usery Mtn, Mesa</td><td>Superstition ARC. 40-mile listed radius, emergency power, linked full time to 449.600. Weekday drivetime net 7 AM.</td></tr>
+    <tr><td class="n">449.600</td><td>−5</td><td class="n">100.0</td><td>WB7TJD</td><td>Mesa</td><td>Linked to 147.120</td></tr>
+    <tr><td class="n">146.860</td><td>−0.6</td><td class="n">162.2</td><td>W7ARA</td><td>Usery Pass, Mesa</td><td></td></tr>
+    <tr><td class="n">147.020</td><td>+0.6</td><td class="n">162.2</td><td>W7BSA</td><td>Usery Pass, Mesa</td><td></td></tr>
+    <tr><td class="n">146.980</td><td>−0.6</td><td class="n">100.0</td><td>K7TMP</td><td>Tempe, Bell Butte</td><td></td></tr>
+    <tr><td class="n">146.720</td><td>−0.6</td><td class="n">100.0</td><td>K7DAD</td><td>Mesa</td><td></td></tr>
+    <tr><td class="n">147.240</td><td>+0.6</td><td class="n">162.2</td><td>W7ARA</td><td>Shaw Butte, Phoenix</td><td>North Valley coverage</td></tr>
+    <tr><td class="n">449.100</td><td>−5</td><td class="n">100.0</td><td>W7ARA</td><td>Usery Pass, Mesa</td><td></td></tr>
+    <tr><td class="n">443.050</td><td>+5</td><td class="n">100.0</td><td>W7MOT</td><td>South Mtn, Phoenix</td><td>Chandler Ham Radio Club's weekly net runs here</td></tr>
+    <tr><td class="n">447.500</td><td>−5</td><td class="n">100.0</td><td>KD7KEE</td><td>Chandler Public Safety Bldg</td><td></td></tr>
+    <tr><td class="n">449.475</td><td>−5</td><td class="n">136.5</td><td>KF6EZT</td><td>Queen Creek</td><td></td></tr>
+    <tr><td class="n">449.325</td><td>−5</td><td class="n">100.0</td><td>N7DJZ</td><td>San Tan Valley</td><td></td></tr>
+  </table></div>
+
+  <h3>Simplex (radio to radio, no repeater)</h3>
+  <div class="tw"><table>
+    <tr><th class="n">Frequency</th><th>Use</th></tr>
+    <tr><td class="n">146.520</td><td>National 2 m FM calling frequency. The first place to call or listen.</td></tr>
+    <tr><td class="n">446.000</td><td>National 70 cm FM calling frequency.</td></tr>
+    <tr><td class="n">223.500</td><td>1.25 m FM calling frequency (TD-H3 Plus).</td></tr>
+    <tr><td class="n">52.525</td><td>6 m FM calling (X6100).</td></tr>
+    <tr><td class="n">29.600</td><td>10 m FM calling (X6100, Technicians allowed).</td></tr>
+  </table></div>
+
+  <h3>GMRS and FRS channels</h3>
+  <div class="tw"><table>
+    <tr><th>Ch</th><th class="n">MHz</th><th>GMRS power</th><th>FRS power</th><th>Note</th></tr>
+    <tr><td>1–7</td><td class="n">462.5625 – 462.7125 (every 25 kHz)</td><td>5 W</td><td>2 W</td><td>Shared with FRS. Best for talking with unlicensed neighbors.</td></tr>
+    <tr><td>8–14</td><td class="n">467.5625 – 467.7125</td><td>0.5 W</td><td>0.5 W</td><td>Low power only. Short range.</td></tr>
+    <tr><td>15–22</td><td class="n">462.550 – 462.725 (every 25 kHz)</td><td>50 W</td><td>2 W</td><td>Full-power GMRS. Pick your family channels here.</td></tr>
+    <tr><td>RP15–RP22</td><td class="n">Out 462.550–462.725 / In 467.550–467.725</td><td>50 W</td><td>none</td><td>GMRS repeater pairs, +5 MHz input.</td></tr>
+  </table></div>
+  <p class="small">Channel 20 (462.675) with a 141.3 Hz tone is a widely used travel and emergency convention. It's a custom, not a rule, and nobody is guaranteed to be listening.</p>
+  <p class="small"><b>GMRS repeaters near you:</b> none showed up in public listings for Gilbert. Search myGMRS for the East Valley; many owners require you to ask permission before using theirs.</p>
+
+  <h3>Listen-only</h3>
+  <div class="tw"><table>
+    <tr><th>What</th><th class="n">Frequency</th><th>Why</th></tr>
+    <tr><td>NOAA Weather Radio KEC94, Phoenix</td><td class="n">162.550</td><td>From South Mountain. Covers Maricopa and northwest Pinal counties. Storm, dust and heat warnings.</td></tr>
+    <tr><td>Other NOAA channels</td><td class="n">162.400 – 162.525</td><td>Scan them on a road trip; each region uses one.</td></tr>
+    <tr><td>Airband</td><td class="n">108 – 136 (AM)</td><td>Aircraft and towers. Look up Sky Harbor, Falcon Field, Chandler and Mesa Gateway frequencies before you need them.</td></tr>
+    <tr><td>FM broadcast</td><td class="n">88 – 108</td><td>News and emergency alerts during an outage.</td></tr>
+  </table></div>
+  <div class="call warn"><b>Police and fire</b>East Valley public safety runs on digital trunked radio. None of these analog handhelds will follow it. That job belongs to your SDR listening station with trunking software.</div>
+
+  <h3>How to get frequencies yourself</h3>
+  <ol class="steps">
+    <li><b>RepeaterBook app:</b> search "Gilbert, AZ," filter to on-air FM. Download the area for offline use before you need it.</li>
+    <li><b>CHIRP or the radio's app:</b> import the list straight into the radio instead of typing.</li>
+    <li><b>myGMRS:</b> GMRS repeaters, with the owner's access rules.</li>
+    <li><b>Local clubs:</b> Superstition ARC (147.120) and Chandler Ham Radio Club (443.050) run weekly nets. Check in, and you'll learn which machines are actually alive.</li>
+    <li><b>Arizona ARES:</b> ask the Maricopa County emergency coordinator for current net and simplex frequencies; emergency plans don't get posted widely.</li>
+    <li><b>Search mode:</b> the one-touch search on the GM-5RH, AR-152 and 5RH PRO will read a nearby radio's frequency and tone. Handy for matching a neighbor's FRS radio.</li>
+  </ol>
+</section>
+
+<!-- ============ HF ============ -->
+<section class="card" id="hf">
+  <h2>HF and the Xiegu X6100</h2>
+  <p>The X6100 is a portable HF and 6 m radio: SSB, CW, AM, FM and digital, with a built-in battery and antenna tuner. It's the one radio in the kit that doesn't need line of sight or any tower.</p>
+
+  <figure>
+    <svg viewBox="0 0 960 300" role="img" aria-label="NVIS versus long distance skywave">
+      <text x="20" y="28" font-size="18" font-weight="700">Two ways HF gets there</text>
+      <path d="M20 80 Q480 20 940 80" class="hf" stroke="var(--hf)" stroke-width="3" fill="none" stroke-dasharray="8 5"/>
+      <text x="480" y="56" text-anchor="middle" font-size="13" class="mute">ionosphere, about 150–250 miles up</text>
+      <path d="M20 260 L940 260" class="lnm" stroke-width="3"/>
+      <!-- NVIS -->
+      <circle cx="160" cy="252" r="6" class="f-acc"/>
+      <path d="M160 252 Q175 70 195 66 Q215 70 230 252" class="acc" stroke-width="3"/>
+      <path d="M160 252 Q140 70 125 66 Q110 70 95 252" class="acc" stroke-width="3"/>
+      <text x="160" y="282" text-anchor="middle" font-size="13" font-weight="700">NVIS: straight up, straight down</text>
+      <text x="160" y="140" text-anchor="middle" font-size="12">0–300 mi</text>
+      <!-- skywave -->
+      <circle cx="420" cy="252" r="6" class="f-acc"/>
+      <path d="M420 252 Q560 30 700 252" class="red" stroke-width="3"/>
+      <path d="M700 252 Q800 40 900 252" class="red" stroke-width="3" stroke-dasharray="5 4"/>
+      <text x="560" y="282" text-anchor="middle" font-size="13" font-weight="700">Skywave: low angle, long hops</text>
+      <text x="700" y="245" text-anchor="middle" font-size="12">Pennsylvania / Maryland</text>
+      <text x="420" y="240" text-anchor="end" font-size="12">Gilbert</text>
+      <text x="540" y="190" font-size="12">skip zone: you jump right over</text>
+    </svg>
+  </figure>
+
+  <div class="grid g2">
+    <div class="box">
+      <h4>NVIS (Arizona-wide)</h4>
+      <ol class="steps small">
+        <li>String a dipole low, about 10 to 20 feet up, cut for 40 m (about 66 ft end to end) or 80 m.</li>
+        <li>Days: 40 m (7 MHz). Evenings and nights: 80 / 75 m (3.5–4 MHz). 60 m bridges the two.</li>
+        <li>Fills in the gaps between mountains and covers the whole state with no repeaters at all.</li>
+      </ol>
+    </div>
+    <div class="box">
+      <h4>Skywave (out of state)</h4>
+      <ol class="steps small">
+        <li>Gilbert to Chester County, PA, or St. Mary's County, MD, is roughly 2,000 miles.</li>
+        <li>Daytime: 20 m (14 MHz). After dark: 40 m. Agree on a time and frequency in advance.</li>
+        <li>No ham on the other end? Use a relay: a net station or a radiogram, or Winlink email over HF.</li>
+      </ol>
+    </div>
+  </div>
+
+  <h3>What your license lets you do on HF</h3>
+  <div class="tw"><table>
+    <tr><th>Band</th><th>Technician</th><th>General adds</th></tr>
+    <tr><td>80 / 75 m</td><td>CW 3.525–3.600</td><td>Phone 3.800–4.000</td></tr>
+    <tr><td>40 m</td><td>CW 7.025–7.125</td><td>Phone 7.175–7.300</td></tr>
+    <tr><td>20 m</td><td>none</td><td>Phone 14.225–14.350</td></tr>
+    <tr><td>15 m</td><td>CW 21.025–21.200</td><td>Phone 21.275–21.450</td></tr>
+    <tr><td>10 m</td><td>CW and data 28.000–28.300, <b>phone 28.300–28.500</b></td><td>Phone up to 29.700, including FM repeaters</td></tr>
+    <tr><td>17 / 12 / 160 m and 60 m</td><td>none</td><td>Yes (60 m on set channels)</td></tr>
+  </table></div>
+  <div class="call go"><b>The upgrade that matters</b>As a Technician, the X6100 is mostly a 10 m and CW radio. General is what makes it your out-of-state lifeline on 40 m and 20 m voice. That's the exam to pass next.</div>
+</section>
+
+<!-- ============ LEGAL ============ -->
+<section class="card" id="legal">
+  <h2>Licensing and the legal line</h2>
+  <div class="tw"><table>
+    <tr><th>Service</th><th>License</th><th>Covers</th><th>Your radios</th></tr>
+    <tr><td>FRS</td><td>None</td><td>Anyone</td><td>Store bubble-pack radios only (fixed antenna, 2 W max)</td></tr>
+    <tr><td>GMRS</td><td>$35, 10 years, no exam, 18+ to apply</td><td>You and your immediate family, wherever they live</td><td>GM-5RH (and a GMRS-certified repeater)</td></tr>
+    <tr><td>Ham, Technician</td><td>Exam, per person</td><td>Only the licensed operator (or others under your direct control)</td><td>All VHF / UHF handhelds; X6100 on Tech segments</td></tr>
+    <tr><td>Ham, General</td><td>Exam, per person</td><td>Adds most HF phone privileges</td><td>X6100 at full value</td></tr>
+  </table></div>
+  <h3>Rules you'll use every day</h3>
+  <ul>
+    <li><b>Identify:</b> ham, your call sign every 10 minutes and at the end of a conversation. GMRS, every 15 minutes and at the end.</li>
+    <li><b>Ham radios on GMRS:</b> no. GMRS requires radios certified for GMRS. The TD-H3 Plus, AR-152, 5RH PRO and RT-910 are your ham radios; the GM-5RH is your GMRS radio.</li>
+    <li><b>Out-of-band transmit:</b> no. Being able to key up on 155 MHz or 460 MHz doesn't make it legal, and those are other people's channels, including public safety.</li>
+    <li><b>Encryption and scrambling:</b> not on ham. On GMRS, coded messages meant to hide meaning aren't allowed either.</li>
+    <li><b>Family on ham radios:</b> an unlicensed family member can talk on a ham radio only with you, a licensed control operator, right there. Better: get them licensed. Kids pass the Technician exam all the time.</li>
+    <li><b>Emergency:</b> immediate threat to life and no other way to get help means any radio, any frequency. Nothing less.</li>
+  </ul>
+</section>
+
+<!-- ============ WHEN ============ -->
+<section class="card" id="when">
+  <h2>When to use which radio</h2>
+  <div class="tw"><table>
+    <tr><th>Situation</th><th>Grab this</th><th>Set it to</th></tr>
+    <tr><td>Family in the house and yard</td><td>GM-5RH</td><td>FAMILY-1, low power</td></tr>
+    <tr><td>Son at a neighbor's or at the park</td><td>GM-5RH</td><td>FAMILY-1, high power</td></tr>
+    <tr><td>Talking with a neighbor who has a store radio</td><td>GM-5RH</td><td>Agreed FRS channel 1–7</td></tr>
+    <tr><td>You across town, family at home</td><td>AR-152 at home, TD-H3 with you</td><td>147.120 repeater, or 146.520 simplex</td></tr>
+    <tr><td>Newly licensed family member</td><td>RT-910</td><td>Ham-only transmit keeps them legal</td></tr>
+    <tr><td>Long outage, need battery</td><td>AR-152 Pro</td><td>Low power, one radio on monitor</td></tr>
+    <tr><td>Hike or desert drive</td><td>TD-H3 or 5RH PRO, plus GM-5RH</td><td>Repeaters along the route, GPS sharing between Baofengs</td></tr>
+    <tr><td>Weather warnings</td><td>Any handheld</td><td>NOAA 162.550</td></tr>
+    <tr><td>Checking on sisters and dad</td><td>X6100</td><td>Scheduled HF window</td></tr>
+    <tr><td>Neighborhood with no coverage</td><td>RT97 repeater</td><td>Roof antenna, battery power</td></tr>
+  </table></div>
+</section>
+
+<!-- ============ GOTCHAS ============ -->
+<section class="card" id="gotchas">
+  <h2>Gotchas and advanced notes</h2>
+  <details open><summary>Antenna beats watts</summary><p>The stock rubber-duck antennas give up a lot of signal. A longer whip, or the radio on the roof feeding a real antenna, will out-talk a 10 W handheld inside the house. Good coax matters at UHF: cheap thin cable can lose half your power in 50 feet.</p></details>
+  <details><summary>Phoenix heat kills batteries</summary><p>A car interior in July can pass 150°F. Lithium packs swell and fail. Keep radios out of a parked car, and rotate the go-bag batteries every few months.</p></details>
+  <details><summary>Wrong offset direction</summary><p>Can hear the repeater perfectly but nobody answers? Check the + or − first, then the tone. This is the number-one programming mistake.</p></details>
+  <details><summary>Receive tone silence</summary><p>If you set a receive tone and the repeater doesn't send one, you'll hear nothing. When in doubt, set the tone on transmit only.</p></details>
+  <details><summary>Dual watch confusion</summary><p>Dual watch shows two frequencies, but you transmit on the selected one. On the RT-910, PTT transmits on whichever band, A or B, is active. Glance before you key.</p></details>
+  <details><summary>VOX in a noisy room</summary><p>Voice-activated transmit keys up on wind, kids and the TV. Leave it off unless you're on a headset.</p></details>
+  <details><summary>Scan modes TO, CO, SE</summary><p>TO stops on a signal for a few seconds and moves on. CO waits until the signal drops, then resumes. SE stops and stays. For monitoring a family channel among others, use CO.</p></details>
+  <details><summary>Same plan, every radio</summary><p>Put the same channels in the same memory slots on every ham radio (channel 1 = 147.120, channel 2 = 146.520, and so on). Under stress, "go to channel 2" works on any radio in the house.</p></details>
+  <details><summary>GPS sharing isn't APRS</summary><p>The AR-152 and 5RH PRO can swap positions between compatible radios, but only with radios set up with the same IDs. It won't show on public maps. For real APRS you'd need an APRS-capable radio or a phone app.</p></details>
+  <details><summary>Repeater ID and control</summary><p>If you put a repeater on the air under your license, you're responsible for it, including when you're not home. Set a time-out timer so a stuck transmitter shuts itself off.</p></details>
+</section>
+
+<!-- ============ DRILLS ============ -->
+<section class="card" id="drills">
+  <h2>Drills: beginner to advanced</h2>
+  <div class="grid g3">
+    <div class="box"><h4>Level 1: this week</h4><ul class="check small">
+      <li>Label every radio and antenna by service</li>
+      <li>Program NOAA 162.550 and FM news on all of them</li>
+      <li>Program the family GMRS plan on every GM-5RH</li>
+      <li>Hold a 5-minute family check-in, inside and outside the house</li>
+      <li>Program 147.120 and 146.520 on every ham radio</li>
+    </ul></div>
+    <div class="box"><h4>Level 2: this month</h4><ul class="check small">
+      <li>Check into the Superstition ARC drivetime net on 147.120</li>
+      <li>Walk the neighborhood and map where the GM-5RH drops out</li>
+      <li>Load the full repeater list with CHIRP or the app</li>
+      <li>Run a "cell down" Saturday: phones off for two hours, radios only</li>
+      <li>Find the FCC ID on the RT97</li>
+    </ul></div>
+    <div class="box"><h4>Level 3: this season</h4><ul class="check small">
+      <li>Pass General</li>
+      <li>Put up a 40 m dipole and make an NVIS contact across Arizona</li>
+      <li>Make a scheduled HF contact toward Pennsylvania or Maryland</li>
+      <li>Get the RT97 on battery and on the roof</li>
+      <li>Help a family member pass the Technician exam</li>
+    </ul></div>
+  </div>
+  <h3>Radio manners in 30 seconds</h3>
+  <ol class="steps">
+    <li>Listen first, for at least 10 seconds.</li>
+    <li>Press PTT, wait a breath, then talk. Hold the radio a couple of inches from your mouth, at an angle.</li>
+    <li>Say who you're calling, then who you are: "W7XXX calling KAYYYY." On a repeater, pause a second between transmissions so others can break in.</li>
+    <li>Emergency traffic always goes first. Say "Break, break" only for real emergencies.</li>
+  </ol>
+</section>
+
+</main>
+<footer>Danddee Handdee Radio Training · Built November 2026 · Repeater listings checked November 29, 2026 · Works offline</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  function store(k,v){try{if(v===undefined){return localStorage.getItem(k);}localStorage.setItem(k,v);}catch(e){return null;}}
+  var saved=store('ddh-radio-theme');
+  if(saved==='dark'||saved==='light'){root.setAttribute('data-theme',saved);}
+  document.getElementById('themeBtn').addEventListener('click',function(){
+    var n=root.getAttribute('data-theme')==='dark'?'light':'dark';
+    root.setAttribute('data-theme',n);store('ddh-radio-theme',n);
+  });
+  function calc(){
+    var a=Math.max(0,parseFloat(document.getElementById('h1').value)||0);
+    var b=Math.max(0,parseFloat(document.getElementById('h2').value)||0);
+    var d=1.41*Math.sqrt(a)+1.41*Math.sqrt(b);
+    document.getElementById('calcOut').textContent=d.toFixed(1)+' miles';
+  }
+  document.getElementById('calcBtn').addEventListener('click',calc);
+  ['h1','h2'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);});
+  calc();
+  var inputs=document.querySelectorAll('#plan input');
+  var data={};
+  try{data=JSON.parse(store('ddh-radio-plan')||'{}')||{};}catch(e){data={};}
+  inputs.forEach(function(el){
+    var k=el.getAttribute('data-k');
+    if(data[k]){el.value=data[k];}
+    el.addEventListener('input',function(){
+      data[k]=el.value;
+      if(store('ddh-radio-plan',JSON.stringify(data))===null){}
+      var note=document.getElementById('planNote');
+      try{localStorage.getItem('x');note.textContent='Saved on this device.';}catch(e){note.textContent='This browser blocks saving; print the card instead.';}
+    });
+  });
+  document.getElementById('clearPlan').addEventListener('click',function(){
+    data={};inputs.forEach(function(el){el.value='';});
+    try{localStorage.removeItem('ddh-radio-plan');}catch(e){}
+    document.getElementById('planNote').textContent='Card cleared.';
+  });
+})();
+</script>
+</body>
+</html>
