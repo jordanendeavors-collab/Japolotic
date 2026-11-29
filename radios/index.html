@@ -1,114 +1,439 @@
 <!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Our Radios · Danddee Handdee</title><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#1f3a68">
+<title>Our Radios · Danddee Handdee</title>
+<meta name="description" content="Every radio in the family kit: photos, what each button does, step-by-step practice, the repeater, and how it all connects.">
+<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#1f3a68">
 <link rel="apple-touch-icon" href="/icon-192.png"><link rel="icon" href="/icon-192.png">
 <style>
-:root{--bg:#f4f6fa;--card:#fff;--ink:#18223b;--mute:#5a6684;--line:#dfe5ef;--navy:#1f3a68;--gold:#c9a648;--red:#c23b2f;--ok:#2e8b57;--chip:#eef2f8}
-[data-theme=dark]{--bg:#0f1626;--card:#182238;--ink:#eef3ff;--mute:#a5b2d2;--line:#2c3a5e;--navy:#8fb0ff;--gold:#e6c46a;--red:#ff7a66;--ok:#59c48a;--chip:#212d48}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
-h1,h2,h3{font-family:Georgia,Cambria,serif;line-height:1.2;margin:.2em 0 .45em}
+:root{--bg:#f4f6fa;--card:#fff;--ink:#18223b;--mute:#5a6684;--line:#dfe5ef;--navy:#1f3a68;--gold:#c9a648;--red:#c23b2f;--ok:#2e8b57;--chip:#eef2f8;
+--hf:#7a4fd0;--ham:#1f5fbf;--gmrs:#c86a10;--wx:#b8860b;--bc:#7b849b;--hot:#c23b2f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1626;--card:#182238;--ink:#eef3ff;--mute:#a5b2d2;--line:#2c3a5e;--navy:#8fb0ff;--gold:#e6c46a;--red:#ff7a66;--ok:#59c48a;--chip:#212d48;
+--hf:#b495ff;--ham:#7aa7ff;--gmrs:#ffa552;--wx:#e6c46a;--bc:#8e98b3;--hot:#ff7a66;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1626;--card:#182238;--ink:#eef3ff;--mute:#a5b2d2;--line:#2c3a5e;--navy:#8fb0ff;--gold:#e6c46a;--red:#ff7a66;--ok:#59c48a;--chip:#212d48;
+--hf:#b495ff;--ham:#7aa7ff;--gmrs:#ffa552;--wx:#e6c46a;--bc:#8e98b3;--hot:#ff7a66;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Calibri,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+h1,h2,h3{font-family:Cambria,Georgia,serif;line-height:1.2;margin:.2em 0 .45em}
 h2{font-size:1.35rem}h3{font-size:1.05rem}
 a{color:var(--navy)}
-.wrap{max-width:860px;margin:0 auto;padding:12px max(14px,env(safe-area-inset-left)) 80px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0 10px}
-.brand{font-weight:800;font-size:1.05rem}
+.wrap{max-width:900px;margin:0 auto;padding-block:12px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0 10px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.05rem;text-decoration:none;color:inherit}
 .topbtns{display:flex;gap:6px;flex-wrap:wrap}
-.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:7px 12px;font-size:.88rem;text-decoration:none;cursor:pointer;font:inherit;font-size:.88rem}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:7px 12px;text-decoration:none;cursor:pointer;font:inherit;font-size:.88rem}
 .hero{background:linear-gradient(135deg,#1f3a68,#2c4f8c 55%,#b8322a);color:#fff;border-radius:18px;padding:22px 18px}
-.hero h1{font-size:1.75rem;margin:0 0 6px}.hero p{margin:.3em 0;opacity:.95}
-.zipbox{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
-.zipbox input{flex:1;min-width:140px;font-size:1.25rem;padding:12px 14px;border-radius:12px;border:0;letter-spacing:.12em;text-align:center}
-.zipbox button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 16px;background:var(--gold);color:#1b1400;cursor:pointer}
-.zipbox .ghost{background:rgba(255,255,255,.18);color:#fff}
+.hero h1{font-size:1.7rem;margin:0 0 6px}.hero p{margin:.3em 0;opacity:.95}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
 .sm{font-size:.86rem;color:var(--mute)}
-table{width:100%;border-collapse:collapse;font-size:.93rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
 th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
-td b{white-space:nowrap}
-.grid{display:grid;grid-template-columns:1fr;gap:10px}
-@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
-.big{display:block;text-align:center;font-weight:800;text-decoration:none;border-radius:14px;padding:14px;font-size:1.05rem}
-.b-navy{background:var(--navy);color:#fff}.b-gold{background:var(--gold);color:#1b1400}.b-red{background:var(--red);color:#fff}
-[data-theme=dark] .b-navy{color:#0f1626}
-.watchgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.watchgrid a{display:block;background:var(--chip);border-radius:12px;padding:10px;text-decoration:none;color:var(--ink);font-weight:600;font-size:.92rem}
-.watchgrid a span{display:block;font-weight:400;font-size:.78rem;color:var(--mute)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
 .callout{border-left:5px solid var(--gold);background:var(--chip);padding:10px 12px;border-radius:8px;margin:10px 0}
-.callout.red{border-color:var(--red)}
-#result:empty{display:none}
-#msg{min-height:1.2em;margin-top:8px;font-weight:600}
-.tag{display:inline-block;background:var(--chip);border-radius:6px;padding:1px 7px;font-size:.78rem;margin-left:4px;color:var(--mute)}
-details>summary{cursor:pointer;font-weight:700;padding:4px 0}
+.tag{display:inline-block;border-radius:99px;padding:1px 9px;font-size:.75rem;font-weight:700;margin:0 4px 4px 0;border:1px solid currentColor}
+.t-hf{color:var(--hf)}.t-ham{color:var(--ham)}.t-gmrs{color:var(--gmrs)}.t-wx{color:var(--wx)}.t-rx{color:var(--bc)}.t-rpt{color:var(--red)}
+.status{display:inline-block;font-size:.78rem;padding:2px 9px;border-radius:6px;background:var(--chip);color:var(--mute);margin:2px 0 8px}
+.status.ok{background:rgba(46,139,87,.14);color:var(--ok)}.status.q{background:rgba(201,166,72,.18);color:var(--ink)}
+.kitgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.kitgrid a{display:block;background:var(--chip);border-radius:12px;padding:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:.92rem;border:1px solid var(--line)}
+.kitgrid a span{display:block;font-weight:400;font-size:.78rem;color:var(--mute)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:8px 0}
+.gal button{border:1px solid var(--line);background:var(--chip);border-radius:10px;padding:0;overflow:hidden;cursor:zoom-in;aspect-ratio:4/3}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.nophoto{border:2px dashed var(--line);border-radius:12px;padding:14px;text-align:center;color:var(--mute);font-size:.9rem;margin:8px 0}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:50;flex-direction:column;padding:12px}
+#lb.on{display:flex}#lb img{max-width:100%;max-height:82vh;border-radius:8px;background:#fff}
+#lb p{color:#fff;margin:8px 0 0;text-align:center;font-size:.92rem}
+#lb .x{position:absolute;top:10px;right:12px;font-size:1.6rem;background:none;border:0;color:#fff;cursor:pointer}
+.sim>*{min-width:0}.sim{display:grid;grid-template-columns:1fr;gap:12px;align-items:start}
+@media(min-width:760px){.sim{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.map{background:var(--chip);border:1px solid var(--line);border-radius:14px;padding:8px}
+.map svg{width:100%;height:auto;display:block;max-height:460px}
+.map .body{fill:var(--card);stroke:var(--mute);stroke-width:2}
+.map .deco{fill:none;stroke:var(--line);stroke-width:2}
+.map .hs{fill:var(--card);stroke:var(--navy);stroke-width:1.5;cursor:pointer;transition:fill .2s}
+.map .hs.dim{stroke:var(--line);cursor:default}
+.map .hs.hot{fill:var(--hot);stroke:var(--hot);animation:pulse 1s ease-in-out infinite}
+.map .hs.sel{fill:var(--gold)}
+.map .lbl{font:700 11px Calibri,Arial,sans-serif;fill:var(--ink);pointer-events:none}
+.map .lbl.hot{fill:#fff}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
+@media(prefers-reduced-motion:reduce){.map .hs.hot{animation:none}html{scroll-behavior:auto}}
+.ctl{font-size:.9rem}.ctl td:first-child{white-space:nowrap;font-weight:700}
+.ctl tr[data-c]{cursor:pointer}
+.stepbox{background:var(--chip);border-radius:12px;padding:12px;min-height:118px}
+.stepbox .n{font-size:.78rem;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.stepbox .t{font-size:1.05rem;margin:4px 0 0}
+.stepbox .fb{margin-top:6px;font-weight:700;min-height:1.3em}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.btn{font:inherit;font-weight:700;border:1px solid var(--line);border-radius:10px;padding:8px 14px;background:var(--card);color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--navy);border-color:var(--navy);color:#fff}[data-theme=dark] .btn.pri{color:#0f1626}
+select.btn{font-weight:600;max-width:100%}
+.key{display:inline-block;background:var(--navy);color:#fff;border-radius:6px;padding:0 7px;font-size:.82rem;font-weight:700;margin:0 2px}[data-theme=dark] .key{color:#0f1626}
+details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0}
+details>summary{cursor:pointer;font-weight:700}
+ol,ul{padding-left:1.25em;margin:.3em 0}li{margin:4px 0}
+.dia svg{width:100%;height:auto;display:block}
+.dia .box{fill:var(--chip);stroke:var(--line);stroke-width:1.5}
+.dia .boxd{fill:var(--chip);stroke:var(--mute);stroke-width:1.5;stroke-dasharray:6 4}
+.dia .tx{font:700 13px Calibri,Arial,sans-serif;fill:var(--ink)}
+.dia .st{font:12px Calibri,Arial,sans-serif;fill:var(--mute)}
+.dia .ln{fill:none;stroke-width:3}
+.l-hf{stroke:var(--hf)}.l-ham{stroke:var(--ham)}.l-gmrs{stroke:var(--gmrs)}.l-wx{stroke:var(--wx)}.l-bc{stroke:var(--bc)}.l-ink{stroke:var(--ink)}
+.f-hf{fill:var(--hf)}.f-ham{fill:var(--ham)}.f-gmrs{fill:var(--gmrs)}.f-wx{fill:var(--wx)}.f-bc{fill:var(--bc)}.f-ink{fill:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:.84rem;margin:6px 0}
+.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.btn:focus-visible,.pill:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 footer{color:var(--mute);font-size:.8rem;text-align:center;padding:20px 0}
+@media print{.top,.row,#lb{display:none!important}.card{break-inside:avoid-page}}
+</style></head><body><div class="wrap">
 
-.key{display:inline-block;background:var(--navy);color:#fff;border-radius:6px;padding:0 7px;font-size:.82rem;font-weight:700;margin:0 2px}[data-theme=dark] .key{color:#0f1626}.demo li{margin:7px 0}.ph{margin:8px 0}.ph img{width:100%;max-height:340px;object-fit:contain;border-radius:12px;background:var(--chip)}
-ol,ul{padding-left:1.2em;margin:.3em 0} li{margin:4px 0}</style></head><body><div class="wrap">
-<div class="top"><a class="brand" href="/" style="text-decoration:none;color:inherit">📡 Danddee Handdee</a>
-<div class="topbtns"><a class="pill" href="/">🏠 Home</a><a class="pill" href="/deck/">🔒 Study Deck</a><a class="pill" href="/family/">👪 Family</a><button class="pill" id="themeBtn" type="button">🌓</button></div></div>
-<section class="hero"><h1>Our radios, inside and out</h1><p>The four radios in our kit, what each one does, how to set it up, and the exact frequencies to store in it.</p></section>
-<nav style="margin:12px 0;display:flex;flex-wrap:wrap;gap:6px"><a class="pill" href="#x6100">Xiegu X6100</a><a class="pill" href="#pl330">Tecsun PL-330</a><a class="pill" href="#er310">Midland ER310</a><a class="pill" href="#gxt1000">Midland GXT1000VP4</a><a class="pill" href="#connect">How it connects</a><a class="pill" href="#repeaters">Repeaters</a><a class="pill" href="#which">Which radio for what</a></nav>
-<section class="card" id="connect"><h2>How it all connects</h2>
-<p class="sm">Four kinds of radio path. Each radio in the kit rides one of them.</p>
-<div style="overflow-x:auto"><svg viewBox="0 0 760 470" role="img" aria-label="Diagram of how the family radios connect" style="width:100%;min-width:640px;height:auto">
-<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
-<style>.bx{fill:var(--chip);stroke:var(--line);stroke-width:1.5}.tx{font:600 13px system-ui,sans-serif;fill:var(--ink)}.st{font:12px system-ui,sans-serif;fill:var(--mute)}.ln{fill:none;stroke-width:2.5}</style>
-<path d="M40,70 Q380,-30 720,70" class="ln" stroke="#8a6fd1" stroke-dasharray="6 5"/>
-<text x="380" y="30" text-anchor="middle" class="st">Ionosphere: HF signals bounce here (skywave)</text>
-<rect x="20" y="95" width="200" height="74" rx="12" class="bx"/><text x="120" y="122" text-anchor="middle" class="tx">📡 Wayne · Gilbert</text><text x="120" y="142" text-anchor="middle" class="st">Xiegu X6100 · 10 W HF</text><text x="120" y="158" text-anchor="middle" class="st">7.185 LSB · 7 PM ET</text>
-<rect x="540" y="95" width="200" height="74" rx="12" class="bx"/><text x="640" y="122" text-anchor="middle" class="tx">📻 Family · PA / MD</text><text x="640" y="142" text-anchor="middle" class="st">Tecsun PL-330 (listen only)</text><text x="640" y="158" text-anchor="middle" class="st">tuned to 7.185 LSB</text>
-<path d="M120,95 L250,58" class="ln" stroke="#8a6fd1" marker-end="url(#ah)" style="color:#8a6fd1"/><path d="M510,58 L640,95" class="ln" stroke="#8a6fd1" marker-end="url(#ah)" style="color:#8a6fd1"/>
-<text x="380" y="88" text-anchor="middle" class="tx" fill="#8a6fd1">① HF skywave: 2,000 miles, no towers</text>
-<rect x="20" y="230" width="200" height="74" rx="12" class="bx"/><text x="120" y="257" text-anchor="middle" class="tx">🗼 NOAA transmitter</text><text x="120" y="277" text-anchor="middle" class="st">e.g. KEC94 South Mtn</text><text x="120" y="293" text-anchor="middle" class="st">162.550 MHz</text>
-<rect x="290" y="230" width="180" height="74" rx="12" class="bx"/><text x="380" y="257" text-anchor="middle" class="tx">🔦 Midland ER310</text><text x="380" y="277" text-anchor="middle" class="st">weather alert siren</text><text x="380" y="293" text-anchor="middle" class="st">crank / solar power</text>
-<path d="M220,267 L288,267" class="ln" stroke="#d98a00" marker-end="url(#ah)" style="color:#d98a00"/><text x="255" y="222" text-anchor="middle" class="tx" fill="#d98a00">② VHF line of sight</text>
-<rect x="20" y="370" width="150" height="74" rx="12" class="bx"/><text x="95" y="397" text-anchor="middle" class="tx">📟 GXT1000 #1</text><text x="95" y="417" text-anchor="middle" class="st">home · Ch 3</text>
-<rect x="290" y="370" width="150" height="74" rx="12" class="bx"/><text x="365" y="397" text-anchor="middle" class="tx">📟 GXT1000 #2</text><text x="365" y="417" text-anchor="middle" class="st">car / walking · Ch 3</text>
-<path d="M170,407 L288,407" class="ln" stroke="#2e8b57" marker-end="url(#ah)" style="color:#2e8b57"/><path d="M288,420 L172,420" class="ln" stroke="#2e8b57" marker-end="url(#ah)" style="color:#2e8b57"/>
-<text x="230" y="362" text-anchor="middle" class="tx" fill="#2e8b57">③ UHF simplex: 1–2 mi in town</text>
-<rect x="560" y="250" width="180" height="74" rx="12" class="bx" style="stroke-dasharray:5 4"/><text x="650" y="277" text-anchor="middle" class="tx">⛰️ Repeater (mountain)</text><text x="650" y="297" text-anchor="middle" class="st">hears low, repeats high</text><text x="650" y="313" text-anchor="middle" class="st">20–60+ mi coverage</text>
-<rect x="560" y="380" width="180" height="64" rx="12" class="bx" style="stroke-dasharray:5 4"/><text x="650" y="407" text-anchor="middle" class="tx">📱 2 m / 70 cm handheld</text><text x="650" y="425" text-anchor="middle" class="st">not in the kit yet</text>
-<path d="M630,380 L630,326" class="ln" stroke="#2c4a8a" marker-end="url(#ah)" style="color:#2c4a8a"/><path d="M670,326 L670,378" class="ln" stroke="#2c4a8a" marker-end="url(#ah)" style="color:#2c4a8a"/>
-<text x="650" y="236" text-anchor="middle" class="tx" fill="#2c4a8a">④ Repeater: city-wide</text>
-</svg></div><p class="sm">Swipe sideways to see the whole drawing on a phone.</p>
-<p class="sm">① and ② work with no power grid and no cell towers. ③ is for the neighborhood. ④ needs a VHF/UHF radio, which none of the four in the kit are.</p></section>
-<section class="card" id="repeaters"><h2>How a repeater works</h2>
-<svg viewBox="0 0 760 230" role="img" aria-label="Repeater diagram" style="width:100%;height:auto">
-<style>.bx2{fill:var(--chip);stroke:var(--line);stroke-width:1.5}.t2{font:600 13px system-ui,sans-serif;fill:var(--ink)}.s2{font:12px system-ui,sans-serif;fill:var(--mute)}</style>
-<polygon points="380,20 330,120 430,120" fill="var(--chip)" stroke="var(--line)"/><line x1="380" y1="20" x2="380" y2="0" stroke="var(--ink)" stroke-width="3"/>
-<text x="380" y="110" text-anchor="middle" class="t2">Repeater</text><text x="380" y="140" text-anchor="middle" class="s2">on a mountain or tall tower</text>
-<rect x="20" y="160" width="190" height="60" rx="12" class="bx2"/><text x="115" y="186" text-anchor="middle" class="t2">You transmit</text><text x="115" y="205" text-anchor="middle" class="s2">input: 146.34 + tone</text>
-<rect x="550" y="160" width="190" height="60" rx="12" class="bx2"/><text x="645" y="186" text-anchor="middle" class="t2">Everyone hears</text><text x="645" y="205" text-anchor="middle" class="s2">output: 146.94</text>
-<path d="M210,170 L335,95" stroke="#c23b2f" stroke-width="3" fill="none"/><text x="250" y="115" class="s2" fill="#c23b2f">up on input</text>
-<path d="M425,95 L550,170" stroke="#2e8b57" stroke-width="3" fill="none"/><text x="470" y="115" class="s2" fill="#2e8b57">back down on output</text>
+<div class="top"><a class="brand" href="/">📡 Danddee Handdee</a>
+<div class="topbtns"><a class="pill" href="/">🏠 Home</a><a class="pill" href="/deck/">🔒 Study Deck</a><a class="pill" href="/family/">👪 Family</a><button class="pill" id="themeBtn" type="button" aria-label="Light or dark theme">🌓</button></div></div>
+
+<section class="hero"><h1>Our radios, button by button</h1>
+<p>Every radio in the family kit: what it looks like, what each button does, and a practice mode that walks you through real use one step at a time.</p></section>
+
+<section class="card" id="kit"><h2>The kit</h2>
+<p class="sm">Tap a radio to jump to it. The tag under each name says whether it has been checked against our own unit yet.</p>
+<div class="kitgrid" id="kitGrid"></div>
+<div class="row" style="margin-top:12px"><a class="pill" href="#connect">How it all connects</a><a class="pill" href="#repeater">The repeater</a><a class="pill" href="#which">Which radio for what</a><a class="pill" href="#plan">Channel plan</a><a class="pill" href="#ready">Keep it ready</a></div>
+</section>
+
+<section class="card dia" id="connect"><h2>How it all connects</h2>
+<p class="sm">Five paths, one color each. Follow a line from the radio in your hand to who hears you.</p>
+<div class="legend"><span><i style="background:var(--hf)"></i>HF skywave (ham)</span><span><i style="background:var(--ham)"></i>Ham 2 m / 70 cm</span><span><i style="background:var(--gmrs)"></i>GMRS</span><span><i style="background:var(--wx)"></i>NOAA weather</span><span><i style="background:var(--bc)"></i>AM / FM news</span></div>
+<div class="tw"><svg viewBox="0 0 900 650" role="img" aria-label="Diagram of how every radio in the kit connects" style="min-width:640px">
+<defs>
+<marker id="mHf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="f-hf"/></marker>
+<marker id="mHam" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="f-ham"/></marker>
+<marker id="mGm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="f-gmrs"/></marker>
+<marker id="mWx" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="f-wx"/></marker>
+<marker id="mBc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="f-bc"/></marker>
+</defs>
+<path d="M30,92 Q450,-40 870,92" class="ln l-hf" stroke-dasharray="7 6" opacity=".7"/>
+<text x="450" y="30" text-anchor="middle" class="st">Ionosphere: HF bounces here, 300 to 3,000 miles, no towers</text>
+<rect x="20" y="110" width="230" height="86" rx="12" class="box"/>
+<text x="135" y="136" text-anchor="middle" class="tx">🏠 Home base · Gilbert</text>
+<text x="135" y="156" text-anchor="middle" class="st">Xiegu X6100 + wire antenna</text>
+<text x="135" y="174" text-anchor="middle" class="st">12 V supply or battery</text>
+<rect x="650" y="110" width="230" height="86" rx="12" class="box"/>
+<text x="765" y="136" text-anchor="middle" class="tx">📻 Family · PA and MD</text>
+<text x="765" y="156" text-anchor="middle" class="st">Tecsun PL-330, listen on SSB</text>
+<text x="765" y="174" text-anchor="middle" class="st">or a licensed HF station</text>
+<path d="M150,110 L300,58" class="ln l-hf" marker-end="url(#mHf)"/><path d="M600,58 L745,108" class="ln l-hf" marker-end="url(#mHf)"/>
+<text x="450" y="104" text-anchor="middle" class="tx" style="fill:var(--hf)">① HF: home to the East Coast</text>
+<polygon points="380,320 450,205 520,320" class="box"/>
+<rect x="424" y="186" width="52" height="28" rx="6" class="f-ham"/><text x="450" y="205" text-anchor="middle" class="tx" style="fill:#fff">RPT</text>
+<text x="450" y="300" text-anchor="middle" class="st">Ham repeater</text>
+<text x="450" y="340" text-anchor="middle" class="tx">⛰️ Usery Pass</text>
+<text x="450" y="357" text-anchor="middle" class="st">20 to 40 mi from a handheld</text>
+<rect x="20" y="240" width="250" height="96" rx="12" class="box"/>
+<text x="145" y="266" text-anchor="middle" class="tx">📱 Ham handhelds</text>
+<text x="145" y="286" text-anchor="middle" class="st">TD-H3 Plus · AR-152 Pro</text>
+<text x="145" y="303" text-anchor="middle" class="st">UV-5RM Plus · RT-910</text>
+<text x="145" y="322" text-anchor="middle" class="st">2 m 144–148 · 70 cm 420–450</text>
+<path d="M270,262 Q350,230 418,206" class="ln l-ham" marker-end="url(#mHam)"/>
+<text x="285" y="226" class="st" style="fill:var(--ham)">up on the input</text>
+<path d="M482,206 Q560,230 640,262" class="ln l-ham" marker-end="url(#mHam)"/>
+<text x="530" y="226" class="st" style="fill:var(--ham)">down on the output</text>
+<rect x="640" y="240" width="240" height="96" rx="12" class="box"/>
+<text x="760" y="266" text-anchor="middle" class="tx">📱 Licensed ham across town</text>
+<text x="760" y="286" text-anchor="middle" class="st">Scottsdale, Mesa, Apache Jct</text>
+<text x="760" y="304" text-anchor="middle" class="st">hears you through the repeater</text>
+<text x="450" y="382" text-anchor="middle" class="tx" style="fill:var(--ham)">② Ham repeater: across the Valley</text>
+<text x="450" y="406" text-anchor="middle" class="tx" style="fill:var(--gmrs)">③ GMRS: house and neighborhood</text>
+<rect x="340" y="420" width="220" height="86" rx="12" class="boxd"/>
+<text x="450" y="446" text-anchor="middle" class="tx">📶 Our mini repeater</text>
+<text x="450" y="466" text-anchor="middle" class="st">on a mast or the roof · 12–24 V</text>
+<text x="450" y="484" text-anchor="middle" class="st">band set by its label: to confirm</text>
+<rect x="20" y="410" width="250" height="106" rx="12" class="box"/>
+<text x="145" y="436" text-anchor="middle" class="tx">📟 GMRS handhelds</text>
+<text x="145" y="456" text-anchor="middle" class="st">GM-5RH: repeater channels too</text>
+<text x="145" y="474" text-anchor="middle" class="st">GXT1000VP4: radio to radio only</text>
+<text x="145" y="494" text-anchor="middle" class="st">family channel: Ch 3</text>
+<rect x="640" y="410" width="240" height="106" rx="12" class="box"/>
+<text x="760" y="436" text-anchor="middle" class="tx">📟 Family member out and about</text>
+<text x="760" y="456" text-anchor="middle" class="st">car, school, store</text>
+<text x="760" y="474" text-anchor="middle" class="st">simplex: 1–2 mi in town</text>
+<text x="760" y="494" text-anchor="middle" class="st">via repeater: several miles</text>
+<path d="M270,450 L336,458" class="ln l-gmrs" marker-end="url(#mGm)"/>
+<path d="M560,458 L636,450" class="ln l-gmrs" marker-end="url(#mGm)"/>
+<path d="M270,510 Q450,555 636,510" class="ln l-gmrs" stroke-dasharray="6 5" marker-end="url(#mGm)" marker-start="url(#mGm)"/>
+<text x="450" y="545" text-anchor="middle" class="st" style="fill:var(--gmrs)">simplex, no repeater (short range)</text>
+<rect x="20" y="570" width="250" height="56" rx="12" class="box"/>
+<text x="145" y="594" text-anchor="middle" class="tx">🗼 NOAA KEC94 · 162.550</text>
+<text x="145" y="612" text-anchor="middle" class="st">South Mountain, alerts 24/7</text>
+<rect x="640" y="570" width="240" height="56" rx="12" class="box"/>
+<text x="760" y="594" text-anchor="middle" class="tx">🔦 Midland ER310 + WX keys</text>
+<text x="760" y="612" text-anchor="middle" class="st">crank / solar; most handhelds too</text>
+<path d="M270,608 L636,608" class="ln l-wx" marker-end="url(#mWx)"/>
+<path d="M270,584 L636,584" class="ln l-bc" stroke-dasharray="3 5" marker-end="url(#mBc)"/>
+<text x="450" y="578" text-anchor="middle" class="st" style="fill:var(--bc)">⑤ KTAR 620 AM / 92.3 FM news</text>
+<text x="450" y="602" text-anchor="middle" class="st" style="fill:var(--wx)">④ Weather alerts</text>
+</svg></div>
+<p class="sm">Swipe sideways on a phone to see the whole drawing.</p>
+<div class="grid">
+<div><h3>Reading the drawing</h3><ol>
+<li><b>HF</b> needs no towers and no internet. It is how Gilbert reaches the family back East.</li>
+<li><b>Ham repeaters</b> sit on peaks. A 5 W handheld talks up to the mountain, and the mountain talks to the whole Valley.</li>
+<li><b>GMRS</b> is the family layer. Ch 3 radio to radio, or through our own repeater for more range.</li>
+<li><b>NOAA</b> and <b>AM/FM news</b> are listen-only. They keep working when phones don't.</li></ol></div>
+<div><h3>What talks to what</h3><table class="ctl"><tbody>
+<tr><td>GM-5RH ↔ GXT1000</td><td>Yes, on shared GMRS channels like Ch 3</td></tr>
+<tr><td>Ham HT ↔ Ham HT</td><td>Yes, simplex or through a ham repeater</td></tr>
+<tr><td>Ham HT ↔ GMRS radio</td><td>Listen only. Different licenses, different bands</td></tr>
+<tr><td>X6100 ↔ PL-330</td><td>One way: X6100 talks, PL-330 listens</td></tr>
+<tr><td>GXT1000 → any repeater</td><td>No. It has no repeater mode</td></tr></tbody></table></div></div>
+</section>
+
+<section class="card dia" id="repeater"><h2>The repeater: how it works and how to use it</h2>
+<svg viewBox="0 0 900 300" role="img" aria-label="Inside a repeater: antenna, duplexer, receiver, controller and transmitter">
+<defs><marker id="mI" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="f-ink"/></marker></defs>
+<rect x="20" y="110" width="150" height="70" rx="12" class="box"/><text x="95" y="140" text-anchor="middle" class="tx">You press PTT</text><text x="95" y="160" text-anchor="middle" class="st">on the INPUT + tone</text>
+<rect x="730" y="110" width="150" height="70" rx="12" class="box"/><text x="805" y="140" text-anchor="middle" class="tx">Everyone hears</text><text x="805" y="160" text-anchor="middle" class="st">on the OUTPUT</text>
+<line x1="450" y1="20" x2="450" y2="78" class="ln l-ink"/><circle cx="450" cy="18" r="6" class="f-ink"/><text x="465" y="34" class="st">antenna, as high as you can get it</text>
+<rect x="390" y="80" width="120" height="40" rx="8" class="box"/><text x="450" y="105" text-anchor="middle" class="tx">Duplexer</text>
+<rect x="230" y="190" width="150" height="56" rx="10" class="box"/><text x="305" y="214" text-anchor="middle" class="tx">Receiver</text><text x="305" y="232" text-anchor="middle" class="st">listens on input</text>
+<rect x="390" y="190" width="120" height="56" rx="10" class="box"/><text x="450" y="214" text-anchor="middle" class="tx">Controller</text><text x="450" y="232" text-anchor="middle" class="st">checks the tone</text>
+<rect x="520" y="190" width="150" height="56" rx="10" class="box"/><text x="595" y="214" text-anchor="middle" class="tx">Transmitter</text><text x="595" y="232" text-anchor="middle" class="st">sends on output</text>
+<path d="M170,130 Q300,40 388,92" class="ln l-ham" marker-end="url(#mI)"/>
+<path d="M512,92 Q620,40 730,130" class="ln l-gmrs" marker-end="url(#mI)"/>
+<path d="M420,120 L320,188" class="ln l-ink" marker-end="url(#mI)"/><path d="M370,218 L388,218" class="ln l-ink" marker-end="url(#mI)"/>
+<path d="M510,218 L518,218" class="ln l-ink" marker-end="url(#mI)"/><path d="M580,188 L480,122" class="ln l-ink" marker-end="url(#mI)"/>
+<rect x="230" y="262" width="440" height="30" rx="8" class="boxd"/><text x="450" y="282" text-anchor="middle" class="st">12–24 V DC in: power supply, car, or a battery with solar</text>
 </svg>
-<ol><li><b>Output frequency:</b> the one you listen on (what repeater lists show first).</li>
-<li><b>Offset:</b> you transmit a set amount away from it. 2 m is usually ±600 kHz, 70 cm is usually ±5 MHz, GMRS is +5 MHz.</li>
-<li><b>Tone (CTCSS/PL):</b> a sub-audible tone that opens the repeater. Wrong tone, and it ignores you.</li>
-<li><b>Listen first, key up, pause, then talk.</b> Give your call sign at the start and every 10 minutes.</li>
-<li>Find local repeaters, with their offset and tone, on <a href="https://www.repeaterbook.com/" rel="noopener">RepeaterBook</a>.</li></ol>
-<div class="callout red"><b>None of the four radios in the kit can use a repeater.</b> The X6100 is HF and 6 m, the PL-330 and ER310 only receive, and the GXT1000 talks radio to radio only. Adding a dual-band 2 m/70 cm handheld (for ham repeaters) or a repeater-capable GMRS radio closes that gap.</div></section>
-<section class="card" id="which"><h2>Which radio does what</h2><table><thead><tr><th>Job</th><th>X6100</th><th>PL-330</th><th>ER310</th><th>GXT1000</th></tr></thead><tbody><tr><td>Hear NOAA weather alerts</td><td>—</td><td>—</td><td>✔</td><td>✔</td></tr><tr><td>AM / FM news</td><td>✔ AM</td><td>✔</td><td>✔</td><td>—</td></tr><tr><td>Shortwave &amp; ham SSB (hear Wayne)</td><td>✔</td><td>✔</td><td>—</td><td>—</td></tr><tr><td>Talk long distance (ham HF)</td><td>✔</td><td>—</td><td>—</td><td>—</td></tr><tr><td>Talk in the neighborhood</td><td>—</td><td>—</td><td>—</td><td>✔</td></tr><tr><td>CB listen</td><td>✔</td><td>✔</td><td>—</td><td>—</td></tr><tr><td>Works with no power</td><td>Battery</td><td>Battery</td><td>Crank / solar</td><td>Battery / AA</td></tr></tbody></table><p class="sm">No single radio does everything. Together they cover weather alerts, news, long-distance ham, and neighborhood talk.</p></section>
-<section class="card" id="x6100"><h2>Xiegu X6100</h2><p class="sm">HF + 6 m ham transceiver · your base and go-kit rig</p>
-<figure class="ph" style="display:none"><img src="/radios/img/x6100.jpg" alt="Our x6100 radio" onload="this.parentNode.style.display=\'block\'"></figure><h3>Controls (simplified map)</h3><svg viewBox="0 0 720 304" style="width:100%;height:auto" role="img" aria-label="Simplified control map"><rect x="2" y="2" width="716" height="300" rx="16" fill="var(--chip)" stroke="var(--line)"/><rect x="20" y="20" width="330" height="50" rx="10" fill="var(--card)" stroke="var(--navy)" stroke-width="1.5"/><text x="185.0" y="53" text-anchor="middle" style="font:700 22px system-ui,sans-serif;fill:var(--ink)">POWER</text><rect x="370" y="20" width="330" height="50" rx="10" fill="var(--card)" stroke="var(--navy)" stroke-width="1.5"/><text x="535.0" y="53" text-anchor="middle" style="font:700 22px system-ui,sans-serif;fill:var(--ink)">BAND</text><rect x="20" y="86" width="330" height="50" rx="10" fill="var(--card)" stroke="var(--navy)" stroke-width="1.5"/><text x="185.0" y="119" text-anchor="middle" style="font:700 22px system-ui,sans-serif;fill:var(--ink)">MODE</text><rect x="370" y="86" width="330" height="50" rx="10" fill="var(--card)" stroke="var(--navy)" stroke-width="1.5"/><text x="535.0" y="119" text-anchor="middle" style="font:700 22px system-ui,sans-serif;fill:var(--ink)">MAIN DIAL</text><rect x="20" y="152" width="330" height="50" rx="10" fill="var(--card)" stroke="var(--navy)" stroke-width="1.5"/><text x="185.0" y="185" text-anchor="middle" style="font:700 22px system-ui,sans-serif;fill:var(--ink)">AF / RF GAIN</text><rect x="370" y="152" width="330" height="50" rx="10" fill="var(--card)" stroke="var(--navy)" stroke-width="1.5"/><text x="535.0" y="185" text-anchor="middle" style="font:700 22px system-ui,sans-serif;fill:var(--ink)">TUNE (ATU)</text><rect x="20" y="218" width="330" height="50" rx="10" fill="var(--card)" stroke="var(--navy)" stroke-width="1.5"/><text x="185.0" y="251" text-anchor="middle" style="font:700 22px system-ui,sans-serif;fill:var(--ink)">NR / NB</text><rect x="370" y="218" width="330" height="50" rx="10" fill="var(--card)" stroke="var(--navy)" stroke-width="1.5"/><text x="535.0" y="251" text-anchor="middle" style="font:700 22px system-ui,sans-serif;fill:var(--ink)">PTT (mic)</text></svg><p class="sm">Button names and spots vary by model year, so match them to the labels on your unit.</p><h3>Demo: listen to the family watch</h3><ol class="demo"><li>Turn it on with <span class="key">POWER</span>.</li><li>Press <span class="key">BAND ▲/▼</span> until you're on 40 m.</li><li>Turn the <span class="key">MAIN DIAL</span> (or type it) to 7.185.</li><li>Set mode to <span class="key">LSB</span>.</li><li>Turn <span class="key">AF GAIN</span> up and adjust <span class="key">RF GAIN</span> / <span class="key">NR</span> if it's noisy.</li><li>To talk (licensed): run the <span class="key">ATU</span> tuner once on that band, then hold the mic <span class="key">PTT</span> and give your call sign.</li></ol><h3>Specs</h3><table><tbody><tr><td>Receives</td><td>0.5–30 MHz and 50–54 MHz (AM broadcast, all shortwave, CB, 6 m)</td></tr><tr><td>Transmits</td><td>Ham bands 160–10 m, the WARC bands, 60 m and 6 m</td></tr><tr><td>Power out</td><td>5 W on the internal battery, 10 W on external 9–15 V DC</td></tr><tr><td>Modes</td><td>USB, LSB, CW, AM, FM, RTTY, plus data over USB</td></tr><tr><td>Antenna</td><td>BNC, 50 Ω, built-in automatic tuner</td></tr><tr><td>Current draw</td><td>About 330 mA receiving, up to 3 A transmitting</td></tr><tr><td>Extras</td><td>Wi-Fi, Bluetooth, USB audio/CAT, I/Q out for SDR software</td></tr></tbody></table>
-<div class="grid"><div><h3>Set it up</h3><ol><li>Charge it full, then put it on a 12 V supply or a 12 V battery to get the full 10 W.</li><li>Hook up an antenna for the band you want, then run the built-in tuner on that band before you transmit.</li><li>Use the band buttons to jump bands. Outside the ham bands it receives only.</li><li>Store the memory list below so the family watch frequencies are one tap away.</li><li>For FT8 and other data modes, connect to a laptop over USB and run WSJT-X.</li></ol></div>
-<div><h3>Know this</h3><ul><li>It does <b>not</b> cover 2 m or 70 cm, so it can't reach local repeaters. You need a separate VHF/UHF radio for those.</li><li>It can't hear NOAA weather (162 MHz) or GMRS/FRS (462 MHz).</li><li>It <b>can</b> listen to CB (27 MHz AM) and AM broadcast stations, which makes it a good scanner of the low bands.</li><li>5 W on battery is plenty for FT8 and CW. On SSB voice, a good antenna matters more than power.</li><li>What you can transmit on depends on your license class: Technician gets very little HF voice; General opens most of it.</li></ul></div></div>
-<h3>Frequencies to store</h3><table><thead><tr><th>Memory</th><th>MHz</th><th>Mode</th></tr></thead><tbody><tr><td>WWV time / propagation</td><td>5.000 · 10.000 · 15.000</td><td>AM</td></tr><tr><td>Family watch (7 PM ET)</td><td>7.185</td><td>LSB</td></tr><tr><td>Family night backup</td><td>3.888</td><td>LSB</td></tr><tr><td>Family day backup</td><td>14.240</td><td>USB</td></tr><tr><td>FT8 40 m / 20 m</td><td>7.074 · 14.074</td><td>USB data</td></tr><tr><td>Hurricane Watch Net</td><td>14.325 · 7.268</td><td>USB/LSB</td></tr><tr><td>SATERN</td><td>14.265 · 7.265</td><td>USB/LSB</td></tr><tr><td>HFGCS (Air Force, listen)</td><td>8.992 · 11.175</td><td>USB</td></tr><tr><td>6 m calling</td><td>50.125</td><td>USB</td></tr><tr><td>10 m calling</td><td>28.400</td><td>USB</td></tr><tr><td>CB ch 9 / ch 19 (listen)</td><td>27.065 · 27.185</td><td>AM</td></tr></tbody></table></section><section class="card" id="pl330"><h2>Tecsun PL-330</h2><p class="sm">Pocket shortwave receiver with SSB · hears Wayne from across the country</p>
-<figure class="ph" style="display:none"><img src="/radios/img/pl330.jpg" alt="Our pl330 radio" onload="this.parentNode.style.display=\'block\'"></figure><h3>Controls (simplified map)</h3><svg viewBox="0 0 720 304" style="width:100%;height:auto" role="img" aria-label="Simplified control map"><rect x="2" y="2" width="716" height="300" rx="16" fill="var(--chip)" stroke="var(--line)"/><rect x="20" y="20" width="330" height="50" rx="10" fill="var(--card)" stroke="var(--navy)" stroke-width="1.5"/><text x="185.0" y="53" text-anchor="middle" style="font:700 22px system-ui,sans-serif;fill:var(--ink)">POWER</text><rect x="370" y="20" width="330" height="50" rx="10" fill="var(--card)" stroke="var(--navy)" stroke-width="1.5"/><text x="535.0" y="53" text-anchor="middle" style="font:700 22px system-ui,sans-serif;fill:var(--ink)">FM / AM / SW</text><rect x="20" y="86" width="330" height="50" rx="10" fill="var(--card)" stroke="var(--navy)" stroke-width="1.5"/><text x="185.0" y="119" text-anchor="middle" style="font:700 22px system-ui,sans-serif;fill:var(--ink)">SSB (USB/LSB)</text><rect x="370" y="86" width="330" height="50" rx="10" fill="var(--card)" stroke="var(--navy)" stroke-width="1.5"/><text x="535.0" y="119" text-anchor="middle" style="font:700 22px system-ui,sans-serif;fill:var(--ink)">Keypad + ENTER</text><rect x="20" y="152" width="330" height="50" rx="10" fill="var(--card)" stroke="var(--navy)" stroke-width="1.5"/><text x="185.0" y="185" text-anchor="middle" style="font:700 22px system-ui,sans-serif;fill:var(--ink)">TUNING KNOB</text><rect x="370" y="152" width="330" height="50" rx="10" fill="var(--card)" stroke="var(--navy)" stroke-width="1.5"/><text x="535.0" y="185" text-anchor="middle" style="font:700 22px system-ui,sans-serif;fill:var(--ink)">MEMORY</text><rect x="20" y="218" width="330" height="50" rx="10" fill="var(--card)" stroke="var(--navy)" stroke-width="1.5"/><text x="185.0" y="251" text-anchor="middle" style="font:700 22px system-ui,sans-serif;fill:var(--ink)">Antenna jack</text></svg><p class="sm">Button names and spots vary by model year, so match them to the labels on your unit.</p><h3>Demo: hear Wayne on 7.185</h3><ol class="demo"><li>Press <span class="key">POWER</span>.</li><li>Type <span class="key">7</span> <span class="key">1</span> <span class="key">8</span> <span class="key">5</span> on the keypad and confirm (frequencies are in kHz).</li><li>Press <span class="key">SSB</span> until it shows LSB.</li><li>Turn the <span class="key">TUNING KNOB</span> slowly until the voice sounds natural.</li><li>Save it to a memory slot (the manual's "station memories" page shows the button sequence).</li></ol><h3>Specs</h3><table><tbody><tr><td>Bands</td><td>LW 153–513 kHz · AM 520–1710 kHz · SW 1711–29999 kHz · FM 64–108 MHz</td></tr><tr><td>SSB</td><td>Yes, USB and LSB, tuning down to 10 Hz</td></tr><tr><td>Memories</td><td>850 total (SW 300, SSB 100, AM 150, FM 100, LW 100, Sync 100)</td></tr><tr><td>Battery</td><td>BL-5C 1000 mAh Li-ion, up to about 24 hours</td></tr><tr><td>Extras</td><td>Synchronous AM, ETM+ time-based scan, external antenna jack</td></tr></tbody></table>
-<div class="grid"><div><h3>Set it up</h3><ol><li>Charge it over USB first.</li><li>Set the FM range to 87–108 and the AM step to 10 kHz (US settings, in the manual's setup menu).</li><li>Type a frequency on the keypad, then press SSB to switch to USB or LSB for ham signals.</li><li>Fine-tune SSB until voices sound natural. 'Donald Duck' voices mean you're a little off frequency.</li><li>Store the memory list below. Clip a long wire to the antenna jack at night for much better shortwave.</li></ol></div>
-<div><h3>Know this</h3><ul><li>Receive only. It cannot transmit.</li><li>No NOAA weather band and no GMRS. That's what the Midlands are for.</li><li>The memories have no name labels, so keep a printed list taped to the back.</li><li>Best for: hearing Wayne's HF watch, the hurricane and disaster nets, and AM news when local towers are down.</li></ul></div></div>
-<h3>Frequencies to store</h3><table><thead><tr><th>Memory</th><th>Frequency</th><th>Mode</th></tr></thead><tbody><tr><td>Local AM news (AZ)</td><td>620 AM</td><td>AM</td></tr><tr><td>WWV</td><td>5000 · 10000 · 15000 kHz</td><td>AM</td></tr><tr><td>Family watch (7 PM ET)</td><td>7185 kHz</td><td>LSB</td></tr><tr><td>Family night backup</td><td>3888 kHz</td><td>LSB</td></tr><tr><td>Family day backup</td><td>14240 kHz</td><td>USB</td></tr><tr><td>Hurricane Watch Net</td><td>14325 kHz</td><td>USB</td></tr><tr><td>HFGCS (listen)</td><td>8992 · 11175 kHz</td><td>USB</td></tr><tr><td>CB ch 9 (listen)</td><td>27065 kHz</td><td>AM</td></tr></tbody></table></section><section class="card" id="er310"><h2>Midland ER310</h2><p class="sm">Crank / solar weather radio · the power-out radio</p>
-<figure class="ph" style="display:none"><img src="/radios/img/er310.jpg" alt="Our er310 radio" onload="this.parentNode.style.display=\'block\'"></figure><h3>Controls (simplified map)</h3><svg viewBox="0 0 720 304" style="width:100%;height:auto" role="img" aria-label="Simplified control map"><rect x="2" y="2" width="716" height="300" rx="16" fill="var(--chip)" stroke="var(--line)"/><rect x="20" y="20" width="330" height="50" rx="10" fill="var(--card)" stroke="var(--navy)" stroke-width="1.5"/><text x="185.0" y="53" text-anchor="middle" style="font:700 22px system-ui,sans-serif;fill:var(--ink)">POWER / BAND</text><rect x="370" y="20" width="330" height="50" rx="10" fill="var(--card)" stroke="var(--navy)" stroke-width="1.5"/><text x="535.0" y="53" text-anchor="middle" style="font:700 22px system-ui,sans-serif;fill:var(--ink)">VOLUME ▲▼</text><rect x="20" y="86" width="330" height="50" rx="10" fill="var(--card)" stroke="var(--navy)" stroke-width="1.5"/><text x="185.0" y="119" text-anchor="middle" style="font:700 22px system-ui,sans-serif;fill:var(--ink)">TUNE</text><rect x="370" y="86" width="330" height="50" rx="10" fill="var(--card)" stroke="var(--navy)" stroke-width="1.5"/><text x="535.0" y="119" text-anchor="middle" style="font:700 22px system-ui,sans-serif;fill:var(--ink)">ALERT</text><rect x="20" y="152" width="330" height="50" rx="10" fill="var(--card)" stroke="var(--navy)" stroke-width="1.5"/><text x="185.0" y="185" text-anchor="middle" style="font:700 22px system-ui,sans-serif;fill:var(--ink)">FLASHLIGHT / SOS</text><rect x="370" y="152" width="330" height="50" rx="10" fill="var(--card)" stroke="var(--navy)" stroke-width="1.5"/><text x="535.0" y="185" text-anchor="middle" style="font:700 22px system-ui,sans-serif;fill:var(--ink)">CRANK</text><rect x="20" y="218" width="330" height="50" rx="10" fill="var(--card)" stroke="var(--navy)" stroke-width="1.5"/><text x="185.0" y="251" text-anchor="middle" style="font:700 22px system-ui,sans-serif;fill:var(--ink)">SOLAR</text><rect x="370" y="218" width="330" height="50" rx="10" fill="var(--card)" stroke="var(--navy)" stroke-width="1.5"/><text x="535.0" y="251" text-anchor="middle" style="font:700 22px system-ui,sans-serif;fill:var(--ink)">USB OUT</text></svg><p class="sm">Button names and spots vary by model year, so match them to the labels on your unit.</p><h3>Demo: set up weather alerts</h3><ol class="demo"><li>Press <span class="key">POWER/BAND</span> to turn it on and step to <span class="key">WX</span>.</li><li>Use the tuning buttons to try each of the 7 weather channels; keep the clearest.</li><li>Turn on <span class="key">ALERT</span> so the siren sounds on a warning.</li><li>Use <span class="key">VOLUME ▲/▼</span> to set the level.</li><li>No power? Turn the <span class="key">CRANK</span> or set it in the sun (<span class="key">SOLAR</span>).</li></ol><h3>Specs</h3><table><tbody><tr><td>Bands</td><td>AM, FM, and 7 NOAA weather channels (162.400–162.550 MHz) with alert</td></tr><tr><td>Battery</td><td>2600 mAh Li-ion, up to 32 hours; backup of 6 AA</td></tr><tr><td>Charging</td><td>Hand crank, solar panel, or micro-USB</td></tr><tr><td>Extras</td><td>USB output to charge a phone, 130-lumen flashlight, SOS strobe, ultrasonic dog whistle</td></tr></tbody></table>
-<div class="grid"><div><h3>Set it up</h3><ol><li>Charge it full over USB.</li><li>Press Band until WX, then step through the 7 channels and keep the one that's clearest for your area (see the ZIP lookup on the home page).</li><li>Turn the weather alert on so it sounds a siren when a warning is issued.</li><li>Leave it plugged in at home, in the kitchen or bedroom.</li><li>Crank or solar it monthly so you know it works.</li></ol></div>
-<div><h3>Know this</h3><ul><li>Only one NOAA channel is monitored at a time, so pick the right one for your area.</li><li>Charging a phone from it drains the battery fast. Crank power is for emergencies.</li><li>Best for: hearing warnings with no power and no phone signal.</li></ul></div></div>
-<h3>Frequencies to store</h3><table><thead><tr><th>Area</th><th>NOAA channel</th></tr></thead><tbody><tr><td>Gilbert / East Valley</td><td>162.550 (KEC94, South Mtn)</td></tr><tr><td>Backup, East Valley</td><td>162.425 (WWG41, Mt Ord)</td></tr><tr><td>Chester County, PA</td><td>162.425 (WNG704, Hibernia)</td></tr><tr><td>Southern Maryland</td><td>Scan all 7 (try 162.400 and 162.550)</td></tr></tbody></table></section><section class="card" id="gxt1000"><h2>Midland GXT1000VP4</h2><p class="sm">GMRS walkie-talkies · house, neighborhood and car-to-car</p>
-<figure class="ph" style="display:none"><img src="/radios/img/gxt1000.jpg" alt="Our gxt1000 radio" onload="this.parentNode.style.display=\'block\'"></figure><h3>Controls (simplified map)</h3><svg viewBox="0 0 720 304" style="width:100%;height:auto" role="img" aria-label="Simplified control map"><rect x="2" y="2" width="716" height="300" rx="16" fill="var(--chip)" stroke="var(--line)"/><rect x="20" y="20" width="330" height="50" rx="10" fill="var(--card)" stroke="var(--navy)" stroke-width="1.5"/><text x="185.0" y="53" text-anchor="middle" style="font:700 22px system-ui,sans-serif;fill:var(--ink)">POWER</text><rect x="370" y="20" width="330" height="50" rx="10" fill="var(--card)" stroke="var(--navy)" stroke-width="1.5"/><text x="535.0" y="53" text-anchor="middle" style="font:700 22px system-ui,sans-serif;fill:var(--ink)">PTT (talk)</text><rect x="20" y="86" width="330" height="50" rx="10" fill="var(--card)" stroke="var(--navy)" stroke-width="1.5"/><text x="185.0" y="119" text-anchor="middle" style="font:700 22px system-ui,sans-serif;fill:var(--ink)">CH ▲▼</text><rect x="370" y="86" width="330" height="50" rx="10" fill="var(--card)" stroke="var(--navy)" stroke-width="1.5"/><text x="535.0" y="119" text-anchor="middle" style="font:700 22px system-ui,sans-serif;fill:var(--ink)">MENU</text><rect x="20" y="152" width="330" height="50" rx="10" fill="var(--card)" stroke="var(--navy)" stroke-width="1.5"/><text x="185.0" y="185" text-anchor="middle" style="font:700 22px system-ui,sans-serif;fill:var(--ink)">WX</text><rect x="370" y="152" width="330" height="50" rx="10" fill="var(--card)" stroke="var(--navy)" stroke-width="1.5"/><text x="535.0" y="185" text-anchor="middle" style="font:700 22px system-ui,sans-serif;fill:var(--ink)">MON</text><rect x="20" y="218" width="330" height="50" rx="10" fill="var(--card)" stroke="var(--navy)" stroke-width="1.5"/><text x="185.0" y="251" text-anchor="middle" style="font:700 22px system-ui,sans-serif;fill:var(--ink)">CALL</text><rect x="370" y="218" width="330" height="50" rx="10" fill="var(--card)" stroke="var(--navy)" stroke-width="1.5"/><text x="535.0" y="251" text-anchor="middle" style="font:700 22px system-ui,sans-serif;fill:var(--ink)">H/M/L power</text></svg><p class="sm">Button names and spots vary by model year, so match them to the labels on your unit.</p><h3>Demo: family check-in on Ch 3</h3><ol class="demo"><li>Hold <span class="key">POWER</span> to turn on.</li><li>Press <span class="key">MENU</span> or <span class="key">CH ▲/▼</span> to reach Channel 3; make sure the privacy code is off (00).</li><li>Hold <span class="key">PTT</span>, wait one second, then talk. Let go to listen.</li><li>Press <span class="key">WX</span> for weather. Hold <span class="key">▲</span> for 5 seconds to scan the NOAA channels.</li><li>Use <span class="key">MON</span> to hear weak signals.</li></ol><h3>Specs</h3><table><tbody><tr><td>Channels</td><td>50 (22 standard FRS/GMRS + 28 extra preset with privacy codes)</td></tr><tr><td>Privacy codes</td><td>142 (38 CTCSS + 104 DCS)</td></tr><tr><td>Frequency</td><td>462.5500–467.7125 MHz (UHF)</td></tr><tr><td>Power</td><td>High / Medium / Low; NiMH pack or 4 AA</td></tr><tr><td>Weather</td><td>Scans 10 NOAA channels and alerts on warnings</td></tr><tr><td>Extras</td><td>VOX hands-free (9 levels), dual watch, scan, SOS siren, waterproof</td></tr><tr><td>License</td><td>GMRS license from the FCC: $35, covers the whole family for 10 years</td></tr></tbody></table>
-<div class="grid"><div><h3>Set it up</h3><ol><li>Charge both radios full.</li><li>Set both to <b>Channel 3, no privacy code</b>: that's our family channel.</li><li>Set high power for range, low power to save battery around the house.</li><li>Turn on NOAA alert (WX button) when you're not using them to talk.</li><li>Practice once a month: one person walks away until the signal breaks, so you know your real range.</li></ol></div>
-<div><h3>Know this</h3><ul><li>The box says 36 miles, but that is mountaintop-to-mountaintop. One reviewer measured about 2.8 miles on the ground, and in town plan on 1–2.</li><li>Privacy codes do <b>not</b> make you private. They only filter what <i>you</i> hear. Anyone on the same channel can hear you.</li><li>Get the GMRS license before using high power or the GMRS-only channels.</li><li>Best for: keeping the family in touch within a neighborhood when phones are down.</li></ul></div></div>
-<h3>Frequencies to store</h3><table><thead><tr><th>Use</th><th>Channel</th></tr></thead><tbody><tr><td>Family main</td><td>Ch 3 (462.6125), no code</td></tr><tr><td>Family backup / travel</td><td>Ch 20 (462.675)</td></tr><tr><td>Weather</td><td>WX button</td></tr></tbody></table></section>
-<footer>Danddee Handdee · www.ybcy.app/radios · Specs from the makers' published sheets, checked Nov 2026.</footer></div>
-<script>(function(){var d=document.documentElement;function sg(k){try{return localStorage.getItem(k)}catch(e){return null}}function ss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-var t=sg('hd-theme');if(t)d.setAttribute('data-theme',t);else if(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)d.setAttribute('data-theme','dark');
-document.getElementById('themeBtn').onclick=function(){var n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);ss('hd-theme',n)};
-try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/sw.js',{scope:'/'})}catch(e){}})();</script></body></html>
+<p class="sm">The duplexer lets one antenna listen and talk at the same time. Some small repeaters skip it and record a few seconds, then play them back (store-and-forward). Our unit's manual says which it is.</p>
+<div class="grid">
+<div><h3>Using any repeater</h3><ol>
+<li><b>Output</b> is what you listen on. Repeater lists show it first.</li>
+<li><b>Offset</b>: you transmit a set step away. 2 m is ±600 kHz, 70 cm is ±5 MHz, GMRS is +5 MHz.</li>
+<li><b>Tone</b> (CTCSS, also called PL): the sub-audible key that opens it. Wrong tone, and it ignores you.</li>
+<li>Listen first. Key up, wait one second, then talk. Say your call sign.</li>
+<li>Let go and listen for the short "tail" after you. That tail means it heard you.</li>
+<li>Check the output, offset and tone on RepeaterBook before each trip. They change.</li></ol>
+<table class="ctl"><thead><tr><th>Ham repeater</th><th>Listen</th><th>Transmit</th><th>Tone</th></tr></thead><tbody>
+<tr><td>Usery Pass 2 m</td><td>147.120</td><td>147.720</td><td>162.2</td></tr></tbody></table>
+<p class="sm">From our earlier notes. Confirm on RepeaterBook before you rely on it.</p></div>
+<div><h3>Setting up our mini repeater</h3><ol>
+<li>Read the label on the back: FCC ID and band. That decides which channel pairs it may use.</li>
+<li>Screw the antenna (or the coax to the roof antenna) onto <span class="key">ANT</span> <b>before</b> power. Transmitting with no antenna can kill the final amplifier.</li>
+<li>Plug 12–24 V into the power / program port.</li>
+<li>Press <span class="key">+</span> or <span class="key">−</span> to pick the channel. The display shows the channel, the CT/DCS tone flag, N for narrow, and H or L power.</li>
+<li>Start on L power for the first test.</li>
+<li>Test with two radios set to the same repeater channel and tone: key one, and the repeat bar should light while the second radio hears you.</li>
+<li>Walk or drive away with one radio until it breaks up. Write down the real range.</li></ol>
+<table class="ctl"><thead><tr><th>GMRS repeater pair</th><th>Radios listen</th><th>Radios transmit</th></tr></thead><tbody>
+<tr><td>15R / 16R / 17R / 18R</td><td>462.550 / .575 / .600 / .625</td><td>467.550 / .575 / .600 / .625</td></tr>
+<tr><td>19R / 20R / 21R / 22R</td><td>462.650 / .675 / .700 / .725</td><td>467.650 / .675 / .700 / .725</td></tr></tbody></table>
+<p class="sm">The repeater does the opposite: it listens on 467 and talks on 462.</p></div></div>
+<p class="sm">Button-by-button practice for the repeater: <a href="#u-rpt">Mini repeater</a>.</p>
+</section>
+
+<div id="units"></div>
+
+<section class="card" id="which"><h2>Which radio for what</h2><div class="tw" id="whichTbl"></div>
+<p class="sm">No single radio does it all. Together they cover alerts, news, neighborhood talk, Valley-wide talk and the East Coast.</p></section>
+
+<section class="card" id="plan"><h2>Channel plan: same order in every radio</h2>
+<p class="sm">Load these into the same memory numbers on every radio of that type, so "go to 3" means the same thing to everyone.</p>
+<div class="grid"><div><h3>GMRS radios (GM-5RH, GXT1000)</h3><table class="ctl"><thead><tr><th>Mem</th><th>Use</th><th>Freq</th></tr></thead><tbody>
+<tr><td>1</td><td>Family main, Ch 3, no code</td><td>462.6125</td></tr>
+<tr><td>2</td><td>Travel / backup, Ch 20</td><td>462.675</td></tr>
+<tr><td>3</td><td>Our repeater (GM-5RH only)</td><td>pair to match it</td></tr>
+<tr><td>WX</td><td>NOAA KEC94 South Mtn</td><td>162.550</td></tr></tbody></table></div>
+<div><h3>Ham handhelds</h3><table class="ctl"><thead><tr><th>Mem</th><th>Use</th><th>Freq</th></tr></thead><tbody>
+<tr><td>1</td><td>2 m simplex calling</td><td>146.520</td></tr>
+<tr><td>2</td><td>70 cm simplex calling</td><td>446.000</td></tr>
+<tr><td>3</td><td>Usery Pass repeater</td><td>147.120, +600, 162.2</td></tr>
+<tr><td>4</td><td>NOAA KEC94 (receive)</td><td>162.550</td></tr>
+<tr><td>5</td><td>NOAA WWG41 Mt Ord (receive)</td><td>162.425</td></tr></tbody></table></div></div>
+<p class="sm">HF frequencies for the X6100 and PL-330 are in their own sections.</p></section>
+
+<section class="card" id="ready"><h2>Keep it ready</h2><ol>
+<li>Charge every radio on the 1st of the month. Crank or sun the ER310.</li>
+<li>Store a spare battery or AA pack with each handheld.</li>
+<li>Tape the channel plan to the back of each radio. Color tape on the antenna: orange GMRS, blue ham.</li>
+<li>Run one drill a month: one person walks away on Ch 3 until it breaks up; write the distance down.</li>
+<li>Keep the photos on this page current. If a button or menu changes after a firmware update, fix the step here.</li></ol></section>
+
+<footer>Danddee Handdee · www.ybcy.app/radios · Specs from the makers' manuals and our own unit photos. Frequencies and repeaters change, so confirm locally. Not official government guidance.</footer>
+</div>
+
+<div id="lb" role="dialog" aria-label="Photo"><button class="x" type="button" aria-label="Close">✕</button><img alt=""><p></p></div>
+
+<script>
+/* PHOTOS: filled in as unit and manual photos are matched. {unitId:[{src,cap,k:'unit'|'manual'}]} */
+window.PHOTOS={};
+/* Device layouts. hs = [id, type r|c, x, y, w|r, h, label] */
+var LAYOUT={
+ht:{vb:'0 0 300 520',deco:[['r',70,110,170,395,24],['l',95,135,215,135],['l',95,150,215,150],['l',95,165,215,165],['l',95,180,215,180]],
+ hs:[['ant','r',62,8,22,100,'ANT'],['knobA','c',118,96,17,0,'CH'],['knobB','c',188,94,19,0,'VOL'],['led','r',142,86,22,14,'LED'],
+ ['screen','r',90,200,130,78,'SCREEN'],
+ ['vfo','r',88,292,40,26,'VFO'],['ab','r',135,292,40,26,'A/B'],['band','r',182,292,40,26,'BAND'],
+ ['menu','r',88,326,30,26,'MENU'],['up','r',123,326,30,26,'▲'],['down','r',158,326,30,26,'▼'],['exit','r',193,326,30,26,'EXIT'],
+ ['num','r',88,360,105,104,'1–9 · 0'],['star','r',198,360,26,48,'*'],['hash','r',198,416,26,48,'#'],
+ ['ptt','r',44,214,22,74,'PTT'],['sk1','r',44,296,22,30,'S1'],['sk2','r',44,332,22,30,'S2'],['jack','r',244,140,14,46,'JACK'],['batt','r',96,474,118,22,'BATTERY LATCH']]},
+gxt:{vb:'0 0 300 470',deco:[['r',70,105,170,345,26],['l',95,130,215,130],['l',95,145,215,145],['l',95,160,215,160]],
+ hs:[['ant','r',150,8,26,96,'ANT'],['knobB','r',92,84,46,20,'PWR'],['screen','r',90,180,130,80,'SCREEN'],
+ ['menu','r',90,276,60,30,'MENU'],['call','r',160,276,60,30,'CALL'],['up','r',90,314,60,30,'▲'],['down','r',160,314,60,30,'▼'],
+ ['wx','r',90,352,60,30,'WX'],['lock','r',160,352,60,30,'LOCK'],
+ ['ptt','r',44,190,22,80,'PTT'],['sk1','r',44,278,22,34,'MON'],['jack','r',244,140,14,46,'JACK'],['batt','r',96,412,118,24,'BATTERY']]},
+hf:{vb:'0 0 680 300',deco:[['r',10,20,660,250,18]],
+ hs:[['power','r',28,214,52,30,'POWER'],['knobA','c',62,80,24,0,'AF/RF'],['knobB','c',62,150,24,0,'MULTI'],
+ ['screen','r',115,40,330,160,'SCREEN'],['soft','r',115,212,330,28,'SOFT KEYS UNDER SCREEN'],
+ ['band','r',470,46,70,30,'BAND'],['mode','r',470,84,70,30,'MODE'],['atu','r',470,122,70,30,'TUNE'],['nr','r',470,160,70,30,'NR/NB'],
+ ['vfo','c',600,140,52,0,'MAIN DIAL'],['mic','r',470,214,70,30,'MIC'],['ptt','r',560,214,90,30,'PTT (mic)'],
+ ['ant','r',300,252,70,16,'BNC ANT'],['dc','r',380,252,70,16,'DC IN']]},
+rx:{vb:'0 0 420 260',deco:[['r',10,30,400,215,18],['c',100,140,62,0],['c',100,140,40,0]],
+ hs:[['ant','r',370,4,14,44,'ANT'],['knobA','r',300,16,54,16,'TUNING'],['knobB','r',404,110,12,60,'VOL'],
+ ['power','r',196,50,60,26,'POWER'],['screen','r',196,84,200,56,'SCREEN'],
+ ['band','r',196,150,62,26,'BAND'],['ssb','r',265,150,62,26,'SSB'],['mem','r',334,150,62,26,'MEM'],
+ ['num','r',196,184,160,50,'KEYPAD'],['enter','r',362,184,34,50,'OK'],['jack','r',6,110,10,40,'EXT ANT']]},
+wxr:{vb:'0 0 440 270',deco:[['r',20,60,400,190,20],['c',120,170,52,0]],
+ hs:[['solar','r',130,30,180,28,'SOLAR PANEL'],['crank','r',418,110,18,80,'CRANK'],['light','r',2,120,20,60,'LIGHT'],
+ ['screen','r',200,80,190,50,'SCREEN'],['power','r',200,142,58,26,'POWER'],['band','r',266,142,58,26,'BAND'],['alert','r',332,142,58,26,'ALERT'],
+ ['up','r',200,176,58,26,'TUNE ▲'],['down','r',266,176,58,26,'TUNE ▼'],['sos','r',332,176,58,26,'SOS'],
+ ['vol','r',200,210,124,26,'VOLUME'],['usb','r',332,210,58,26,'USB']]},
+rpt:{vb:'0 0 460 190',deco:[['r',10,20,300,150,14],['r',330,20,120,150,14]],
+ hs:[['disp','r',30,40,180,80,'DISPLAY'],['plus','r',226,40,66,36,'+'],['minus','r',226,84,66,36,'−'],['lockk','r',30,130,180,28,'KEY LOCK'],
+ ['ant','r',350,46,80,34,'ANT'],['dc','r',350,96,80,34,'DC / PROG']]}
+};
+function hamDemos(extra){return [
+{t:'Talk on 2 m simplex (146.520)',s:[['knobB','Turn the power / volume knob to switch the radio on.'],['vfo','Press VFO/MR so you can type a frequency (frequency mode).'],['num','Type 1 4 6 5 2 0. The screen shows 146.520.'],['menu','Check squelch in the menu: a middle setting stops the hiss without hiding weak signals.'],['ptt','Hold PTT, wait one second, then talk. Say your call sign.'],['ptt','Let go to listen.']]},
+{t:'Hit the Usery Pass repeater',s:[['vfo','Frequency mode with VFO/MR.'],['num','Type the repeater output: 1 4 7 1 2 0.'],['menu','Menu: set the offset direction to + and the offset to 0.600 MHz.'],['menu','Menu: set the transmit tone (CTCSS / T-CTCS) to 162.2.'],['exit','Exit the menu.'],['screen','Listen first. Make sure no one is talking.'],['ptt','Key up, pause, then: "this is [your call], testing." Let go and listen for the tail.']]},
+{t:'Scan your saved channels',s:[['vfo','Press VFO/MR until you are in channel (memory) mode.'],['star','Long-press the scan key. Channel numbers start rolling.'],['screen','It stops on any channel with a signal.'],['exit','Press EXIT (or PTT) to stop scanning.']]}
+].concat(extra||[])}
+var UNITS=[
+{id:'x6100',name:'Xiegu X6100',sub:'HF + 6 m ham transceiver',tags:[['HF ham','t-hf'],['6 m','t-hf'],['AM / SW RX','t-rx']],layout:'hf',status:['q','On both kit lists · not yet checked against our unit photos'],
+ job:'The base and go-kit rig. Talks state to state and coast to coast on HF with no towers and no internet.',
+ ctl:{power:'Turns the rig on and off.',knobA:'Volume (AF) and receiver gain (RF). Turn RF down when the band is noisy.',knobB:'Multi knob: changes whatever setting is selected on screen.',screen:'Frequency, mode, band scope and S-meter.',soft:'Soft keys: their job changes with the label on screen above each one.',band:'Steps to the next ham band.',mode:'LSB, USB, CW, AM, FM and data.',atu:'Runs the built-in antenna tuner. Do it once per band before you transmit.',nr:'Noise reduction and noise blanker for crackle and static.',vfo:'Main dial: tunes the frequency.',mic:'Hand mic jack.',ptt:'Push-to-talk on the mic.',ant:'BNC antenna jack, 50 Ω.',dc:'9–15 V DC in. Use it for the full 10 W.'},
+ demos:[{t:'Listen to the family watch on 7.185',s:[['power','Press POWER.'],['band','Press BAND until you are on 40 m.'],['vfo','Turn the main dial to 7.185.'],['mode','Set MODE to LSB.'],['knobA','Bring up AF volume. Ease RF gain down if it is noisy.'],['nr','Add NR if the static is heavy.']]},
+ {t:'Transmit on 40 m (licensed)',s:[['ant','Antenna on the BNC jack.'],['dc','On the 12 V supply for full power.'],['atu','Press TUNE once on 7.185 and wait for the match.'],['ptt','Hold PTT on the mic and give your call sign.'],['ptt','Let go to listen.']]}],
+ specs:[['Receives','0.5–30 MHz and 50–54 MHz'],['Transmits','Ham bands 160–10 m plus 6 m'],['Power','5 W on internal battery, 10 W on external 9–15 V'],['Modes','USB, LSB, CW, AM, FM, data over USB'],['Antenna','BNC, 50 Ω, built-in tuner']],
+ freqs:[['Family watch (7 PM ET)','7.185 LSB'],['Night backup','3.888 LSB'],['Day backup','14.240 USB'],['WWV time','5.000 / 10.000 / 15.000 AM'],['FT8','7.074 / 14.074']],
+ know:['It does not cover 2 m, 70 cm, NOAA or GMRS. The handhelds do that.','A good antenna matters more than power on HF.']},
+{id:'pl330',name:'Tecsun PL-330',sub:'Shortwave receiver with SSB',tags:[['Receive only','t-rx'],['HF SSB','t-hf']],layout:'rx',status:['','On the current site · not yet seen in your photos'],
+ job:'The listening radio for family back East: hears home on HF, plus AM news and shortwave.',
+ ctl:{power:'On and off.',knobA:'Tuning knob: fine steps.',knobB:'Volume wheel on the side.',screen:'Frequency, band and mode.',band:'FM, AM, SW, LW.',ssb:'Switches to USB or LSB for ham voice.',mem:'Saves and recalls memories.',num:'Type a frequency in kHz.',enter:'Confirms what you typed.',ant:'Telescopic antenna. Pull it all the way out.',jack:'External antenna jack: clip a long wire here at night.'},
+ demos:[{t:'Hear home on 7.185',s:[['power','Press POWER.'],['num','Type 7 1 8 5 (kHz).'],['enter','Confirm.'],['ssb','Press SSB until the screen shows LSB.'],['knobA','Turn the tuning knob slowly until the voice sounds natural, not like a duck.'],['mem','Save it to a memory.']]}],
+ specs:[['Bands','LW, AM 520–1710 kHz, SW 1711–29999 kHz, FM 64–108 MHz'],['SSB','USB and LSB'],['Battery','BL-5C Li-ion, USB charge']],
+ freqs:[['Family watch','7185 kHz LSB'],['Night backup','3888 kHz LSB'],['KTAR news','620 AM']],know:['Receive only.','No NOAA weather band.']},
+{id:'er310',name:'Midland ER310',sub:'Crank / solar weather radio',tags:[['NOAA alerts','t-wx'],['AM / FM','t-rx']],layout:'wxr',status:['','On the current site · not yet seen in your photos'],
+ job:'The power-out radio. Sounds the siren on a weather warning with no grid and no phone signal.',
+ ctl:{solar:'Solar panel: trickle charges in sun.',crank:'Hand crank: about a minute of cranking for a few minutes of radio.',light:'Flashlight.',screen:'Band, frequency, battery.',power:'On and off.',band:'AM, FM, WX.',alert:'Weather alert on: siren on a warning.',up:'Tune up.',down:'Tune down.',sos:'SOS strobe and siren.',vol:'Volume.',usb:'USB out to top up a phone.'},
+ demos:[{t:'Set up weather alerts',s:[['power','Turn it on.'],['band','Press BAND until WX.'],['up','Step through the weather channels. Keep the clearest (162.550 in Gilbert).'],['alert','Turn ALERT on.'],['vol','Set the volume.'],['crank','No power? Crank it, or set the solar panel in the sun.']]}],
+ specs:[['Bands','AM, FM, 7 NOAA weather channels'],['Battery','2600 mAh Li-ion, AA backup'],['Charging','Crank, solar, USB']],freqs:[['Gilbert NOAA','162.550 KEC94'],['Backup NOAA','162.425 WWG41']],know:['It watches one NOAA channel at a time.']},
+{id:'gxt1000',name:'Midland GXT1000VP4',sub:'GMRS walkie-talkie pair',tags:[['GMRS','t-gmrs'],['NOAA','t-wx']],layout:'gxt',status:['','On the current site · not yet seen in your photos'],
+ job:'Simple family radios for the house, the neighborhood and car to car. Talks with the GM-5RH on shared channels.',
+ ctl:{ant:'Fixed antenna.',knobB:'Power: hold to turn on or off.',screen:'Channel, privacy code, battery, power level.',menu:'Steps through settings: privacy code, VOX, power.',call:'Sends a call tone to the other radio.',up:'Channel up / setting up.',down:'Channel down / setting down.',wx:'NOAA weather.',lock:'Locks the keys.',ptt:'Hold to talk.',sk1:'Monitor: opens squelch to hear weak signals.',jack:'Headset jack.',batt:'NiMH pack or 4 AA.'},
+ demos:[{t:'Family check-in on Ch 3',s:[['knobB','Hold power to turn on.'],['up','Press ▲ or ▼ to Channel 3.'],['menu','In MENU, make sure the privacy code is 00 (off).'],['ptt','Hold PTT, wait a second, talk. Let go to listen.']]},
+ {t:'Weather check',s:[['wx','Press WX.'],['up','Step through weather channels; keep the clearest.'],['wx','Press WX again to go back to talk.']]}],
+ specs:[['Channels','50 (22 FRS/GMRS + presets)'],['Privacy codes','38 CTCSS + 104 DCS'],['Power','High / Medium / Low'],['Repeater','No']],freqs:[['Family main','Ch 3, code 00'],['Backup','Ch 20']],know:['Privacy codes do not make you private; they only filter what you hear.','It cannot use any repeater.']},
+{id:'tdh3',name:'TIDRADIO TD-H3 Plus',sub:'Ham handheld, 2 m / 1.25 m / 70 cm',tags:[['Ham 2 m','t-ham'],['Ham 1.25 m','t-ham'],['Ham 70 cm','t-ham'],['Airband RX','t-rx']],layout:'ht',status:['q','From your earlier manual photos · button positions still to match'],
+ job:'The everyday ham handheld for Valley repeaters. The only one in the kit on 1.25 m.',
+ ctl:{ant:'SMA antenna. On before you transmit.',knobA:'Channel knob.',knobB:'Power and volume.',led:'Flashlight.',screen:'Two lines (A and B), channel names, tone flags.',vfo:'Frequency mode / channel mode.',ab:'Picks the top or bottom line.',band:'Changes band on the selected line.',menu:'Settings menu.',up:'Up.',down:'Down.',exit:'Back out of a menu.',num:'Type a frequency or menu number.',star:'Scan (long press) or reverse.',hash:'Key lock (long press).',ptt:'Hold to talk.',sk1:'Side key 1: monitor.',sk2:'Side key 2: programmable.',jack:'2-pin Kenwood: speaker-mic and programming.',batt:'Battery latch. The model label is under the battery.'},
+ demos:hamDemos(),specs:[['Transmit','136–174, 220–260, 350–390, 400–520 MHz'],['Receive','Plus FM 87–108 and airband 108–136'],['Memory','199 named channels'],['Tones','50 CTCSS, 105 DCS, 1750 Hz, DTMF'],['Charge','USB-C; Bluetooth programming']],know:['Best job: 2 m and 70 cm repeaters, plus a quiet 1.25 m simplex lane among licensed family.']},
+{id:'gm5rh',name:'GM-5RH',sub:'GMRS handheld with repeater channels',tags:[['GMRS','t-gmrs'],['Repeater channels','t-gmrs'],['NOAA','t-wx']],layout:'ht',status:['q','From your earlier manual photos · button positions still to match'],
+ job:'The family radio. Talks to the GXT1000 pair on Ch 3 and works through our repeater on the 8 repeater channels.',
+ ctl:{ant:'Antenna.',knobA:'Channel knob.',knobB:'Power and volume.',led:'Flashlight.',screen:'Channel, tone, power, battery.',vfo:'Channel / frequency mode.',ab:'Top or bottom line.',band:'Band (receive).',menu:'Settings, including tone and squelch.',up:'Up.',down:'Down.',exit:'Back out.',num:'Keypad.',star:'Scan.',hash:'Key lock.',ptt:'Hold to talk.',sk1:'Side key 1: monitor.',sk2:'Side key 2: flashlight / NOAA.',jack:'Speaker-mic and programming.',batt:'Battery latch.'},
+ demos:[{t:'Family check-in on Ch 3',s:[['knobB','Turn on.'],['vfo','Channel mode.'],['knobA','Turn the channel knob to 3.'],['menu','Make sure no tone is set on Ch 3, so the GXT1000s can hear you.'],['ptt','Hold PTT, pause, talk. Let go to listen.']]},
+ {t:'Talk through our repeater',s:[['knobA','Turn to the repeater channel that matches the repeater (one of 15R to 22R).'],['menu','Set the transmit tone to match the repeater.'],['screen','Listen first.'],['ptt','Key up, pause, say your GMRS call sign, talk. Listen for the tail.']]},
+ {t:'Copy settings to another GM-5RH',s:[['menu','Find the pairing / clone item in the menu on both radios.'],['ptt','On the sending radio, start the send.'],['screen','The other radio shows it received. Check one channel.']]}],
+ specs:[['Transmit','22 GMRS channels + 8 repeater channels'],['Receive','FM 88–108, VHF 136–260, UHF 400–520'],['Memory','Up to 999'],['Extras','Frequency search, clone pairing, NOAA, VOX']],know:['Leave scramble and hopping off. They are not real privacy.']},
+{id:'ar152',name:'Baofeng AR-152 Pro',sub:'High-power ham handheld with GPS',tags:[['Ham 2 m','t-ham'],['Ham 70 cm','t-ham'],['Airband RX','t-rx']],layout:'ht',status:['q','From your earlier manual photos · wattage and button positions to confirm'],
+ job:'The heavy hitter: most power, biggest battery, loudest speaker. Lives on the counter or in the truck.',
+ ctl:{ant:'Long 250 mm antenna. Better than a stub.',knobA:'Channel knob.',knobB:'Power and volume.',led:'Flashlight.',screen:'Zone, channel, GPS, power level.',vfo:'Frequency / channel mode.',ab:'Top or bottom line.',band:'Band.',menu:'Settings, zones, GPS.',up:'Up.',down:'Down.',exit:'Back out.',num:'Keypad.',star:'Scan.',hash:'Key lock.',ptt:'Hold to talk.',sk1:'Side key 1.',sk2:'Side key 2.',jack:'Speaker-mic and programming.',batt:'7.4 V pack; DC 10 V charge port.'},
+ demos:hamDemos([{t:'Share your GPS position',s:[['menu','Menu: turn GPS on and wait for a fix on screen.'],['menu','Menu: send position to another compatible radio.'],['screen','The other radio shows your position. This is not APRS and will not show on public maps.']]}]),
+ specs:[['Memory','1,000 channels in 10 zones'],['Power','High / mid / low; confirm the watts on our unit'],['Battery','7.4 V high capacity'],['Extras','GPS, fall-down alarm, Bluetooth app']],know:['Fall-down alarm and GPS sharing only reach radios that speak the same system.']},
+{id:'uv5rm',name:'Baofeng UV-5RM Plus GPS',sub:'Ham handheld (model to confirm)',tags:[['Ham 2 m','t-ham'],['Ham 70 cm','t-ham'],['Airband RX','t-rx']],layout:'ht',status:['q','Model guessed from a plain-cover manual · check the label under the battery'],
+ job:'The second ham handheld on the charging stand by the door, already set to the family ham plan.',
+ ctl:{ant:'Antenna.',knobA:'Channel knob.',knobB:'Power and volume.',led:'Flashlight.',screen:'Zone, channel, GPS.',vfo:'Frequency / channel mode.',ab:'Top or bottom line.',band:'Band.',menu:'Settings.',up:'Up.',down:'Down.',exit:'Back out.',num:'Keypad.',star:'Scan.',hash:'Key lock.',ptt:'Hold to talk.',sk1:'Side key 1.',sk2:'Side key 2.',jack:'Speaker-mic and programming.',batt:'Battery latch. The model label is under here.'},
+ demos:hamDemos(),specs:[['Receive','108–520 MHz in bands, plus FM 87.5–108'],['Memory','640 named channels in 10 zones'],['Tones','50 CTCSS, 105 DCS, DTMF'],['Extras','GPS sharing, NOAA, USB-C, charging stand']],know:['If the label says a different model, this section changes.']},
+{id:'rt910',name:'Radtel RT-910 / RT-910B',sub:'Ham-only handheld',tags:[['Ham 2 m','t-ham'],['Ham 70 cm','t-ham'],['Airband RX','t-rx']],layout:'ht',status:['q','From your earlier manual photos · button positions still to match'],
+ job:'The "can\'t get it wrong" ham radio. It only transmits inside the ham bands, so it is the one to hand a newly licensed family member.',
+ ctl:{ant:'Antenna.',knobA:'Channel knob.',knobB:'Power and volume.',led:'Flashlight.',screen:'A/B lines, zone, tone flags.',vfo:'VFO/MR: frequency or channel mode.',ab:'A/B dual standby: picks the line.',band:'Band.',menu:'Settings. Menu 10 is zones.',up:'Up.',down:'Down.',exit:'Back out.',num:'Keypad.',star:'Scan.',hash:'Long press: zones.',ptt:'Hold to talk.',sk1:'Side key 1.',sk2:'Side key 2.',jack:'Speaker-mic and programming.',batt:'Battery latch.'},
+ demos:hamDemos([{t:'Listen to airband',s:[['vfo','Press VFO/MR for frequency mode.'],['num','Type any frequency from 108 to 136 MHz, for example 120.900.'],['screen','The radio switches to AM receive by itself. Listen only.']]}]),
+ specs:[['Transmit','US version: 144–148 and 420–450 MHz only'],['Receive','Airband, FM broadcast, NOAA'],['Power','High / mid / low, under 5 W'],['Extras','Zones, 1750 Hz burst, VOX, Bluetooth app on the 910B']],know:['Zones: Menu 10, or long-press #.']},
+{id:'rpt',name:'16-channel mini repeater',sub:'Our own repeater',tags:[['Repeater','t-rpt']],layout:'rpt',status:['q','From your earlier manual photos · brand, band and FCC ID to read from the label'],
+ job:'Listens on one frequency and re-transmits on another, so weak handhelds reach each other over a much bigger area.',
+ ctl:{disp:'Channel number, CT and DCS tone flags, N narrow-band, H / L power, key lock, repeat bar.',plus:'Next channel.',minus:'Previous channel.',lockk:'Key lock indicator; how to set it is in the manual pages.',ant:'Antenna port. Connect before power.',dc:'12–24 V DC in; also the programming port.'},
+ demos:[{t:'Bring the repeater up',s:[['ant','Connect the antenna or roof coax first.'],['dc','Plug in 12–24 V.'],['disp','Read the display: channel, tone flag, N, H or L.'],['plus','Use + or − to pick the channel that matches your radios.'],['disp','Key a handheld on the repeater channel. The repeat bar lights while it relays you.']]}],
+ specs:[['Channels','16, picked with + and −'],['Power in','DC 12–24 V'],['Ports','ANT, power / program'],['Mounting','Fixed or mobile']],know:['The label decides which channel pairs it may use.']}
+];
+var WHICH=[['Hear NOAA alerts',{er310:1,gxt1000:1,tdh3:1,gm5rh:1,uv5rm:1,rt910:1}],['AM / FM news',{x6100:'AM',pl330:1,er310:1,tdh3:'FM',uv5rm:'FM',rt910:'FM'}],['Neighborhood talk (GMRS)',{gxt1000:1,gm5rh:1}],['Through our repeater',{gm5rh:1,rpt:'is it'}],['Valley ham repeaters',{tdh3:1,ar152:1,uv5rm:1,rt910:1}],['Coast to coast',{x6100:'talk',pl330:'listen'}],['No grid needed',{er310:'crank / solar'}]];
+
+(function(){
+var d=document.documentElement;function sg(k){try{return localStorage.getItem(k)}catch(e){return null}}function ss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+var t=sg('hd-theme');if(t)d.setAttribute('data-theme',t);
+document.getElementById('themeBtn').onclick=function(){var cur=d.getAttribute('data-theme')||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),n=cur==='dark'?'light':'dark';d.setAttribute('data-theme',n);ss('hd-theme',n)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function each(list,fn){Array.prototype.forEach.call(list,fn)}
+var PH=window.PHOTOS||{};
+var g='';UNITS.forEach(function(u){g+='<a href="#u-'+u.id+'">'+esc(u.name)+'<span>'+esc(u.sub)+'</span></a>'});document.getElementById('kitGrid').innerHTML=g;
+function mapSvg(u){var L=LAYOUT[u.layout],s='<svg viewBox="'+L.vb+'" role="img" aria-label="Control map for '+esc(u.name)+'">';
+ L.deco.forEach(function(a){if(a[0]==='r')s+='<rect class="body" x="'+a[1]+'" y="'+a[2]+'" width="'+a[3]+'" height="'+a[4]+'" rx="'+a[5]+'"/>';else if(a[0]==='c')s+='<circle class="deco" cx="'+a[1]+'" cy="'+a[2]+'" r="'+a[3]+'"/>';else s+='<line class="deco" x1="'+a[1]+'" y1="'+a[2]+'" x2="'+a[3]+'" y2="'+a[4]+'"/>'});
+ L.hs.forEach(function(h){var has=!!u.ctl[h[0]],cls='hs'+(has?'':' dim'),cx,cy;
+  if(h[1]==='c'){s+='<circle class="'+cls+'" data-c="'+h[0]+'" cx="'+h[2]+'" cy="'+h[3]+'" r="'+h[4]+'"/>';cx=h[2];cy=h[3]+4}
+  else{s+='<rect class="'+cls+'" data-c="'+h[0]+'" x="'+h[2]+'" y="'+h[3]+'" width="'+h[4]+'" height="'+h[5]+'" rx="6"/>';cx=h[2]+h[4]/2;cy=h[3]+h[5]/2+4}
+  var lab=h[6];if(h[1]==='r'&&h[5]>h[4]*1.6&&lab.length>3)s+='<text class="lbl" data-l="'+h[0]+'" text-anchor="middle" transform="translate('+cx+','+(cy-4)+') rotate(-90)" dy="4">'+esc(lab)+'</text>';
+  else s+='<text class="lbl" data-l="'+h[0]+'" x="'+cx+'" y="'+cy+'" text-anchor="middle">'+esc(lab)+'</text>'});
+ return s+'</svg>'}
+function gal(list){var o='<div class="gal">';list.forEach(function(p){o+='<button type="button" data-src="'+esc(p.src)+'" data-cap="'+esc(p.cap)+'"><img loading="lazy" src="'+esc(p.src)+'" alt="'+esc(p.cap)+'"></button>'});return o+'</div>'}
+var out='';UNITS.forEach(function(u){
+ var ph=PH[u.id]||[],unitP=ph.filter(function(p){return p.k!=='manual'}),manP=ph.filter(function(p){return p.k==='manual'});
+ out+='<section class="card" id="u-'+u.id+'"><h2>'+esc(u.name)+'</h2><p class="sm">'+esc(u.sub)+'</p><div>';
+ u.tags.forEach(function(t){out+='<span class="tag '+t[1]+'">'+esc(t[0])+'</span>'});
+ out+='</div><span class="status '+(unitP.length?'ok':u.status[0])+'">'+esc(unitP.length?'Checked against our own unit photos':u.status[1])+'</span><p>'+esc(u.job)+'</p>';
+ out+=unitP.length?gal(unitP):'<div class="nophoto">📷 Our photos of this unit go here: front, top, side buttons and the label under the battery.</div>';
+ out+='<h3>Controls and practice</h3><div class="sim" data-u="'+u.id+'"><div class="map">'+mapSvg(u)+'</div><div>';
+ out+='<div class="row"><select class="btn" data-k="demo" aria-label="Pick a drill">';u.demos.forEach(function(dm,i){out+='<option value="'+i+'">'+esc(dm.t)+'</option>'});out+='</select></div>';
+ out+='<div class="row"><button class="btn pri" type="button" data-k="mode" data-m="show">Show me</button><button class="btn" type="button" data-k="mode" data-m="test">Test me</button></div>';
+ out+='<div class="stepbox" aria-live="polite"><div class="n"></div><div class="t"></div><div class="fb"></div></div>';
+ out+='<div class="row"><button class="btn" type="button" data-k="prev">◀ Back</button><button class="btn pri" type="button" data-k="next">Next ▶</button><button class="btn" type="button" data-k="reset">Start over</button></div>';
+ out+='<p class="sm">Show me lights each button in turn. Test me hides it: tap the right button on the drawing to move on. Tap any button any time to see what it does.</p></div></div>';
+ out+='<details><summary>Every button on this radio</summary><table class="ctl"><tbody>';
+ LAYOUT[u.layout].hs.forEach(function(h){if(u.ctl[h[0]])out+='<tr data-c="'+h[0]+'"><td>'+esc(h[6])+'</td><td>'+esc(u.ctl[h[0]])+'</td></tr>'});
+ out+='</tbody></table><p class="sm">The drawing is a simplified layout. Where it differs from the radio in your hand, the radio wins.</p></details>';
+ out+='<div class="grid"><div><h3>Specs</h3><table><tbody>';u.specs.forEach(function(r){out+='<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>'});out+='</tbody></table></div><div>';
+ if(u.freqs){out+='<h3>Store these</h3><table><tbody>';u.freqs.forEach(function(r){out+='<tr><td>'+esc(r[0])+'</td><td><b>'+esc(r[1])+'</b></td></tr>'});out+='</tbody></table>'}
+ out+='<h3>Know this</h3><ul>';u.know.forEach(function(k){out+='<li>'+esc(k)+'</li>'});out+='</ul></div></div>';
+ if(manP.length)out+='<details><summary>Manual pages ('+manP.length+')</summary>'+gal(manP)+'</details>';
+ out+='</section>'});
+document.getElementById('units').innerHTML=out;
+var w='<table><thead><tr><th>Job</th>';UNITS.forEach(function(u){w+='<th>'+esc(u.name.replace(/^(Xiegu|Tecsun|Midland|TIDRADIO|Baofeng|Radtel) /,'').replace(/ \/.*$/,'').replace('16-channel mini repeater','Repeater'))+'</th>'});w+='</tr></thead><tbody>';
+WHICH.forEach(function(r){w+='<tr><td>'+esc(r[0])+'</td>';UNITS.forEach(function(u){var v=r[1][u.id];w+='<td>'+(v?(v===1?'✔':esc(v)):'—')+'</td>'});w+='</tr>'});
+document.getElementById('whichTbl').innerHTML=w+'</tbody></table>';
+var U={};UNITS.forEach(function(u){U[u.id]=u});
+each(document.querySelectorAll('.sim'),function(el){
+ var u=U[el.getAttribute('data-u')],st={d:0,i:0,m:'show'},sec=el.parentNode;
+ var nEl=el.querySelector('.n'),tEl=el.querySelector('.t'),fb=el.querySelector('.fb'),sel=el.querySelector('select');
+ function clear(){each(el.querySelectorAll('.hs,.lbl'),function(x){x.classList.remove('hot');x.classList.remove('sel')})}
+ function light(c,cls){each(el.querySelectorAll('[data-c="'+c+'"],[data-l="'+c+'"]'),function(x){x.classList.add(cls)})}
+ function draw(){var dm=u.demos[st.d],sp=dm.s[st.i];clear();fb.textContent='';
+  nEl.textContent='Step '+(st.i+1)+' of '+dm.s.length+(st.m==='test'?' · test':'');
+  tEl.textContent=sp[1];if(st.m==='show')light(sp[0],'hot');else fb.textContent='Tap the button for this step.'}
+ function next(){var dm=u.demos[st.d];if(st.i<dm.s.length-1){st.i++;draw()}else{clear();fb.textContent=st.m==='test'?'✔ Drill complete.':'Done. Pick another drill or start over.'}}
+ sel.onchange=function(){st.d=+sel.value;st.i=0;draw()};
+ each(el.querySelectorAll('[data-k="mode"]'),function(b){b.onclick=function(){st.m=b.getAttribute('data-m');st.i=0;
+  each(el.querySelectorAll('[data-k="mode"]'),function(x){x.classList.toggle('pri',x===b)});draw()}});
+ el.querySelector('[data-k="next"]').onclick=next;
+ el.querySelector('[data-k="prev"]').onclick=function(){if(st.i>0){st.i--;draw()}};
+ el.querySelector('[data-k="reset"]').onclick=function(){st.i=0;draw()};
+ el.querySelector('svg').addEventListener('click',function(e){var c=e.target.getAttribute('data-c');if(!c||!u.ctl[c])return;
+  var sp=u.demos[st.d].s[st.i];
+  if(st.m==='test'){if(c===sp[0]){light(c,'hot');fb.textContent='✔ Right.';setTimeout(next,700)}else fb.textContent='Not that one. Hint: '+u.ctl[sp[0]]}
+  else{clear();light(c,'sel');fb.textContent=u.ctl[c]}});
+ each(sec.querySelectorAll('tr[data-c]'),function(tr){tr.onclick=function(){var c=tr.getAttribute('data-c');clear();light(c,'sel');fb.textContent=u.ctl[c];el.scrollIntoView({behavior:'smooth',block:'nearest'})}});
+ draw()});
+var lb=document.getElementById('lb'),li=lb.querySelector('img'),lp=lb.querySelector('p');
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.gal button');if(!b)return;li.src=b.getAttribute('data-src');lp.textContent=b.getAttribute('data-cap');lb.classList.add('on')});
+lb.addEventListener('click',function(e){if(e.target!==li)lb.classList.remove('on')});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on')});
+if(location.hash){var h=document.getElementById(location.hash.slice(1))||document.getElementById('u-'+location.hash.slice(1));if(h)setTimeout(function(){h.scrollIntoView()},50)}
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&/ybcy\.app$/.test(location.hostname))navigator.serviceWorker.register('/sw.js',{scope:'/'})}catch(e){}
+})();
+</script>
+</body></html>
