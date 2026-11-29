@@ -1,6 +1,6 @@
 // Danddee Handdee home + study deck offline cache. Bump VERSION on every update.
 // Also clears the old YBCY cache from when the family plan lived at the top of the site.
-const VERSION='hd-v1';
+const VERSION='hd-v2';
 const FILES=['/','/index.html','/deck/','/manifest.webmanifest','/icon-192.png','/icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>/^ybcy-v\d+$/.test(x)||(x.startsWith('hd-v')&&x!==VERSION)).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});

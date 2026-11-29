@@ -195,7 +195,9 @@ var AREAS=[{"name":"Foothills, UT","st":"UT","lat":40.72,"lng":-111.835,"county"
    else{msg.textContent='';general('near you')}
   },function(){msg.textContent='Location was blocked. Use your ZIP instead.'},{timeout:10000,maximumAge:600000});
  };
- var z=sg('hd-zip'); if(z){document.getElementById('zip').value=z;var a=find(z);if(a)render(a,'ZIP '+z,true)}
+ var qz=(new URLSearchParams(location.search).get('zip')||'').replace(/\D/g,'').slice(0,5);
+ if(qz.length===5){document.getElementById('zip').value=qz;go(qz)}
+ else{var z=sg('hd-zip'); if(z){document.getElementById('zip').value=z;var a=find(z);if(a)render(a,'ZIP '+z,true)}}
  try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/sw.js',{scope:'/'})}catch(e){}
 })();
 </script>
