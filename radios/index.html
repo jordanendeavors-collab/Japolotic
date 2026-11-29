@@ -133,7 +133,7 @@ footer{color:var(--mute);font-size:.8rem;text-align:center;padding:20px 0}
 <rect x="20" y="240" width="250" height="96" rx="12" class="box"/>
 <text x="145" y="266" text-anchor="middle" class="tx">📱 Ham handhelds</text>
 <text x="145" y="286" text-anchor="middle" class="st">TD-H3 Plus · AR-152 Pro</text>
-<text x="145" y="303" text-anchor="middle" class="st">UV-5RM Plus · RT-910</text>
+<text x="145" y="303" text-anchor="middle" class="st">5RH PRO · RT-910 · UV-32 style</text>
 <text x="145" y="322" text-anchor="middle" class="st">2 m 144–148 · 70 cm 420–450</text>
 <path d="M270,262 Q350,230 418,206" class="ln l-ham" marker-end="url(#mHam)"/>
 <text x="285" y="226" class="st" style="fill:var(--ham)">up on the input</text>
@@ -146,12 +146,12 @@ footer{color:var(--mute);font-size:.8rem;text-align:center;padding:20px 0}
 <text x="450" y="382" text-anchor="middle" class="tx" style="fill:var(--ham)">② Ham repeater: across the Valley</text>
 <text x="450" y="406" text-anchor="middle" class="tx" style="fill:var(--gmrs)">③ GMRS: house and neighborhood</text>
 <rect x="340" y="420" width="220" height="86" rx="12" class="boxd"/>
-<text x="450" y="446" text-anchor="middle" class="tx">📶 Our mini repeater</text>
+<text x="450" y="446" text-anchor="middle" class="tx">📶 Retevis RT97 repeater</text>
 <text x="450" y="466" text-anchor="middle" class="st">on a mast or the roof · 12–24 V</text>
-<text x="450" y="484" text-anchor="middle" class="st">band set by its label: to confirm</text>
+<text x="450" y="484" text-anchor="middle" class="st">GMRS or V/U: the label says which</text>
 <rect x="20" y="410" width="250" height="106" rx="12" class="box"/>
 <text x="145" y="436" text-anchor="middle" class="tx">📟 GMRS handhelds</text>
-<text x="145" y="456" text-anchor="middle" class="st">GM-5RH: repeater channels too</text>
+<text x="145" y="456" text-anchor="middle" class="st">GM-5RH: RT97 repeater channels too</text>
 <text x="145" y="474" text-anchor="middle" class="st">GXT1000VP4: radio to radio only</text>
 <text x="145" y="494" text-anchor="middle" class="st">family channel: Ch 3</text>
 <rect x="640" y="410" width="240" height="106" rx="12" class="box"/>
@@ -186,7 +186,8 @@ footer{color:var(--mute);font-size:.8rem;text-align:center;padding:20px 0}
 <tr><td>Ham HT ↔ Ham HT</td><td>Yes, simplex or through a ham repeater</td></tr>
 <tr><td>Ham HT ↔ GMRS radio</td><td>Listen only. Different licenses, different bands</td></tr>
 <tr><td>X6100 ↔ PL-330</td><td>One way: X6100 talks, PL-330 listens</td></tr>
-<tr><td>GXT1000 → any repeater</td><td>No. It has no repeater mode</td></tr></tbody></table></div></div>
+<tr><td>GXT1000 → any repeater</td><td>No. It has no repeater mode</td></tr>
+<tr><td>5RH PRO ↔ GM-5RH</td><td>Same body, different jobs: ham vs GMRS. Check the knob and keypad print</td></tr></tbody></table></div></div>
 </section>
 
 <section class="card dia" id="repeater"><h2>The repeater: how it works and how to use it</h2>
@@ -205,7 +206,7 @@ footer{color:var(--mute);font-size:.8rem;text-align:center;padding:20px 0}
 <path d="M510,218 L518,218" class="ln l-ink" marker-end="url(#mI)"/><path d="M580,188 L480,122" class="ln l-ink" marker-end="url(#mI)"/>
 <rect x="230" y="262" width="440" height="30" rx="8" class="boxd"/><text x="450" y="282" text-anchor="middle" class="st">12–24 V DC in: power supply, car, or a battery with solar</text>
 </svg>
-<p class="sm">The duplexer lets one antenna listen and talk at the same time. Some small repeaters skip it and record a few seconds, then play them back (store-and-forward). Our unit's manual says which it is.</p>
+<p class="sm">The duplexer lets one antenna listen and talk at the same time. The RT97 has one ANT port, so a single antenna does both jobs.</p>
 <div class="grid">
 <div><h3>Using any repeater</h3><ol>
 <li><b>Output</b> is what you listen on. Repeater lists show it first.</li>
@@ -217,19 +218,19 @@ footer{color:var(--mute);font-size:.8rem;text-align:center;padding:20px 0}
 <table class="ctl"><thead><tr><th>Ham repeater</th><th>Listen</th><th>Transmit</th><th>Tone</th></tr></thead><tbody>
 <tr><td>Usery Pass 2 m</td><td>147.120</td><td>147.720</td><td>162.2</td></tr></tbody></table>
 <p class="sm">From our earlier notes. Confirm on RepeaterBook before you rely on it.</p></div>
-<div><h3>Setting up our mini repeater</h3><ol>
-<li>Read the label on the back: FCC ID and band. That decides which channel pairs it may use.</li>
-<li>Screw the antenna (or the coax to the roof antenna) onto <span class="key">ANT</span> <b>before</b> power. Transmitting with no antenna can kill the final amplifier.</li>
-<li>Plug 12–24 V into the power / program port.</li>
-<li>Press <span class="key">+</span> or <span class="key">−</span> to pick the channel. The display shows the channel, the CT/DCS tone flag, N for narrow, and H or L power.</li>
+<div><h3>Setting up our RT97</h3><ol>
+<li>Read the label on the back. It says V/U or GMRS, and that decides which radios use it.</li>
+<li>Screw the antenna (or the coax to the roof antenna) onto <span class="key">ANT</span> <b>before</b> power. Transmitting with no antenna can kill the final amplifier. Outdoors, the manual says fit a lightning arrester and ground the chassis.</li>
+<li>Plug the adapter into the 4-pin power / program port (DC 12–24 V). There is no power switch: it comes on and the screen lights purple.</li>
+<li>Press <span class="key">+</span> or <span class="key">−</span> to pick one of the 16 channels. The display shows the channel, CT or DCS when a tone is set, N for narrow, and H or L power.</li>
 <li>Start on L power for the first test.</li>
-<li>Test with two radios set to the same repeater channel and tone: key one, and the repeat bar should light while the second radio hears you.</li>
+<li>Test with two radios set to the same repeater channel and tone. Key one: BUSY lights, a dashed line shows while it repeats, and the second radio hears you.</li>
 <li>Walk or drive away with one radio until it breaks up. Write down the real range.</li></ol>
 <table class="ctl"><thead><tr><th>GMRS repeater pair</th><th>Radios listen</th><th>Radios transmit</th></tr></thead><tbody>
 <tr><td>15R / 16R / 17R / 18R</td><td>462.550 / .575 / .600 / .625</td><td>467.550 / .575 / .600 / .625</td></tr>
 <tr><td>19R / 20R / 21R / 22R</td><td>462.650 / .675 / .700 / .725</td><td>467.650 / .675 / .700 / .725</td></tr></tbody></table>
 <p class="sm">The repeater does the opposite: it listens on 467 and talks on 462.</p></div></div>
-<p class="sm">Button-by-button practice for the repeater: <a href="#u-rpt">Mini repeater</a>.</p>
+<p class="sm">Button-by-button practice for the repeater: <a href="#u-rt97">Retevis RT97</a>.</p>
 </section>
 
 <div id="units"></div>
@@ -242,7 +243,7 @@ footer{color:var(--mute);font-size:.8rem;text-align:center;padding:20px 0}
 <div class="grid"><div><h3>GMRS radios (GM-5RH, GXT1000)</h3><table class="ctl"><thead><tr><th>Mem</th><th>Use</th><th>Freq</th></tr></thead><tbody>
 <tr><td>1</td><td>Family main, Ch 3, no code</td><td>462.6125</td></tr>
 <tr><td>2</td><td>Travel / backup, Ch 20</td><td>462.675</td></tr>
-<tr><td>3</td><td>Our repeater (GM-5RH only)</td><td>pair to match it</td></tr>
+<tr><td>3</td><td>RT97 repeater (GM-5RH, if GMRS version)</td><td>pair to match it</td></tr>
 <tr><td>WX</td><td>NOAA KEC94 South Mtn</td><td>162.550</td></tr></tbody></table></div>
 <div><h3>Ham handhelds</h3><table class="ctl"><thead><tr><th>Mem</th><th>Use</th><th>Freq</th></tr></thead><tbody>
 <tr><td>1</td><td>2 m simplex calling</td><td>146.520</td></tr>
@@ -265,17 +266,51 @@ footer{color:var(--mute);font-size:.8rem;text-align:center;padding:20px 0}
 <div id="lb" role="dialog" aria-label="Photo"><button class="x" type="button" aria-label="Close">✕</button><img alt=""><p></p></div>
 
 <script>
-/* PHOTOS: filled in as unit and manual photos are matched. {unitId:[{src,cap,k:'unit'|'manual'}]} */
-window.PHOTOS={};
+/* PHOTOS: {unitId:[{src,cap,k:'unit'|'manual'}]}. Files live in /radios/img/. */
+window.PHOTOS={
+tdh3:[{src:'img/tdh3-1.jpg',cap:'Our TD-H3 Plus beside its manual',k:'unit'},{src:'img/tdh3-2.jpg',cap:'TD-H3 Plus manual cover',k:'manual'}],
+gm5rh:[{src:'img/gm5rh-1.jpg',cap:'GM-5RH front: black knob, GMRS keypad labels',k:'unit'},{src:'img/gm5rh-2.jpg',cap:'Label under the battery: Baofeng GM-5RH, GMRS Radio, 7.4 V',k:'unit'},{src:'img/gm5rh-3.jpg',cap:'GM-5RH beside the manual control diagram',k:'unit'},{src:'img/gm5rh-4.jpg',cap:'GM-5RH Series manual cover',k:'manual'}],
+rh5pro:[{src:'img/rh5pro-1.jpg',cap:'5RH PRO front: orange-ringed knob, phone-style keypad',k:'unit'},{src:'img/rh5pro-2.jpg',cap:'Label under the battery: Baofeng 5RH PRO, Amateur Radio',k:'unit'},{src:'img/rh5pro-3.jpg',cap:'5RH PRO manual: radio overview',k:'manual'},{src:'img/rh5pro-4.jpg',cap:'5RH PRO manual: controls, with the radio',k:'manual'}],
+ar152:[{src:'img/ar152-1.jpg',cap:'Our AR-152 PRO beside its manual',k:'unit'},{src:'img/ar152-2.jpg',cap:'AR-152 PRO manual: radio overview (page 10)',k:'manual'}],
+rt910:[{src:'img/rt910-1.jpg',cap:'Our RT-910 beside its manual',k:'unit'},{src:'img/rt910-2.jpg',cap:'RT-910 manual: buttons and knobs',k:'manual'}],
+uv32:[{src:'img/uv32-1.jpg',cap:'Amateur Radio User’s Manual cover',k:'manual'},{src:'img/uv32-2.jpg',cap:'Manual: radio overview',k:'manual'}],
+rt97:[{src:'img/rpt-1.jpg',cap:'Retevis RT97 repeater manual cover',k:'manual'},{src:'img/rpt-2.jpg',cap:'RT97 manual: ports, display and basic operation',k:'manual'}]
+};
 /* Device layouts. hs = [id, type r|c, x, y, w|r, h, label] */
 var LAYOUT={
-ht:{vb:'0 0 300 520',deco:[['r',70,110,170,395,24],['l',95,135,215,135],['l',95,150,215,150],['l',95,165,215,165],['l',95,180,215,180]],
- hs:[['ant','r',62,8,22,100,'ANT'],['knobA','c',118,96,17,0,'CH'],['knobB','c',188,94,19,0,'VOL'],['led','r',142,86,22,14,'LED'],
- ['screen','r',90,200,130,78,'SCREEN'],
- ['vfo','r',88,292,40,26,'VFO'],['ab','r',135,292,40,26,'A/B'],['band','r',182,292,40,26,'BAND'],
- ['menu','r',88,326,30,26,'MENU'],['up','r',123,326,30,26,'▲'],['down','r',158,326,30,26,'▼'],['exit','r',193,326,30,26,'EXIT'],
- ['num','r',88,360,105,104,'1–9 · 0'],['star','r',198,360,26,48,'*'],['hash','r',198,416,26,48,'#'],
- ['ptt','r',44,214,22,74,'PTT'],['sk1','r',44,296,22,30,'S1'],['sk2','r',44,332,22,30,'S2'],['jack','r',244,140,14,46,'JACK'],['batt','r',96,474,118,22,'BATTERY LATCH']]},
+uv5:{vb:'0 0 300 520',deco:[['r',72,100,156,400,22],['l',138,226,214,226],['l',138,234,214,234],['l',138,242,214,242],['l',138,250,214,250],['c',96,256,4,0]],
+ hs:[['ant','r',92,10,20,90,'ANT'],['knobB','c',188,80,18,0,'VOL'],['light','r',132,88,30,12,'LIGHT'],
+ ['screen','r',90,114,120,94,'SCREEN'],['vfo','r',82,218,50,24,'VFO/MR'],
+ ['ab','r',82,266,46,24,'A/B'],['sweep','r',172,266,46,24,'SEARCH'],
+ ['menu','r',82,300,32,26,'MENU'],['up','r',118,300,30,26,'▲'],['down','r',152,300,30,26,'▼'],['exit','r',186,300,32,26,'EXIT'],
+ ['num','r',82,334,100,104,'1–9'],['star','r',186,334,32,32,'*'],['k0','r',186,370,32,32,'0'],['hash','r',186,406,32,32,'#'],
+ ['ptt','r',48,140,22,66,'PTT'],['sk1','r',48,214,22,28,'SK1'],['sk2','r',48,248,22,28,'SK2'],['jack','r',230,130,14,46,'JACK'],['batt','r',100,462,100,22,'BATTERY']]},
+tdh3:{vb:'0 0 300 520',deco:[['r',72,100,156,400,22],['r',84,366,132,26,8],['r',84,402,132,26,8]],
+ hs:[['ant','r',92,10,20,90,'ANT'],['knobB','c',188,80,18,0,'VOL'],
+ ['screen','r',84,112,132,104,'SCREEN'],
+ ['menu','r',84,226,32,26,'MENU'],['up','r',84,258,32,26,'▲'],['down','r',84,290,32,26,'▼'],['vfo','r',84,326,32,28,'VFO'],
+ ['num','r',122,226,94,90,'KEYPAD'],
+ ['ptt','r',48,130,22,66,'PTT'],['sk1','r',48,204,22,28,'SK1'],['sk2','r',48,238,22,28,'SK2'],['jack','r',230,126,14,46,'JACK'],['batt','r',100,462,100,22,'BATTERY']]},
+ar152:{vb:'0 0 300 520',deco:[['r',72,100,156,400,22],['l',110,118,190,118],['l',104,130,196,130],['l',110,142,190,142],['l',72,404,228,404]],
+ hs:[['knobB','c',104,80,18,0,'VOL'],['light','r',126,88,22,12,'LIGHT'],['led','r',152,88,14,12,'LED'],['sweep','r',170,88,22,12,'SWEEP / ALARM'],['ant','r',198,8,22,92,'ANT'],
+ ['screen','r',92,156,116,92,'SCREEN'],
+ ['menu','r',82,262,34,26,'MENU'],['up','r',120,262,30,26,'▲'],['down','r',154,262,30,26,'▼'],['exit','r',188,262,32,26,'EXIT'],
+ ['num','r',82,296,102,100,'1–9'],['star','r',188,296,32,30,'*'],['k0','r',188,330,32,30,'0'],['hash','r',188,364,32,30,'#'],
+ ['fm','r',48,120,22,30,'FM'],['ptt','r',48,156,22,66,'PTT'],['sk','r',48,228,22,30,'SK'],['batt','r',100,450,100,22,'BATTERY']]},
+rt910:{vb:'0 0 300 520',deco:[['r',72,100,156,400,22]],
+ hs:[['ant','r',92,10,20,90,'ANT'],['knobB','c',188,80,18,0,'VOL'],
+ ['screen','r',88,112,124,98,'SCREEN'],
+ ['vfo','r',82,222,46,24,'VFO/MR'],['up','r',132,218,36,22,'▲'],['ab','r',172,222,46,24,'A/B'],
+ ['menu','r',82,252,46,24,'≡OK'],['down','r',132,256,36,22,'▼'],['exit','r',172,252,46,24,'EXIT'],
+ ['num','r',82,288,136,100,'1–9 (blue = shortcut)'],['star','r',82,394,42,28,'*'],['k0','r',129,394,42,28,'0'],['hash','r',176,394,42,28,'#'],
+ ['ptt','r',48,140,22,66,'PTT'],['sk1','r',48,214,22,28,'PF2'],['sk2','r',48,248,22,28,'PF3'],['jack','r',230,130,14,46,'JACK'],['usb','r',230,184,14,30,'USB-C'],['batt','r',100,462,100,22,'BATTERY']]},
+uv32:{vb:'0 0 300 520',deco:[['r',72,100,156,400,22]],
+ hs:[['knobA','c',112,80,16,0,'CH'],['ant','r',140,8,20,92,'ANT'],['knobB','c',188,80,18,0,'VOL'],['led','r',100,104,22,10,'LED'],
+ ['screen','r',88,120,124,96,'SCREEN'],
+ ['menu','r',82,226,34,26,'MENU'],['up','r',120,226,28,26,'▲'],['down','r',152,226,28,26,'▼'],['exit','r',184,226,34,26,'EXIT'],
+ ['p1','r',82,258,66,22,'P1'],['p2','r',152,258,66,22,'P2'],
+ ['num','r',82,288,100,104,'1–9'],['star','r',186,288,32,32,'*'],['k0','r',186,324,32,32,'0'],['hash','r',186,360,32,32,'#'],
+ ['ptt','r',48,140,22,66,'PTT'],['sk1','r',48,214,22,28,'SK1'],['sk2','r',48,248,22,28,'SK2'],['batt','r',100,462,100,22,'BATTERY']]},
 gxt:{vb:'0 0 300 470',deco:[['r',70,105,170,345,26],['l',95,130,215,130],['l',95,145,215,145],['l',95,160,215,160]],
  hs:[['ant','r',150,8,26,96,'ANT'],['knobB','r',92,84,46,20,'PWR'],['screen','r',90,180,130,80,'SCREEN'],
  ['menu','r',90,276,60,30,'MENU'],['call','r',160,276,60,30,'CALL'],['up','r',90,314,60,30,'▲'],['down','r',160,314,60,30,'▼'],
@@ -297,17 +332,17 @@ wxr:{vb:'0 0 440 270',deco:[['r',20,60,400,190,20],['c',120,170,52,0]],
  ['screen','r',200,80,190,50,'SCREEN'],['power','r',200,142,58,26,'POWER'],['band','r',266,142,58,26,'BAND'],['alert','r',332,142,58,26,'ALERT'],
  ['up','r',200,176,58,26,'TUNE ▲'],['down','r',266,176,58,26,'TUNE ▼'],['sos','r',332,176,58,26,'SOS'],
  ['vol','r',200,210,124,26,'VOLUME'],['usb','r',332,210,58,26,'USB']]},
-rpt:{vb:'0 0 460 190',deco:[['r',10,20,300,150,14],['r',330,20,120,150,14]],
- hs:[['disp','r',30,40,180,80,'DISPLAY'],['plus','r',226,40,66,36,'+'],['minus','r',226,84,66,36,'−'],['lockk','r',30,130,180,28,'KEY LOCK'],
- ['ant','r',350,46,80,34,'ANT'],['dc','r',350,96,80,34,'DC / PROG']]}
+rt97:{vb:'0 0 460 190',deco:[['r',10,20,300,150,14],['r',330,20,120,150,14]],
+ hs:[['disp','r',30,40,180,80,'DISPLAY'],['plus','r',226,40,66,36,'+'],['minus','r',226,84,66,36,'−'],
+ ['ant','r',350,46,80,34,'ANT'],['dc','r',350,96,80,34,'4-PIN DC / PROG']]}
 };
-function hamDemos(extra){return [
-{t:'Talk on 2 m simplex (146.520)',s:[['knobB','Turn the power / volume knob to switch the radio on.'],['vfo','Press VFO/MR so you can type a frequency (frequency mode).'],['num','Type 1 4 6 5 2 0. The screen shows 146.520.'],['menu','Check squelch in the menu: a middle setting stops the hiss without hiding weak signals.'],['ptt','Hold PTT, wait one second, then talk. Say your call sign.'],['ptt','Let go to listen.']]},
-{t:'Hit the Usery Pass repeater',s:[['vfo','Frequency mode with VFO/MR.'],['num','Type the repeater output: 1 4 7 1 2 0.'],['menu','Menu: set the offset direction to + and the offset to 0.600 MHz.'],['menu','Menu: set the transmit tone (CTCSS / T-CTCS) to 162.2.'],['exit','Exit the menu.'],['screen','Listen first. Make sure no one is talking.'],['ptt','Key up, pause, then: "this is [your call], testing." Let go and listen for the tail.']]},
-{t:'Scan your saved channels',s:[['vfo','Press VFO/MR until you are in channel (memory) mode.'],['star','Long-press the scan key. Channel numbers start rolling.'],['screen','It stops on any channel with a signal.'],['exit','Press EXIT (or PTT) to stop scanning.']]}
+/* Ham drills built from each radio's own keys. k = which hotspot does each job; w = the words for it. */
+function hamDemos(k,extra){return [
+{t:'Talk on 2 m simplex (146.520)',s:[['knobB','Turn the power / volume knob to switch the radio on.'],[k.vfo,k.vfoW],['num','Type 1 4 6 5 2 0. The screen shows 146.520.'],['ptt','Hold PTT, wait one second, then talk. Say your call sign.'],['ptt','Let go to listen.']]},
+{t:'Hit the Usery Pass repeater',s:[[k.vfo,k.vfoW],['num','Type the repeater output: 1 4 7 1 2 0.'],['menu','MENU: set the offset direction to + and the offset to 0.600 MHz.'],['menu','MENU: set the transmit tone (CTCSS) to 162.2.'],[k.exit,k.exitW],['screen','Listen first. Make sure no one is talking.'],['ptt','Key up, pause, then: "this is [your call], testing." Let go and listen for the tail.']]}
 ].concat(extra||[])}
 var UNITS=[
-{id:'x6100',name:'Xiegu X6100',sub:'HF + 6 m ham transceiver',tags:[['HF ham','t-hf'],['6 m','t-hf'],['AM / SW RX','t-rx']],layout:'hf',status:['q','On both kit lists · not yet checked against our unit photos'],
+{id:'x6100',name:'Xiegu X6100',sub:'HF + 6 m ham transceiver',tags:[['HF ham','t-hf'],['6 m','t-hf'],['AM / SW RX','t-rx']],layout:'hf',status:['q','Not in the photo folders yet · general control names'],
  job:'The base and go-kit rig. Talks state to state and coast to coast on HF with no towers and no internet.',
  ctl:{power:'Turns the rig on and off.',knobA:'Volume (AF) and receiver gain (RF). Turn RF down when the band is noisy.',knobB:'Multi knob: changes whatever setting is selected on screen.',screen:'Frequency, mode, band scope and S-meter.',soft:'Soft keys: their job changes with the label on screen above each one.',band:'Steps to the next ham band.',mode:'LSB, USB, CW, AM, FM and data.',atu:'Runs the built-in antenna tuner. Do it once per band before you transmit.',nr:'Noise reduction and noise blanker for crackle and static.',vfo:'Main dial: tunes the frequency.',mic:'Hand mic jack.',ptt:'Push-to-talk on the mic.',ant:'BNC antenna jack, 50 Ω.',dc:'9–15 V DC in. Use it for the full 10 W.'},
  demos:[{t:'Listen to the family watch on 7.185',s:[['power','Press POWER.'],['band','Press BAND until you are on 40 m.'],['vfo','Turn the main dial to 7.185.'],['mode','Set MODE to LSB.'],['knobA','Bring up AF volume. Ease RF gain down if it is noisy.'],['nr','Add NR if the static is heavy.']]},
@@ -315,55 +350,76 @@ var UNITS=[
  specs:[['Receives','0.5–30 MHz and 50–54 MHz'],['Transmits','Ham bands 160–10 m plus 6 m'],['Power','5 W on internal battery, 10 W on external 9–15 V'],['Modes','USB, LSB, CW, AM, FM, data over USB'],['Antenna','BNC, 50 Ω, built-in tuner']],
  freqs:[['Family watch (7 PM ET)','7.185 LSB'],['Night backup','3.888 LSB'],['Day backup','14.240 USB'],['WWV time','5.000 / 10.000 / 15.000 AM'],['FT8','7.074 / 14.074']],
  know:['It does not cover 2 m, 70 cm, NOAA or GMRS. The handhelds do that.','A good antenna matters more than power on HF.']},
-{id:'pl330',name:'Tecsun PL-330',sub:'Shortwave receiver with SSB',tags:[['Receive only','t-rx'],['HF SSB','t-hf']],layout:'rx',status:['','On the current site · not yet seen in your photos'],
+{id:'pl330',name:'Tecsun PL-330',sub:'Shortwave receiver with SSB',tags:[['Receive only','t-rx'],['HF SSB','t-hf']],layout:'rx',status:['','Not in the photo folders yet · general control names'],
  job:'The listening radio for family back East: hears home on HF, plus AM news and shortwave.',
  ctl:{power:'On and off.',knobA:'Tuning knob: fine steps.',knobB:'Volume wheel on the side.',screen:'Frequency, band and mode.',band:'FM, AM, SW, LW.',ssb:'Switches to USB or LSB for ham voice.',mem:'Saves and recalls memories.',num:'Type a frequency in kHz.',enter:'Confirms what you typed.',ant:'Telescopic antenna. Pull it all the way out.',jack:'External antenna jack: clip a long wire here at night.'},
  demos:[{t:'Hear home on 7.185',s:[['power','Press POWER.'],['num','Type 7 1 8 5 (kHz).'],['enter','Confirm.'],['ssb','Press SSB until the screen shows LSB.'],['knobA','Turn the tuning knob slowly until the voice sounds natural, not like a duck.'],['mem','Save it to a memory.']]}],
  specs:[['Bands','LW, AM 520–1710 kHz, SW 1711–29999 kHz, FM 64–108 MHz'],['SSB','USB and LSB'],['Battery','BL-5C Li-ion, USB charge']],
  freqs:[['Family watch','7185 kHz LSB'],['Night backup','3888 kHz LSB'],['KTAR news','620 AM']],know:['Receive only.','No NOAA weather band.']},
-{id:'er310',name:'Midland ER310',sub:'Crank / solar weather radio',tags:[['NOAA alerts','t-wx'],['AM / FM','t-rx']],layout:'wxr',status:['','On the current site · not yet seen in your photos'],
+{id:'er310',name:'Midland ER310',sub:'Crank / solar weather radio',tags:[['NOAA alerts','t-wx'],['AM / FM','t-rx']],layout:'wxr',status:['','Not in the photo folders yet · checked against Midland’s guide'],
  job:'The power-out radio. Sounds the siren on a weather warning with no grid and no phone signal.',
  ctl:{solar:'Solar panel: trickle charges in sun.',crank:'Hand crank: about a minute of cranking for a few minutes of radio.',light:'Flashlight.',screen:'Band, frequency, battery.',power:'On and off.',band:'AM, FM, WX.',alert:'Weather alert on: siren on a warning.',up:'Tune up.',down:'Tune down.',sos:'SOS strobe and siren.',vol:'Volume.',usb:'USB out to top up a phone.'},
  demos:[{t:'Set up weather alerts',s:[['power','Turn it on.'],['band','Press BAND until WX.'],['up','Step through the weather channels. Keep the clearest (162.550 in Gilbert).'],['alert','Turn ALERT on.'],['vol','Set the volume.'],['crank','No power? Crank it, or set the solar panel in the sun.']]}],
  specs:[['Bands','AM, FM, 7 NOAA weather channels'],['Battery','2600 mAh Li-ion, AA backup'],['Charging','Crank, solar, USB']],freqs:[['Gilbert NOAA','162.550 KEC94'],['Backup NOAA','162.425 WWG41']],know:['It watches one NOAA channel at a time.']},
-{id:'gxt1000',name:'Midland GXT1000VP4',sub:'GMRS walkie-talkie pair',tags:[['GMRS','t-gmrs'],['NOAA','t-wx']],layout:'gxt',status:['','On the current site · not yet seen in your photos'],
+{id:'gxt1000',name:'Midland GXT1000VP4',sub:'GMRS walkie-talkie pair',tags:[['GMRS','t-gmrs'],['NOAA','t-wx']],layout:'gxt',status:['','Not in the photo folders yet · checked against Midland’s guide'],
  job:'Simple family radios for the house, the neighborhood and car to car. Talks with the GM-5RH on shared channels.',
  ctl:{ant:'Fixed antenna.',knobB:'Power: hold to turn on or off.',screen:'Channel, privacy code, battery, power level.',menu:'Steps through settings: privacy code, VOX, power.',call:'Sends a call tone to the other radio.',up:'Channel up / setting up.',down:'Channel down / setting down.',wx:'NOAA weather.',lock:'Locks the keys.',ptt:'Hold to talk.',sk1:'Monitor: opens squelch to hear weak signals.',jack:'Headset jack.',batt:'NiMH pack or 4 AA.'},
  demos:[{t:'Family check-in on Ch 3',s:[['knobB','Hold power to turn on.'],['up','Press ▲ or ▼ to Channel 3.'],['menu','In MENU, make sure the privacy code is 00 (off).'],['ptt','Hold PTT, wait a second, talk. Let go to listen.']]},
  {t:'Weather check',s:[['wx','Press WX.'],['up','Step through weather channels; keep the clearest.'],['wx','Press WX again to go back to talk.']]}],
- specs:[['Channels','50 (22 FRS/GMRS + presets)'],['Privacy codes','38 CTCSS + 104 DCS'],['Power','High / Medium / Low'],['Repeater','No']],freqs:[['Family main','Ch 3, code 00'],['Backup','Ch 20']],know:['Privacy codes do not make you private; they only filter what you hear.','It cannot use any repeater.']},
-{id:'tdh3',name:'TIDRADIO TD-H3 Plus',sub:'Ham handheld, 2 m / 1.25 m / 70 cm',tags:[['Ham 2 m','t-ham'],['Ham 1.25 m','t-ham'],['Ham 70 cm','t-ham'],['Airband RX','t-rx']],layout:'ht',status:['q','From your earlier manual photos · button positions still to match'],
- job:'The everyday ham handheld for Valley repeaters. The only one in the kit on 1.25 m.',
- ctl:{ant:'SMA antenna. On before you transmit.',knobA:'Channel knob.',knobB:'Power and volume.',led:'Flashlight.',screen:'Two lines (A and B), channel names, tone flags.',vfo:'Frequency mode / channel mode.',ab:'Picks the top or bottom line.',band:'Changes band on the selected line.',menu:'Settings menu.',up:'Up.',down:'Down.',exit:'Back out of a menu.',num:'Type a frequency or menu number.',star:'Scan (long press) or reverse.',hash:'Key lock (long press).',ptt:'Hold to talk.',sk1:'Side key 1: monitor.',sk2:'Side key 2: programmable.',jack:'2-pin Kenwood: speaker-mic and programming.',batt:'Battery latch. The model label is under the battery.'},
- demos:hamDemos(),specs:[['Transmit','136–174, 220–260, 350–390, 400–520 MHz'],['Receive','Plus FM 87–108 and airband 108–136'],['Memory','199 named channels'],['Tones','50 CTCSS, 105 DCS, 1750 Hz, DTMF'],['Charge','USB-C; Bluetooth programming']],know:['Best job: 2 m and 70 cm repeaters, plus a quiet 1.25 m simplex lane among licensed family.']},
-{id:'gm5rh',name:'GM-5RH',sub:'GMRS handheld with repeater channels',tags:[['GMRS','t-gmrs'],['Repeater channels','t-gmrs'],['NOAA','t-wx']],layout:'ht',status:['q','From your earlier manual photos · button positions still to match'],
- job:'The family radio. Talks to the GXT1000 pair on Ch 3 and works through our repeater on the 8 repeater channels.',
- ctl:{ant:'Antenna.',knobA:'Channel knob.',knobB:'Power and volume.',led:'Flashlight.',screen:'Channel, tone, power, battery.',vfo:'Channel / frequency mode.',ab:'Top or bottom line.',band:'Band (receive).',menu:'Settings, including tone and squelch.',up:'Up.',down:'Down.',exit:'Back out.',num:'Keypad.',star:'Scan.',hash:'Key lock.',ptt:'Hold to talk.',sk1:'Side key 1: monitor.',sk2:'Side key 2: flashlight / NOAA.',jack:'Speaker-mic and programming.',batt:'Battery latch.'},
- demos:[{t:'Family check-in on Ch 3',s:[['knobB','Turn on.'],['vfo','Channel mode.'],['knobA','Turn the channel knob to 3.'],['menu','Make sure no tone is set on Ch 3, so the GXT1000s can hear you.'],['ptt','Hold PTT, pause, talk. Let go to listen.']]},
- {t:'Talk through our repeater',s:[['knobA','Turn to the repeater channel that matches the repeater (one of 15R to 22R).'],['menu','Set the transmit tone to match the repeater.'],['screen','Listen first.'],['ptt','Key up, pause, say your GMRS call sign, talk. Listen for the tail.']]},
- {t:'Copy settings to another GM-5RH',s:[['menu','Find the pairing / clone item in the menu on both radios.'],['ptt','On the sending radio, start the send.'],['screen','The other radio shows it received. Check one channel.']]}],
- specs:[['Transmit','22 GMRS channels + 8 repeater channels'],['Receive','FM 88–108, VHF 136–260, UHF 400–520'],['Memory','Up to 999'],['Extras','Frequency search, clone pairing, NOAA, VOX']],know:['Leave scramble and hopping off. They are not real privacy.']},
-{id:'ar152',name:'Baofeng AR-152 Pro',sub:'High-power ham handheld with GPS',tags:[['Ham 2 m','t-ham'],['Ham 70 cm','t-ham'],['Airband RX','t-rx']],layout:'ht',status:['q','From your earlier manual photos · wattage and button positions to confirm'],
+ specs:[['Channels','50 (22 FRS/GMRS + presets)'],['Privacy codes','38 CTCSS + 104 DCS'],['Power','High / Medium / Low'],['Repeater','No']],freqs:[['Family main','Ch 3, code 00'],['Backup','Ch 20']],know:['Privacy codes do not make you private; they only filter what you hear.','It cannot use any repeater, including the RT97.']},
+{id:'tdh3',name:'TIDRADIO TD-H3 Plus',sub:'Ham handheld, 2 m / 1.25 m / 70 cm',tags:[['Ham 2 m','t-ham'],['Ham 1.25 m','t-ham'],['Ham 70 cm','t-ham'],['Airband RX','t-rx']],layout:'tdh3',status:['q',''],
+ job:'The everyday ham handheld for Valley repeaters. The only one in the kit on 1.25 m, and the one you program from a phone over Bluetooth.',
+ ctl:{ant:'SMA antenna. On before you transmit.',knobB:'Power and volume.',screen:'Two lines (upper and lower): channel names, frequency, tone flags.',menu:'MENU (blue): opens settings and confirms. Long press: Bluetooth on, for phone-app programming.',up:'▲: up a channel or setting.',down:'▼: down a channel or setting.',vfo:'VFO/MR · EXIT (orange): switches frequency and channel mode, and backs out of a menu.',num:'Keypad: type a frequency, channel or menu number. *, 0 and # carry the second jobs printed on them.',ptt:'Hold to talk.',sk1:'Side key 1: programmable in MENU.',sk2:'Side key 2: programmable in MENU.',jack:'Kenwood 2-pin: speaker-mic and cable programming.',batt:'Battery with USB-C charging. The model label is under it.'},
+ demos:hamDemos({vfo:'vfo',vfoW:'Press the orange VFO/MR key until you see a frequency, not a channel number.',exit:'vfo',exitW:'Press the orange key (EXIT) to back out of the menu.'},
+ [{t:'Program it from your phone',s:[['menu','Long-press MENU to turn Bluetooth on.'],['screen','The Bluetooth icon shows. Pair from the TIDRADIO app and load the channel plan.'],['vfo','Press the orange key to leave when it is done.']]}]),
+ specs:[['Transmit','136–174, 220–260, 350–390, 400–520 MHz'],['Receive','Plus FM 87–108 and airband 108–136'],['Memory','199 named channels'],['Tones','50 CTCSS, 105 DCS, 1750 Hz, DTMF'],['Extras','NOAA weather, USB-C, Bluetooth programming']],know:['Best job: 2 m and 70 cm repeaters, plus a quiet 1.25 m simplex lane among licensed family.']},
+{id:'gm5rh',name:'Baofeng GM-5RH',sub:'GMRS handheld with repeater channels · black knob',tags:[['GMRS','t-gmrs'],['Repeater channels','t-gmrs'],['NOAA','t-wx']],layout:'uv5',status:['q',''],
+ job:'The family radio. Talks to the GXT1000 pair on Ch 3 and works through the RT97 on its 8 repeater channels, if the RT97 is the GMRS version.',
+ ctl:{ant:'Antenna. On before you transmit.',knobB:'Power and volume (black knob).',light:'Flashlight. SK2 turns it on.',screen:'Two lines (A and B): channel, tone flag, power, battery.',vfo:'VFO/MR (orange): channel mode or frequency mode.',ab:'A/B (blue): picks the top or bottom line.',sweep:'One-touch search (green square): press to switch VHF / UHF, hold to search for a nearby radio’s frequency.',menu:'MENU (green ≡): opens settings and confirms. MENU then a number jumps to the setting printed on that key.',up:'▲: channel or setting up.',down:'▼: channel or setting down.',exit:'EXIT (red): backs out of a menu.',num:'1–9: the blue print is the setting each opens: 1 STEP, 2 TXP power, 3 SAVE, 4 VOX, 5 WN wide/narrow, 6 ABR backlight, 7 TDR dual watch, 8 BEEP, 9 TOT time-out.',k0:'0 · SQL: squelch level.',star:'* (key icon): hold to lock or unlock the keys.',ptt:'Hold to talk.',sk1:'SK1: press for FM broadcast radio, hold for the alarm.',sk2:'SK2: press for the flashlight, hold to monitor (opens squelch).',jack:'Kenwood 2-pin: speaker-mic and programming cable.',batt:'7.4 V pack. The label under it reads GM-5RH, GMRS Radio. Type-C charging.'},
+ demos:[{t:'Family check-in on Ch 3',s:[['knobB','Turn the black knob to switch on.'],['vfo','Press VFO/MR until you see a channel number (channel mode).'],['up','Press ▲ or ▼ to channel 3.'],['menu','Check there is no tone set on Ch 3, so the GXT1000s can hear you.'],['ptt','Hold PTT, pause, talk. Let go to listen.']]},
+ {t:'Talk through the RT97',s:[['up','Press ▲ or ▼ to the repeater channel that matches the RT97.'],['menu','In MENU, set the tone to match the RT97.'],['exit','EXIT to back out.'],['screen','Listen first.'],['ptt','Key up, pause, say your GMRS call sign, talk. Listen for the tail.']]},
+ {t:'Switch high / low power',s:[['menu','Press MENU.'],['num','Press 2 (TXP). The power setting opens.'],['up','Pick HIGH or LOW with ▲ or ▼.'],['menu','Press MENU to save.'],['exit','Press EXIT.']]},
+ {t:'Listen to FM news',s:[['sk1','Press SK1. FM broadcast comes on.'],['knobB','Set the volume.'],['sk1','Press SK1 again to go back to GMRS.']]},
+ {t:'Lock the keys in a pocket',s:[['star','Hold * until the key icon shows.'],['star','Hold * again to unlock.']]}],
+ specs:[['Transmit','22 GMRS channels + 8 repeater channels'],['Receive','FM 88–108, VHF 136–260, UHF 400–520'],['Memory','Up to 999'],['Extras','One-touch search, NOAA, VOX, Type-C'],['Label','FCC ID 2AJGM-5GPLUS, 7.4 V']],know:['Leave scramble and hopping off. They are not real privacy.','Same body as the 5RH PRO. Tell them apart by the knob (black here) and the keypad print (STEP, TXP… here).']},
+{id:'rh5pro',name:'Baofeng 5RH PRO',sub:'Ham handheld with GPS · orange-ringed knob',tags:[['Ham 2 m','t-ham'],['Ham 70 cm','t-ham'],['NOAA','t-wx']],layout:'uv5',status:['q',''],
+ job:'The second ham handheld, for Valley repeaters and simplex. Same body as the GM-5RH, but ham only.',
+ ctl:{ant:'Antenna. On before you transmit.',knobB:'Power and volume (orange-ringed knob).',light:'Flashlight.',screen:'Zone, channel, tone flags, GPS.',vfo:'VFO/MR (orange): press for frequency or channel mode; hold to change how channels are shown.',ab:'A/B (blue): press to switch the active line; hold for dual-watch mode.',sweep:'Sweep (green square): one-touch search for a nearby radio’s frequency.',menu:'MENU (green ≡): opens settings and confirms.',up:'▲: channel or setting up.',down:'▼: channel or setting down.',exit:'EXIT (red): backs out. Hold for GPS.',num:'Type a frequency or channel number. The letters are for naming channels.',k0:'0: hold for NOAA weather.',star:'* (key icon): hold to lock; short press for reverse (listen on the repeater input).',hash:'#: hold to scan; short press for DTMF.',ptt:'Hold to talk.',sk1:'SK1: FM radio / alarm by default. Programmable, including a 1750 Hz tone.',sk2:'SK2: flashlight / monitor by default. Programmable.',jack:'Kenwood 2-pin: speaker-mic and programming.',batt:'The label under it reads Baofeng 5RH PRO, Amateur Radio. Type-C or the charging stand.'},
+ demos:hamDemos({vfo:'vfo',vfoW:'Press VFO/MR so you can type a frequency (frequency mode).',exit:'exit',exitW:'Press EXIT to back out of the menu.'},
+ [{t:'Scan your saved channels',s:[['vfo','Press VFO/MR until you are in channel mode.'],['hash','Hold #. Channel numbers start rolling.'],['screen','It stops on any channel with a signal.'],['exit','Press EXIT to stop.']]},
+ {t:'Weather check',s:[['k0','Hold 0. NOAA weather comes on.'],['exit','Press EXIT to go back.']]},
+ {t:'Get a GPS fix',s:[['exit','Hold EXIT to open GPS.'],['screen','Stand outside and wait for the fix to show your position.']]}]),
+ specs:[['Use','Ham only, per the Amateur Radio label'],['Memory','640 channels in 10 zones'],['Charge','Type-C plus charging stand'],['Extras','GPS, NOAA, dual watch, one-touch sweep'],['Label','FCC ID 2AJGM-5RHPRO']],know:['It cannot transmit on GMRS, so it cannot use the RT97 if that is the GMRS version.']},
+{id:'ar152',name:'Baofeng AR-152 PRO',sub:'High-power ham handheld with GPS · green',tags:[['Ham 2 m','t-ham'],['Ham 70 cm','t-ham'],['NOAA','t-wx']],layout:'ar152',status:['q',''],
  job:'The heavy hitter: most power, biggest battery, loudest speaker. Lives on the counter or in the truck.',
- ctl:{ant:'Long 250 mm antenna. Better than a stub.',knobA:'Channel knob.',knobB:'Power and volume.',led:'Flashlight.',screen:'Zone, channel, GPS, power level.',vfo:'Frequency / channel mode.',ab:'Top or bottom line.',band:'Band.',menu:'Settings, zones, GPS.',up:'Up.',down:'Down.',exit:'Back out.',num:'Keypad.',star:'Scan.',hash:'Key lock.',ptt:'Hold to talk.',sk1:'Side key 1.',sk2:'Side key 2.',jack:'Speaker-mic and programming.',batt:'7.4 V pack; DC 10 V charge port.'},
- demos:hamDemos([{t:'Share your GPS position',s:[['menu','Menu: turn GPS on and wait for a fix on screen.'],['menu','Menu: send position to another compatible radio.'],['screen','The other radio shows your position. This is not APRS and will not show on public maps.']]}]),
- specs:[['Memory','1,000 channels in 10 zones'],['Power','High / mid / low; confirm the watts on our unit'],['Battery','7.4 V high capacity'],['Extras','GPS, fall-down alarm, Bluetooth app']],know:['Fall-down alarm and GPS sharing only reach radios that speak the same system.']},
-{id:'uv5rm',name:'Baofeng UV-5RM Plus GPS',sub:'Ham handheld (model to confirm)',tags:[['Ham 2 m','t-ham'],['Ham 70 cm','t-ham'],['Airband RX','t-rx']],layout:'ht',status:['q','Model guessed from a plain-cover manual · check the label under the battery'],
- job:'The second ham handheld on the charging stand by the door, already set to the family ham plan.',
- ctl:{ant:'Antenna.',knobA:'Channel knob.',knobB:'Power and volume.',led:'Flashlight.',screen:'Zone, channel, GPS.',vfo:'Frequency / channel mode.',ab:'Top or bottom line.',band:'Band.',menu:'Settings.',up:'Up.',down:'Down.',exit:'Back out.',num:'Keypad.',star:'Scan.',hash:'Key lock.',ptt:'Hold to talk.',sk1:'Side key 1.',sk2:'Side key 2.',jack:'Speaker-mic and programming.',batt:'Battery latch. The model label is under here.'},
- demos:hamDemos(),specs:[['Receive','108–520 MHz in bands, plus FM 87.5–108'],['Memory','640 named channels in 10 zones'],['Tones','50 CTCSS, 105 DCS, DTMF'],['Extras','GPS sharing, NOAA, USB-C, charging stand']],know:['If the label says a different model, this section changes.']},
-{id:'rt910',name:'Radtel RT-910 / RT-910B',sub:'Ham-only handheld',tags:[['Ham 2 m','t-ham'],['Ham 70 cm','t-ham'],['Airband RX','t-rx']],layout:'ht',status:['q','From your earlier manual photos · button positions still to match'],
+ ctl:{knobB:'Power / volume knob.',light:'Flashlight (top).',led:'Status LED.',sweep:'Sweep / emergency alarm key (top, by the antenna).',ant:'Long antenna. Better than a stub.',screen:'Main and sub band, zone, channel, GPS.',menu:'MENU = Enter. Hold for VFO/MR (frequency or channel mode).',up:'▲: up.',down:'▼: down.',exit:'A/B switch / EXIT: switches main and sub band and backs out. Hold for GPS.',num:'Type a frequency or channel number.',star:'*: short press for reverse, hold to scan.',k0:'0: NOAA weather.',hash:'#: press for DTMF, hold to lock the keys.',fm:'Side key above PTT: broadcast FM and power switch.',ptt:'Hold to talk.',sk:'Custom key below PTT: monitor and flashlight by default.',batt:'Big 7.4 V pack. Release latch on the side; DC 10 V direct charge port.'},
+ demos:hamDemos({vfo:'menu',vfoW:'Hold MENU to switch to frequency mode (VFO).',exit:'exit',exitW:'Press EXIT to back out of the menu.'},
+ [{t:'Scan your saved channels',s:[['star','Hold *. Channel numbers start rolling.'],['screen','It stops on any channel with a signal.'],['exit','Press EXIT to stop.']]},
+ {t:'Weather check',s:[['k0','Press 0. NOAA weather comes on.'],['exit','Press EXIT to go back.']]},
+ {t:'Share your GPS position',s:[['exit','Hold EXIT for GPS. Wait outside for a fix.'],['menu','MENU: send your position to another compatible radio.'],['screen','The other radio shows it. This is not APRS and will not show on public maps.']]}]),
+ specs:[['Transmit','US version: 144–148 and 420–450 MHz'],['Memory','1,000 channels in 10 zones'],['Battery','7.4 V high capacity, DC 10 V charging'],['Extras','GPS, sweep, emergency alarm, NOAA']],know:['Fall-down alarm and GPS sharing only reach radios that speak the same system.']},
+{id:'rt910',name:'Radtel RT-910',sub:'Ham-only handheld',tags:[['Ham 2 m','t-ham'],['Ham 70 cm','t-ham'],['Airband RX','t-rx']],layout:'rt910',status:['q',''],
  job:'The "can\'t get it wrong" ham radio. It only transmits inside the ham bands, so it is the one to hand a newly licensed family member.',
- ctl:{ant:'Antenna.',knobA:'Channel knob.',knobB:'Power and volume.',led:'Flashlight.',screen:'A/B lines, zone, tone flags.',vfo:'VFO/MR: frequency or channel mode.',ab:'A/B dual standby: picks the line.',band:'Band.',menu:'Settings. Menu 10 is zones.',up:'Up.',down:'Down.',exit:'Back out.',num:'Keypad.',star:'Scan.',hash:'Long press: zones.',ptt:'Hold to talk.',sk1:'Side key 1.',sk2:'Side key 2.',jack:'Speaker-mic and programming.',batt:'Battery latch.'},
- demos:hamDemos([{t:'Listen to airband',s:[['vfo','Press VFO/MR for frequency mode.'],['num','Type any frequency from 108 to 136 MHz, for example 120.900.'],['screen','The radio switches to AM receive by itself. Listen only.']]}]),
- specs:[['Transmit','US version: 144–148 and 420–450 MHz only'],['Receive','Airband, FM broadcast, NOAA'],['Power','High / mid / low, under 5 W'],['Extras','Zones, 1750 Hz burst, VOX, Bluetooth app on the 910B']],know:['Zones: Menu 10, or long-press #.']},
-{id:'rpt',name:'16-channel mini repeater',sub:'Our own repeater',tags:[['Repeater','t-rpt']],layout:'rpt',status:['q','From your earlier manual photos · brand, band and FCC ID to read from the label'],
- job:'Listens on one frequency and re-transmits on another, so weak handhelds reach each other over a much bigger area.',
- ctl:{disp:'Channel number, CT and DCS tone flags, N narrow-band, H / L power, key lock, repeat bar.',plus:'Next channel.',minus:'Previous channel.',lockk:'Key lock indicator; how to set it is in the manual pages.',ant:'Antenna port. Connect before power.',dc:'12–24 V DC in; also the programming port.'},
- demos:[{t:'Bring the repeater up',s:[['ant','Connect the antenna or roof coax first.'],['dc','Plug in 12–24 V.'],['disp','Read the display: channel, tone flag, N, H or L.'],['plus','Use + or − to pick the channel that matches your radios.'],['disp','Key a handheld on the repeater channel. The repeat bar lights while it relays you.']]}],
- specs:[['Channels','16, picked with + and −'],['Power in','DC 12–24 V'],['Ports','ANT, power / program'],['Mounting','Fixed or mobile']],know:['The label decides which channel pairs it may use.']}
+ ctl:{ant:'Antenna.',knobB:'Power and volume.',screen:'A / B lines, zone, tone flags.',vfo:'VFO/MR: frequency or channel mode.',ab:'A/B: picks the top or bottom line.',menu:'≡OK: opens the menu and confirms.',up:'▲ (top of the hex pad): up.',down:'▼ (bottom of the hex pad): down.',exit:'EXIT: backs out.',num:'The blue print is each key’s shortcut: 1 SCAN, 2 MR, 3 STEP, 4 PWR, 5 SQL, 6 DW dual watch, 7 TONE, 8 DUP offset, 9 SHIFT.',star:'* · DTMF and T/R (reverse).',k0:'0 · FM radio.',hash:'# (lock icon): key lock.',ptt:'Hold to talk.',sk1:'PF2: press for FM radio, hold to step High / Mid / Low power.',sk2:'PF3: press to seek a nearby radio’s frequency, hold to open squelch.',jack:'Speaker-mic jack (right side).',usb:'Type-C charging (right side).',batt:'Battery latch.'},
+ demos:hamDemos({vfo:'vfo',vfoW:'Press VFO/MR so you can type a frequency (frequency mode).',exit:'exit',exitW:'Press EXIT to back out of the menu.'},
+ [{t:'Listen to airband',s:[['vfo','Press VFO/MR for frequency mode.'],['num','Type any frequency from 108 to 136 MHz, for example 120.900.'],['screen','The radio switches to AM receive by itself. Listen only.']]},
+ {t:'Change power level',s:[['sk1','Hold PF2. Each hold steps High, Mid, Low.'],['screen','Check the H / M / L flag on screen.']]}]),
+ specs:[['Transmit','US version: 144–148 and 420–450 MHz only'],['Receive','Airband, FM broadcast, NOAA'],['Power','High / mid / low'],['Extras','1750 Hz burst, VOX, emergency alert, Type-C, Bluetooth app on the 910B']],know:['The 1750 Hz burst opens repeaters that want a tone burst instead of CTCSS.']},
+{id:'uv32',name:'UV-32 Pro style (model to confirm)',sub:'Ham handheld with GPS and colour screen · manual only',tags:[['Ham 2 m','t-ham'],['Ham 70 cm','t-ham'],['NOAA','t-wx']],layout:'uv32',status:['q','Manual only · no photo of the radio or its label yet'],
+ job:'The plain "Amateur Radio User’s Manual" in your photos. Its app is Baofeng’s UV-32 Pro series, so the map is drawn from that manual until we see the radio.',
+ ctl:{knobA:'Encoder / channel selector knob.',ant:'Antenna.',knobB:'Power / volume knob.',led:'TX / RX LED.',screen:'2-inch colour screen.',menu:'MENU: settings. Hold for VFO/MR.',up:'▲: up.',down:'▼: down.',exit:'EXIT: backs out. Hold for frequency sweep.',p1:'P1: position text.',p2:'P2: coordinates.',num:'Type a frequency or channel number.',star:'*: hold to lock the keys.',k0:'0: reverse (talkaround). Hold for NOAA.',hash:'#: hold to scan.',ptt:'Hold to talk.',sk1:'SK1: short press is your custom setting, long press is the emergency alarm.',sk2:'SK2: sweep / monitor.',batt:'Battery. The model label is under it.'},
+ demos:hamDemos({vfo:'menu',vfoW:'Hold MENU to switch to frequency mode (VFO/MR).',exit:'exit',exitW:'Press EXIT to back out of the menu.'},
+ [{t:'Scan your saved channels',s:[['hash','Hold #. Channels start rolling.'],['screen','It stops on any channel with a signal.'],['exit','Press EXIT to stop.']]},
+ {t:'Weather check',s:[['k0','Hold 0. NOAA weather comes on.'],['exit','Press EXIT to go back.']]}]),
+ specs:[['Memory','10 banks × 100 channels'],['Programming','Bluetooth, Baofeng Radios app'],['Extras','GNSS position, sweep, emergency alarm, NOAA']],know:['The manual’s repeater example: listen 432.550, +5 MHz, tone 123.0.','The manual also says hold SK2 for 3 s for the siren. Check which key does it on yours.']},
+{id:'rt97',name:'Retevis RT97',sub:'Our own repeater · 16 channels',tags:[['Repeater','t-rpt']],layout:'rt97',status:['q','Manual only · photo of the unit and its label still needed'],
+ job:'Listens on one frequency and re-sends on another, so weak handhelds reach each other over a much bigger area.',
+ ctl:{disp:'Shows the channel or frequency, CT or DCS when a tone is set, N for narrow, H or L power, BUSY when a signal comes in, the key-lock icon, and a dashed line while it repeats.',plus:'+: next channel (1 to 16).',minus:'−: previous channel.',ant:'Antenna port. Connect the antenna or roof coax before power.',dc:'4-pin power and programming port. It turns on when you plug in the adapter, and the screen lights purple.'},
+ demos:[{t:'Bring the RT97 up',s:[['ant','Connect the antenna or roof coax to ANT first.'],['dc','Plug the adapter into the 4-pin port (DC 12–24 V). The screen lights purple.'],['disp','Read the display: channel, CT or DCS tone flag, N, H or L.'],['plus','Use + or − to pick the channel your radios are set to.'],['disp','Key a handheld on that channel. The dashed line shows while it relays you.']]}],
+ specs:[['Channels','16, picked with + and −'],['Power in','DC 12–24 V'],['Size','200 × 85 × 240 mm, 2 kg'],['Versions','V/U (136–174 / 400–470) or GMRS. The label says which.'],['Ports','ANT, 4-pin power / program']],
+ know:['GMRS version: it works with the GM-5RH. V/U version: it works with the ham handhelds.','Outdoor antenna: the manual says fit a lightning arrester and ground the chassis.']}
 ];
-var WHICH=[['Hear NOAA alerts',{er310:1,gxt1000:1,tdh3:1,gm5rh:1,uv5rm:1,rt910:1}],['AM / FM news',{x6100:'AM',pl330:1,er310:1,tdh3:'FM',uv5rm:'FM',rt910:'FM'}],['Neighborhood talk (GMRS)',{gxt1000:1,gm5rh:1}],['Through our repeater',{gm5rh:1,rpt:'is it'}],['Valley ham repeaters',{tdh3:1,ar152:1,uv5rm:1,rt910:1}],['Coast to coast',{x6100:'talk',pl330:'listen'}],['No grid needed',{er310:'crank / solar'}]];
+var WHICH=[['Hear NOAA alerts',{er310:1,gxt1000:1,tdh3:1,gm5rh:1,rh5pro:1,ar152:1,rt910:1,uv32:1}],['AM / FM news',{x6100:'AM',pl330:1,er310:1,tdh3:'FM',gm5rh:'FM',rh5pro:'FM',ar152:'FM',rt910:'FM'}],['Neighborhood talk (GMRS)',{gxt1000:1,gm5rh:1}],['Through the RT97',{gm5rh:'if GMRS',tdh3:'if V/U',rh5pro:'if V/U',ar152:'if V/U',rt910:'if V/U',uv32:'if V/U',rt97:'is it'}],['Valley ham repeaters',{tdh3:1,rh5pro:1,ar152:1,rt910:1,uv32:1}],['Coast to coast',{x6100:'talk',pl330:'listen'}],['No grid needed',{er310:'crank / solar'}]];
 
 (function(){
 var d=document.documentElement;function sg(k){try{return localStorage.getItem(k)}catch(e){return null}}function ss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
@@ -378,7 +434,7 @@ function mapSvg(u){var L=LAYOUT[u.layout],s='<svg viewBox="'+L.vb+'" role="img" 
  L.hs.forEach(function(h){var has=!!u.ctl[h[0]],cls='hs'+(has?'':' dim'),cx,cy;
   if(h[1]==='c'){s+='<circle class="'+cls+'" data-c="'+h[0]+'" cx="'+h[2]+'" cy="'+h[3]+'" r="'+h[4]+'"/>';cx=h[2];cy=h[3]+4}
   else{s+='<rect class="'+cls+'" data-c="'+h[0]+'" x="'+h[2]+'" y="'+h[3]+'" width="'+h[4]+'" height="'+h[5]+'" rx="6"/>';cx=h[2]+h[4]/2;cy=h[3]+h[5]/2+4}
-  var lab=h[6];if(h[1]==='r'&&h[5]>h[4]*1.6&&lab.length>3)s+='<text class="lbl" data-l="'+h[0]+'" text-anchor="middle" transform="translate('+cx+','+(cy-4)+') rotate(-90)" dy="4">'+esc(lab)+'</text>';
+  var lab=h[6];if(h[1]==='r'&&Math.min(h[4],h[5])<14)return;if(h[1]==='r'&&h[5]>h[4]*1.6&&lab.length>3)s+='<text class="lbl" data-l="'+h[0]+'" text-anchor="middle" transform="translate('+cx+','+(cy-4)+') rotate(-90)" dy="4">'+esc(lab)+'</text>';
   else s+='<text class="lbl" data-l="'+h[0]+'" x="'+cx+'" y="'+cy+'" text-anchor="middle">'+esc(lab)+'</text>'});
  return s+'</svg>'}
 function gal(list){var o='<div class="gal">';list.forEach(function(p){o+='<button type="button" data-src="'+esc(p.src)+'" data-cap="'+esc(p.cap)+'"><img loading="lazy" src="'+esc(p.src)+'" alt="'+esc(p.cap)+'"></button>'});return o+'</div>'}
@@ -403,7 +459,7 @@ var out='';UNITS.forEach(function(u){
  if(manP.length)out+='<details><summary>Manual pages ('+manP.length+')</summary>'+gal(manP)+'</details>';
  out+='</section>'});
 document.getElementById('units').innerHTML=out;
-var w='<table><thead><tr><th>Job</th>';UNITS.forEach(function(u){w+='<th>'+esc(u.name.replace(/^(Xiegu|Tecsun|Midland|TIDRADIO|Baofeng|Radtel) /,'').replace(/ \/.*$/,'').replace('16-channel mini repeater','Repeater'))+'</th>'});w+='</tr></thead><tbody>';
+var w='<table><thead><tr><th>Job</th>';UNITS.forEach(function(u){w+='<th>'+esc(u.name.replace(/^(Xiegu|Tecsun|Midland|TIDRADIO|Baofeng|Radtel|Retevis) /,'').replace(/ \(.*$/,''))+'</th>'});w+='</tr></thead><tbody>';
 WHICH.forEach(function(r){w+='<tr><td>'+esc(r[0])+'</td>';UNITS.forEach(function(u){var v=r[1][u.id];w+='<td>'+(v?(v===1?'✔':esc(v)):'—')+'</td>'});w+='</tr>'});
 document.getElementById('whichTbl').innerHTML=w+'</tbody></table>';
 var U={};UNITS.forEach(function(u){U[u.id]=u});
