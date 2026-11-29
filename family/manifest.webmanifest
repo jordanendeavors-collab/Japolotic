@@ -1,0 +1,22 @@
+{
+ "name": "YBCY \u00b7 Jordan Family Emergency Plan",
+ "short_name": "YBCY Family",
+ "start_url": "/family/",
+ "scope": "/family/",
+ "display": "standalone",
+ "background_color": "#f6f5f1",
+ "theme_color": "#1f3a68",
+ "icons": [
+  {
+   "src": "/family/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/family/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
