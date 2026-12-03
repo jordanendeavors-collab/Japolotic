@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f3a68">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-192.png">
+<title>N33 Radio Station Setup</title>
+<style>
+/* Layout: one reading column; sticky band nav; each section = Steps, Why, Gotchas */
+:root{
+  --bg:#f3f5f9; --surface:#ffffff; --ink:#16213a; --mute:#56627e; --line:#d9e0ec;
+  --navy:#1f3a68; --dial:#a35500; --dial-bg:#fff3e3; --ok:#2c7247; --ok-bg:#e7f4ec;
+  --warn:#9b3b1d; --warn-bg:#fbebe5; --code:#eef2f8;
+  --f-head:Cambria,"Cambria Math",Georgia,"Times New Roman",serif;
+  --f-body:Calibri,Carlito,"Segoe UI",Arial,sans-serif;
+  --f-mono:Consolas,"DejaVu Sans Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1524; --surface:#161f33; --ink:#e9eefb; --mute:#a3afcc; --line:#2a3655;
+  --navy:#9bb7ff; --dial:#f2ab4f; --dial-bg:#2d2210; --ok:#7fd3a0; --ok-bg:#13291d;
+  --warn:#f2a48a; --warn-bg:#2e1912; --code:#0f1829; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1524; --surface:#161f33; --ink:#e9eefb; --mute:#a3afcc; --line:#2a3655;
+  --navy:#9bb7ff; --dial:#f2ab4f; --dial-bg:#2d2210; --ok:#7fd3a0; --ok-bg:#13291d;
+  --warn:#f2a48a; --warn-bg:#2e1912; --code:#0f1829; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 var(--f-body);margin:0}
+.wrap{max-width:860px;margin:0 auto;padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-head);text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:2rem;color:var(--navy)}
+h2{font-size:1.45rem;color:var(--navy)}
+h3{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;font-family:var(--f-body);color:var(--mute)}
+p{margin:0}
+a{color:var(--navy)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.lede{color:var(--mute);max-width:62ch;margin-top:6px}
+.theme{font:inherit;font-size:.9rem;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
+.theme:focus-visible,.copy:focus-visible,nav a:focus-visible{outline:2px solid var(--dial);outline-offset:2px}
+.spec{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.spec div{background:var(--surface);padding:8px 12px;min-width:0}
+.spec b{display:block;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.spec span{font-family:var(--f-mono);font-size:.9rem}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);margin:18px 0 6px;padding:8px 0;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav a{flex:none;text-decoration:none;font-size:.88rem;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);white-space:nowrap}
+nav a span{font-family:var(--f-mono);color:var(--dial);margin-right:4px}
+section{margin-top:34px;display:grid;gap:14px;scroll-margin-top:64px}
+.shead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{font-family:var(--f-mono);font-size:.85rem;color:var(--dial);background:var(--dial-bg);padding:2px 8px;border-radius:6px}
+.sub{color:var(--mute)}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:10px;min-width:0}
+ol,ul{margin:0;padding-left:1.3em;display:grid;gap:8px}
+li{min-width:0}
+.why{border-left:3px solid var(--ok);background:var(--ok-bg)}
+.got{border-left:3px solid var(--warn);background:var(--warn-bg)}
+.why h3{color:var(--ok)}.got h3{color:var(--warn)}
+pre{margin:4px 0 0;background:var(--code);border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-x:auto;font:13.5px/1.5 var(--f-mono);position:relative;white-space:pre}
+.cb{position:relative}
+.cb pre{padding-top:32px}
+.copy{position:absolute;top:8px;right:8px;font:12px var(--f-body);padding:3px 9px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--mute);cursor:pointer}
+code{font-family:var(--f-mono);font-size:.9em;background:var(--code);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.f{font-family:var(--f-mono);color:var(--dial);white-space:nowrap}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:8px 12px;border-bottom:1px solid var(--line)}
+th{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+tr:last-child td{border-bottom:0}
+td.p{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;font-size:.75rem;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.yes{background:var(--ok-bg);color:var(--ok)}.no{background:var(--warn-bg);color:var(--warn)}
+.fit{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.fit .blk ul{gap:5px}
+.diag{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;overflow-x:auto}
+.diag svg{display:block;width:100%;min-width:560px;height:auto}
+.diag .n{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+.diag .hub{fill:var(--dial-bg);stroke:var(--dial);stroke-width:1.5}
+.diag text{fill:var(--ink);font:13px var(--f-body)}
+.diag .s{fill:var(--mute);font-size:11px}
+.diag line,.diag path{stroke:var(--mute);stroke-width:1.4;fill:none}
+.src{font-size:.85rem;color:var(--mute)}
+.src li{overflow-wrap:anywhere}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.back{margin:0;font-size:.95rem}.back a{color:var(--navy);text-decoration:none;font-weight:600}.back a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <p class="back"><a href="/radios/">&larr; Radio Guide</a></p>
+  <div class="top">
+    <div>
+      <h1>N33 Radio Station Setup</h1>
+      <p class="lede">From the box to a working shack PC: Linux on an added SSD, FT8 on the X6100, one SDR, APRS and Winlink, an offline copy of the radio guide, and a silent bench station for class.</p>
+    </div>
+    <button class="theme" id="themeBtn" type="button" aria-label="Switch light or dark theme">Dark mode</button>
+  </div>
+
+  <div class="spec" aria-label="N33 specifications from the box">
+    <div><b>CPU</b><span>Celeron N3350, 2C, 2.4 GHz</span></div>
+    <div><b>RAM</b><span>4 GB LPDDR4, soldered</span></div>
+    <div><b>Storage</b><span>64 GB eMMC</span></div>
+    <div><b>Add-on slot</b><span>M.2 2242 SATA</span></div>
+    <div><b>I/O</b><span>3x USB 3.0, GbE, HDMI+VGA</span></div>
+    <div><b>Power in</b><span>12 V DC, fanless</span></div>
+  </div>
+
+  <nav aria-label="Sections">
+    <a href="#prep"><span>01</span>Prep</a>
+    <a href="#x6100"><span>02</span>X6100 FT8</a>
+    <a href="#sdr"><span>03</span>SDR</a>
+    <a href="#aprs"><span>04</span>APRS + Winlink</a>
+    <a href="#mirror"><span>05</span>Offline mirror</a>
+    <a href="#class"><span>06</span>Class bench</a>
+    <a href="#parts"><span>07</span>Parts</a>
+  </nav>
+
+  <section aria-labelledby="fit-h">
+    <h2 id="fit-h">What this box is for</h2>
+    <div class="fit">
+      <div class="blk"><h3>Runs well</h3>
+        <ul>
+          <li>WSJT-X FT8 with the X6100 over one USB-C cable</li>
+          <li>One RTL-SDR in SDR++ at 1 to 2 MS/s</li>
+          <li>Direwolf APRS and Pat Winlink</li>
+          <li>LAN web server and its own Wi-Fi hotspot</li>
+        </ul></div>
+      <div class="blk"><h3>Leave to other hardware</h3>
+        <ul>
+          <li>Recording every call on a trunked system at once (a Gilbert Safety Live-style feed): several dongles and trunk-recorder want an i5-class mini PC</li>
+          <li>A DMR hotspot for the DM-32: Pi plus MMDVM board</li>
+          <li>VARA HF: Windows only</li>
+        </ul></div>
+    </div>
+    <div class="diag" role="img" aria-label="Station wiring: the N33 in the middle, X6100, RTL-SDR, powered USB hub with Digirig, GPS and keyboard, HDMI to a TV, and Wi-Fi hotspot for phones">
+      <svg viewBox="0 0 720 250" xmlns="http://www.w3.org/2000/svg">
+        <line x1="360" y1="125" x2="120" y2="45"/><line x1="360" y1="125" x2="120" y2="125"/><line x1="360" y1="125" x2="120" y2="205"/>
+        <line x1="360" y1="125" x2="600" y2="45"/><line x1="360" y1="125" x2="600" y2="125"/><path d="M360 125 L600 205" stroke-dasharray="5 4"/>
+        <rect class="hub" x="290" y="95" width="140" height="60" rx="10"/>
+        <text x="360" y="121" text-anchor="middle">N33</text><text class="s" x="360" y="139" text-anchor="middle">Debian 13 + XFCE</text>
+        <rect class="n" x="20" y="22" width="200" height="46" rx="8"/><text x="32" y="42">Xiegu X6100</text><text class="s" x="32" y="59">USB-C: audio + CAT, FT8 / ARDOP</text>
+        <rect class="n" x="20" y="102" width="200" height="46" rx="8"/><text x="32" y="122">RTL-SDR Blog V4</text><text class="s" x="32" y="139">SDR++, weather, GMRS checks</text>
+        <rect class="n" x="20" y="182" width="200" height="46" rx="8"/><text x="32" y="202">Powered USB hub</text><text class="s" x="32" y="219">Digirig + 5RH PRO, GPS, keyboard</text>
+        <rect class="n" x="500" y="22" width="200" height="46" rx="8"/><text x="512" y="42">HDMI: TV or projector</text><text class="s" x="512" y="59">VGA: second screen</text>
+        <rect class="n" x="500" y="102" width="200" height="46" rx="8"/><text x="512" y="122">Ethernet to home LAN</text><text class="s" x="512" y="139">internet when it's up</text>
+        <rect class="n" x="500" y="182" width="200" height="46" rx="8"/><text x="512" y="202">Wi-Fi hotspot N33-Radio</text><text class="s" x="512" y="219">student phones open the guide</text>
+      </svg>
+    </div>
+  </section>
+
+  <section id="prep" aria-labelledby="prep-h">
+    <div class="shead"><span class="num">01</span><h2 id="prep-h">Prep: SSD, Linux, eMMC backup</h2></div>
+    <p class="sub">Pick: Debian 13 "Trixie" with XFCE, installed to an added M.2 2242 SATA SSD.</p>
+    <div class="blk"><h3>Steps</h3>
+      <ol>
+        <li>Make the installer on another PC: the Debian 13 amd64 netinst or live XFCE image, written to a USB stick with balenaEtcher or Ventoy.</li>
+        <li>Fit the SSD. Slot is <b>M.2 2242, SATA only</b>. An NVMe stick or a 2280 won't work. Pull the bottom plate, seat the drive, screw it down.</li>
+        <li>Power on and tap <code>Del</code> for the BIOS (<code>F7</code> is the usual Minisforum boot menu; confirm on yours). Set UEFI boot, put the USB stick first, save.</li>
+        <li>In the installer, pick the <b>SSD</b> as the target. It shows as <code>/dev/sda</code>; the eMMC is <code>/dev/mmcblk0</code>. Use guided, whole disk, with the EFI partition on the SSD.</li>
+        <li>At Software selection tick: Xfce, SSH server, standard system utilities. Leave GNOME and KDE off.</li>
+        <li>After first boot:
+          <div class="cb"><pre>sudo apt update && sudo apt full-upgrade -y
+sudo usermod -aG dialout,plugdev,audio $USER
+sudo apt install -y zram-tools pavucontrol timeshift gparted
+lsblk   # confirm: sda = SSD (system), mmcblk0 = eMMC</pre></div></li>
+        <li>Turn the eMMC into the backup drive: in GParted, delete the Windows partitions on <code>mmcblk0</code>, make one ext4 partition labelled <code>N33BACKUP</code>. In Timeshift, pick RSYNC, point it at N33BACKUP, keep 3 daily and 2 weekly.</li>
+        <li>Set BIOS boot order: SSD first. Reboot and check nothing boots from the eMMC.</li>
+      </ol></div>
+    <div class="blk why"><h3>Why it matters</h3>
+      <p>Debian stable carries the whole ham stack in its own archive (WSJT-X 2.7.0, Pat, Direwolf, flrig, fldigi, Hamlib), so updates come from one place with no PPAs or snaps chewing RAM and disk. XFCE leaves most of the 4 GB free for decoders. The SSD takes the write load off the eMMC, which is slow and can't be replaced. Timeshift on the eMMC means a bad update is a ten-minute rollback, not a reinstall the night before class.</p></div>
+    <div class="blk got"><h3>Gotchas</h3>
+      <ul>
+        <li>Wiping the eMMC deletes Windows for good. If you want a fallback, leave it and choose it from the boot menu. It never needs to boot again otherwise.</li>
+        <li>Minisforum's Japanese distributor lists the slot as not user-upgradable and says opening the case voids the warranty. On a unit this age, that warranty is likely gone anyway.</li>
+        <li>RAM is soldered. 4 GB is the ceiling, so zram (compressed swap in RAM) is your headroom. Don't run SDR++, WSJT-X and a browser full screen all at once on class day.</li>
+        <li>If it hard-freezes at idle, the old Atom-class fix is the kernel option <code>intel_idle.max_cstate=1</code> in <code>/etc/default/grub</code>. Only add it if you see freezes.</li>
+      </ul></div>
+  </section>
+
+  <section id="x6100" aria-labelledby="x-h">
+    <div class="shead"><span class="num">02</span><h2 id="x-h">X6100: FT8, CAT, time, logging</h2></div>
+    <p class="sub">One USB-C cable carries the radio's sound card and two serial ports. WSJT-X talks Hamlib directly; flrig is optional.</p>
+    <div class="blk"><h3>Steps</h3>
+      <ol>
+        <li>On the radio, set the mode to <b>USB-DIG</b>. Xiegu marks this as critical. Plug the USB-C cable into the <b>DEV</b> port on the right side.</li>
+        <li>Install and find the ports:
+          <div class="cb"><pre>sudo apt install -y wsjtx chrony libhamlib-utils trustedqsl
+ls -l /dev/serial/by-id/      # two ports appear; use the first (if00)
+rigctl -l | grep -iE "xiegu|IC-7000"</pre></div></li>
+        <li>Prove CAT before touching WSJT-X. Use the X6100 model number if your Hamlib lists one; if not, use the IC-7000 profile, which is what Xiegu's own FT8 guide uses, at 19200 baud.
+          <div class="cb"><pre>rigctl -m &lt;model#&gt; -r /dev/serial/by-id/&lt;first-port&gt; -s 19200 f
+# prints the dial frequency in Hz when CAT is good</pre></div></li>
+        <li>WSJT-X, Settings, Radio: Rig = the model that worked, Serial port = the by-id path, Baud = 19200, PTT method = CAT, Mode = Data/Pkt, Split = Fake It. Hit Test CAT (goes green) and Test PTT.</li>
+        <li>Settings, Audio: Input and Output = the X6100 USB audio device. Open <code>pavucontrol</code>, set the X6100 card to its plain analog profile, and keep system sounds off it.</li>
+        <li>Levels: RX so the WSJT-X meter sits near 30 dB on a quiet band. TX: raise the Pwr slider until output stops rising, then back off a notch. Run FT8 well under full power; it's 100 percent duty for 13 seconds.</li>
+        <li>Settings, General: Decode depth = Normal. Dial frequencies to start: <span class="f">14.074</span> <span class="f">7.074</span> <span class="f">10.136</span> <span class="f">18.100</span> <span class="f">21.074</span> <span class="f">28.074</span> <span class="f">50.313</span> MHz.</li>
+        <li>Time sync. Online, chrony just works; check it:
+          <div class="cb"><pre>chronyc tracking      # "System time" should be well under 0.1 s
+chronyc sources -v</pre></div>
+          Grid-down: add a USB GPS and gpsd, then a refclock line in <code>/etc/chrony/chrony.conf</code>. Tune the offset while you still have internet to compare against.
+          <div class="cb"><pre>sudo apt install -y gpsd gpsd-clients
+# /etc/chrony/chrony.conf
+refclock SHM 0 refid GPS precision 1e-1 offset 0.0 delay 0.2</pre></div></li>
+        <li>Logging: WSJT-X writes every QSO to <code>~/.local/share/WSJT-X/wsjtx_log.adi</code>. Sign and upload that file with TQSL for LoTW, or import it into QRZ. Copy it to N33BACKUP with the Timeshift snapshot.</li>
+      </ol></div>
+    <div class="blk why"><h3>Why it matters</h3>
+      <p>Proving CAT with <code>rigctl</code> first splits the problem: if the frequency reads back, any later WSJT-X failure is settings, not cable or permissions. Using the by-id path stops the port from swapping between ttyACM0 and ttyACM1 after a reboot. FT8 decodes need the clock within about a second, so time sync is the one thing that silently kills a field setup.</p></div>
+    <div class="blk got"><h3>Gotchas</h3>
+      <ul>
+        <li>"Permission denied" on the port means the <code>dialout</code> group hasn't taken. Log out and back in once after the usermod.</li>
+        <li>Deep decoding on two Celeron cores can run past the 15-second window on a busy 20 m evening. Stay on Normal.</li>
+        <li>RF in the shack shows up as USB dropouts on transmit. Clip ferrites on the USB-C lead at both ends before you blame Linux.</li>
+        <li>Don't run flrig and WSJT-X on the same serial port. If you want flrig's panel, point WSJT-X at "FLRig" as the rig, not the port.</li>
+        <li>JTDX decodes a bit deeper on crowded bands, but it isn't in Debian's archive and it costs more CPU. Start with WSJT-X.</li>
+      </ul></div>
+  </section>
+
+  <section id="sdr" aria-labelledby="sdr-h">
+    <div class="shead"><span class="num">03</span><h2 id="sdr-h">SDR: one RTL-SDR Blog V4 in SDR++</h2></div>
+    <p class="sub">The station's ears: weather radio, your own GMRS and ham handhelds on a waterfall, airband, and a satellite pass now and then.</p>
+    <div class="blk"><h3>Steps</h3>
+      <ol>
+        <li>The V4 needs the updated driver. Debian's stock package isn't enough. Follow RTL-SDR Blog's Linux steps: purge, build, blacklist, reboot.
+          <div class="cb"><pre>sudo apt purge ^librtlsdr
+sudo rm -rvf /usr/lib/librtlsdr* /usr/include/rtl-sdr* /usr/local/lib/librtlsdr* \
+  /usr/local/include/rtl-sdr* /usr/local/include/rtl_* /usr/local/bin/rtl_*
+sudo apt-get install -y libusb-1.0-0-dev git cmake pkg-config build-essential
+git clone https://github.com/osmocom/rtl-sdr
+cd rtl-sdr && mkdir build && cd build
+cmake ../ -DINSTALL_UDEV_RULES=ON && make && sudo make install
+sudo cp ../rtl-sdr.rules /etc/udev/rules.d/ && sudo ldconfig
+echo 'blacklist dvb_usb_rtl28xxu' | sudo tee --append /etc/modprobe.d/blacklist-dvb_usb_rtl28xxu.conf
+sudo reboot</pre></div></li>
+        <li>Check it: <code>rtl_test -t</code> should name the R828D tuner and the "Blog V4" product string.</li>
+        <li>Install SDR++ from its GitHub nightly release, the Debian 13 (trixie) amd64 .deb: <code>sudo apt install ./sdrpp_*.deb</code>. Build it from source after the driver if the .deb won't see the dongle.</li>
+        <li>In SDR++: Source = RTL-SDR, sample rate 1.024 MS/s to start (2.048 max on this box), FFT size 8192, FFT rate 10 to 20 fps.</li>
+        <li>First listens, all NFM unless noted:
+          <ul>
+            <li>NOAA Weather Radio <span class="f">162.400 to 162.550</span> MHz. Find your nearest transmitter on the NWS weather radio station list.</li>
+            <li>Your GMRS gear: <span class="f">462.550 to 462.725</span> output side. Key the RT97's input from a GXT1000 and watch the output come back; that's your repeater check.</li>
+            <li>2 m calling <span class="f">146.520</span>, 70 cm <span class="f">446.000</span>, airband AM <span class="f">118 to 137</span>.</li>
+          </ul></li>
+        <li>Satellites: NOAA APT is gone. NOAA-15, 18 and 19 were all shut off by August 2025. Use SatDump for Meteor-M LRPT near <span class="f">137.9</span> MHz instead: record baseband during the pass, decode after it. Untested on this CPU, so treat it as a lab, not a promise.</li>
+        <li>Stretch lab, untested: Gilbert and Mesa run on TOPAZ (TRWC), not the Phoenix RWC. RadioReference lists both as P25 Phase I, on a dated page. One dongle with OP25 (the boatbod fork) can follow one call at a time on a control channel.</li>
+      </ol></div>
+    <div class="blk why"><h3>Why it matters</h3>
+      <p>This is how you "check stations": on a waterfall you see your own Baofengs' offset, splatter and spurs, whether the RT97 is actually repeating, and what the band is doing before class. It's cheap test gear for an RF guy, and the clearest thing on the TV for students.</p></div>
+    <div class="blk got"><h3>Gotchas</h3>
+      <ul>
+        <li>Never key a 5 W handheld inches from the dongle. Put the HT across the room into a dummy load, or add an attenuator. The front end won't survive a direct hit.</li>
+        <li>Skip the blacklist and the old DVB driver grabs the stick and turns the bias tee on. That's bad news for a DC-shorted antenna.</li>
+        <li>Rebuild any Soapy or Osmocom-based app after updating the driver.</li>
+        <li>Plug the dongle straight into the N33, not the hub. It wants clean power and bandwidth.</li>
+        <li>On P25: the CPU limit is about recording many calls at once, not the Phase I/II question. Simulcast sites can decode badly on an RTL. Encrypted talkgroups stay silent whatever the hardware.</li>
+      </ul></div>
+  </section>
+
+  <section id="aprs" aria-labelledby="aprs-h">
+    <div class="shead"><span class="num">04</span><h2 id="aprs-h">APRS and Winlink: Direwolf and Pat</h2></div>
+    <p class="sub">Use the ham Baofeng, the 5RH PRO with the orange-ringed knob, through a Digirig Mobile with the Baofeng K1 cable. The GM-5RH (black knob) is GMRS and stays out of this.</p>
+    <div class="blk"><h3>Steps: APRS</h3>
+      <ol>
+        <li>Hardware: Digirig Mobile, the Baofeng K1 audio/PTT cable into Digirig's audio jack, USB to the hub. The Digirig shows up as a C-Media sound card and keys the radio through CM108 GPIO.</li>
+        <li>Radio: <span class="f">144.390</span> MHz simplex, wide, low power, VOX off, battery save off, volume around 40 percent, squelch at the lowest setting that stays quiet.</li>
+        <li>Install and find the card:
+          <div class="cb"><pre>sudo apt install -y direwolf
+aplay -l      # note the Digirig card name, often "Device"</pre></div></li>
+        <li>Make <code>~/direwolf.conf</code>. Start as a receive-only iGate; add a beacon once decodes look clean.
+          <div class="cb"><pre>ADEVICE plughw:CARD=Device,DEV=0
+ACHANNELS 1
+CHANNEL 0
+MYCALL YOURCALL-10
+MODEM 1200
+PTT CM108
+TXDELAY 30
+AGWPORT 8000
+KISSPORT 8001
+IGSERVER noam.aprs2.net
+IGLOGIN YOURCALL-10 &lt;your APRS-IS passcode&gt;</pre></div></li>
+        <li>Run <code>direwolf -c ~/direwolf.conf</code> and watch packets decode. Offline map: <code>sudo apt install xastir</code>, connected to Direwolf on KISS TCP port 8001.</li>
+      </ol></div>
+    <div class="blk"><h3>Steps: Winlink</h3>
+      <ol>
+        <li><code>sudo apt install -y pat</code>, then <code>pat configure</code> for your call, locator and Winlink password.</li>
+        <li>VHF packet through Direwolf's AGWPE port. In Pat's config:
+          <div class="cb"><pre>"ax25":  { "engine": "agwpe" },
+"agwpe": { "addr": "localhost:8000", "radio_port": 0 }</pre></div></li>
+        <li>While online, list nearby packet gateways with <code>pat rmslist</code>, then dial one: <code>pat connect ax25:///GATEWAYCALL-10</code>.</li>
+        <li>Pat's web inbox: <code>pat http</code>, then open <code>http://localhost:8080</code>.</li>
+        <li>HF Winlink: ARDOP over the X6100's USB audio, using ardopcf from its GitHub releases. Dial with <code>pat connect ardop:///GATEWAYCALL</code>. Check ardopcf's README for its audio device flags.</li>
+      </ol></div>
+    <div class="blk why"><h3>Why it matters</h3>
+      <p>APRS proves the whole digital chain (audio, PTT, decode) on a busy local channel in minutes, before you need it. Winlink is the grid-down email path for the family plan: short messages out through RF with no internet on your end.</p></div>
+    <div class="blk got"><h3>Gotchas</h3>
+      <ul>
+        <li>Battery save on a Baofeng chops the front of every packet. Turn it off; it's the most common "decodes some, misses most" cause.</li>
+        <li>Linux dropped its built-in AX.25 stack in kernel 7.1 (Pat users list, 2026). The AGWPE route through Direwolf doesn't need it, so set Pat up that way from day one.</li>
+        <li>Direwolf and ARDOP can't share one sound card at the same time. VHF packet goes on the Digirig and HF ARDOP on the X6100, so each has its own card.</li>
+        <li>Pat's web UI takes port 8080. The guide mirror below uses 8088 so they don't collide. 8000 and 8001 belong to Direwolf.</li>
+        <li>If PTT doesn't key, check <code>ls -l /dev/hidraw*</code>. Your user needs access to the Digirig's HID device.</li>
+        <li>The Baofeng runs 1200 baud only. 9600 packet isn't an option on these handhelds.</li>
+      </ul></div>
+  </section>
+
+  <section id="mirror" aria-labelledby="m-h">
+    <div class="shead"><span class="num">05</span><h2 id="m-h">Offline mirror of the radio guide</h2></div>
+    <p class="sub">The N33 serves the radios guide on the home network, or on its own Wi-Fi, when the internet is down or the classroom has none.</p>
+    <div class="blk"><h3>Steps</h3>
+      <ol>
+        <li>Pull a copy while online, either from the live site or from the Radio Guide zip in Drive:
+          <div class="cb"><pre>sudo mkdir -p /srv/radio && sudo chown $USER /srv/radio
+wget --mirror --page-requisites --convert-links --adjust-extension \
+  --no-parent -P /srv/radio https://www.ybcy.app/radios/
+chmod -R a+rX /srv/radio</pre></div></li>
+        <li>Serve it with Python, which is already installed. Create <code>/etc/systemd/system/radio-mirror.service</code>:
+          <div class="cb"><pre>[Unit]
+Description=Offline radio guide mirror
+After=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 -m http.server 8088 --directory /srv/radio
+Restart=always
+User=nobody
+
+[Install]
+WantedBy=multi-user.target</pre></div>
+          <div class="cb"><pre>sudo systemctl daemon-reload
+sudo systemctl enable --now radio-mirror
+hostname -I      # the address phones use: http://&lt;that IP&gt;:8088/</pre></div></li>
+        <li>No router? Make the N33 its own access point. First check the Wi-Fi card lists "AP" under supported interface modes:
+          <div class="cb"><pre>iw list | grep -A10 "Supported interface modes"
+nmcli device      # find the Wi-Fi interface name
+nmcli device wifi hotspot ifname &lt;wifi-if&gt; ssid N33-Radio password &lt;8+ chars&gt;</pre></div>
+          Phones join N33-Radio and open <code>http://10.42.0.1:8088/</code>.</li>
+        <li>Refresh the copy after each site update. Rerun the wget line, or add it to a weekly cron job.</li>
+      </ol></div>
+    <div class="blk why"><h3>Why it matters</h3>
+      <p>The guide is only useful in an outage if it's reachable in an outage. A box that runs off 12 V, makes its own Wi-Fi and serves the pages turns the family plan from "it's on the website" into "it's in the house."</p></div>
+    <div class="blk got"><h3>Gotchas</h3>
+      <ul>
+        <li>Phones won't install the site's offline service worker from a plain http LAN address. The pages load fine; they just don't cache on the phone. That's fine, because the N33 is the cache.</li>
+        <li>Mirror only <code>/radios/</code>. The family login splash and private pages don't belong on an open classroom hotspot.</li>
+        <li><code>n33.local</code> names work on laptops but aren't reliable on Android. Give students the IP.</li>
+        <li>Don't use 8000, 8001 or 8080. Those ports already belong to Direwolf and Pat.</li>
+      </ul></div>
+  </section>
+
+  <section id="class" aria-labelledby="c-h">
+    <div class="shead"><span class="num">06</span><h2 id="c-h">Class bench station</h2></div>
+    <p class="sub">Silent, low power, two screens. Students watch the radio work instead of a laptop.</p>
+    <div class="blk"><h3>Steps</h3>
+      <ol>
+        <li>HDMI to the room TV or projector for the waterfall; VGA to a bench monitor for your controls. XFCE Display settings: extend, not mirror.</li>
+        <li>Set up one XFCE workspace per lab so each switch is one keystroke:
+          <ul>
+            <li><b>Listen:</b> SDR++ on weather radio, then find a student's GMRS radio on the waterfall.</li>
+            <li><b>Decode:</b> WSJT-X on 20 m. Shift the clock 2 seconds and watch decodes vanish, then fix it.</li>
+            <li><b>Packet:</b> Direwolf's terminal scrolling APRS, with Xastir's map beside it.</li>
+            <li><b>Message:</b> a Winlink packet message sent and read in Pat's web inbox.</li>
+            <li><b>Guide:</b> phones on N33-Radio open the radio guide drills.</li>
+          </ul></li>
+        <li>Before class, take a Timeshift snapshot. After class, roll back if students changed settings.</li>
+        <li>Field or grid-down: feed it 12 V from a battery through a regulated 12 V supply, not straight off a LiFePO4 charge bus.</li>
+      </ol></div>
+    <div class="blk why"><h3>Why it matters</h3>
+      <p>No fan means nothing hums on a recording and nothing pulls focus in the room. Each lab is something students can see happen: a signal, a decode, a packet, a message. That maps one to one onto the radio guide's drills, so the class and the site teach the same thing.</p></div>
+    <div class="blk got"><h3>Gotchas</h3>
+      <ul>
+        <li>Only three USB ports. The X6100 and the SDR go direct; the Digirig, GPS and keyboard go through a powered hub.</li>
+        <li>Fanless means hot. Give it air on the bench, not a drawer or a go-bag pocket while running.</li>
+        <li>A LiFePO4 bank sits near 14.4 V on charge. The N33 is a 12 V input, so regulate it.</li>
+        <li>Pick one keyboard-and-mouse combo with a single 2.4 GHz receiver to save a port.</li>
+      </ul></div>
+  </section>
+
+  <section id="parts" aria-labelledby="p-h">
+    <div class="shead"><span class="num">07</span><h2 id="p-h">Parts list</h2></div>
+    <p class="sub">Prices marked checked were read on the seller's page on Dec 3, 2026. The rest are rough street prices and weren't checked.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Item</th><th>For</th><th>Price</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>M.2 2242 SATA SSD, 256 to 512 GB</td><td>System drive</td><td class="p">~$25–45</td><td><span class="pill no">not checked</span></td></tr>
+        <tr><td>RTL-SDR Blog V4 with dipole kit</td><td>SDR</td><td class="p">$84.95</td><td><span class="pill yes">checked</span> SparkFun list price; that listing is retired</td></tr>
+        <tr><td>Digirig Interface Kit for Baofeng (Digirig Mobile, USB cable, Baofeng cable)</td><td>APRS / packet Winlink</td><td class="p">$99.37</td><td><span class="pill yes">checked</span> GigaParts</td></tr>
+        <tr><td>Baofeng K1 cable set only</td><td>If you already own a Digirig</td><td class="p">$34.45</td><td><span class="pill yes">checked</span> digirig.net</td></tr>
+        <tr><td>Powered USB 3.0 hub, 4-port</td><td>Digirig, GPS, keyboard</td><td class="p">~$15–25</td><td><span class="pill no">not checked</span></td></tr>
+        <tr><td>USB GPS puck (u-blox)</td><td>Offline time for FT8</td><td class="p">~$12–20</td><td><span class="pill no">not checked</span></td></tr>
+        <tr><td>Clip-on ferrites, assorted</td><td>RFI on USB leads</td><td class="p">~$10</td><td><span class="pill no">not checked</span></td></tr>
+        <tr><td>Regulated 12 V supply or buck, with DC barrel lead</td><td>Battery operation</td><td class="p">~$10–20</td><td><span class="pill no">not checked</span></td></tr>
+        <tr><td>Wireless keyboard and mouse, one receiver</td><td>Bench control</td><td class="p">~$20</td><td><span class="pill no">not checked</span></td></tr>
+      </tbody></table></div>
+    <p class="sub">Measure the N33's DC barrel before you buy a battery lead.</p>
+  </section>
+
+  <section aria-labelledby="s-h">
+    <h2 id="s-h">Sources</h2>
+    <ul class="src">
+      <li>N33 slot and power: Links International N33 page, links.co.jp/item/minisforum-n33/, and Tsukumo's listing. Both say M.2 2242 SATA 6 Gb/s, adapter output 12 V DC.</li>
+      <li>X6100 FT8: Xiegu's "X6100 connection PC to operate FT8" tutorial (USB-DIG, DEV port, IC-7000 profile, 19200 baud, PTT via CAT).</li>
+      <li>RTL-SDR Blog V4 users guide, rtl-sdr.com/v4 (driver steps, blacklist, bias tee).</li>
+      <li>NOAA NESDIS, "Legacy orbit: NOAA decommissions the POES satellite constellation" (August 2025).</li>
+      <li>Pat wiki "AX.25 with Direwolf" (AGWPE on port 8000) and the pat-users thread on AX.25 leaving Linux 7.1.</li>
+      <li>RadioReference wiki: Phoenix Area Trunked Radio System Quick Guide (last updated 2020), RWC and Arizona trunked systems pages.</li>
+      <li>Debian package archive, trixie hamradio section (WSJT-X 2.7.0, Pat).</li>
+      <li>Prices: digirig.net, gigaparts.com, sparkfun.com, read Dec 3, 2026.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('themeBtn'), KEY='n33-theme';
+  function sysDark(){return window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;}
+  function isDark(){var t=root.getAttribute('data-theme');return t?t==='dark':sysDark();}
+  function label(){btn.textContent=isDark()?'Light mode':'Dark mode';}
+  try{var s=localStorage.getItem(KEY);if(s==='dark'||s==='light')root.setAttribute('data-theme',s);}catch(e){}
+  label();
+  btn.addEventListener('click',function(){
+    var next=isDark()?'light':'dark';root.setAttribute('data-theme',next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+    label();
+  });
+  document.querySelectorAll('.cb').forEach(function(box){
+    var pre=box.querySelector('pre'); if(!pre) return;
+    var b=document.createElement('button'); b.type='button'; b.className='copy'; b.textContent='Copy';
+    b.addEventListener('click',function(){
+      var txt=pre.innerText;
+      function done(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy';},1500);}
+      function fallback(){var r=document.createRange();r.selectNodeContents(pre);var sel=getSelection();sel.removeAllRanges();sel.addRange(r);b.textContent='Selected';}
+      try{navigator.clipboard.writeText(txt).then(done,fallback);}catch(e){fallback();}
+    });
+    box.appendChild(b);
+  });
+})();
+</script>
+
+</body>
+</html>
