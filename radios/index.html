@@ -97,7 +97,7 @@ footer{color:var(--mute);font-size:.8rem;text-align:center;padding:20px 0}
 <section class="hero"><h1>Our radios, button by button</h1>
 <p>Every radio in the family kit: what it looks like, what each button does, and a practice mode that walks you through real use one step at a time.</p>
 <p class="sm" id="courseLink">The full course (bands, range, licensing, outage plans, drills and the family comms card) is in <a href="training/">Radio Training</a>.</p>
-<p class="sm">New in the kit: full install and use SOPs for the <a href="ra87/">Retevis RA87 GMRS mobile</a> and the <a href="dm32uv/">Baofeng DM-32UV DMR handheld</a>.</p></section>
+<p class="sm">New in the kit: full install and use SOPs for the <a href="ra87/">Retevis RA87 GMRS mobile</a> the <a href="dm32uv/">Baofeng DM-32UV DMR handheld</a>, and the <a href="uv5r/">Baofeng UV-5R ham handheld</a>.</p></section>
 
 <section class="card" id="kit"><h2>The kit</h2>
 <p class="sm">Tap a radio to jump to it. The tag under each name says whether it has been checked against our own unit yet.</p>
@@ -136,7 +136,7 @@ footer{color:var(--mute);font-size:.8rem;text-align:center;padding:20px 0}
 <rect x="20" y="240" width="250" height="96" rx="12" class="box"/>
 <text x="145" y="266" text-anchor="middle" class="tx">📱 Ham handhelds</text>
 <text x="145" y="286" text-anchor="middle" class="st">TD-H3 Plus · AR-152 Pro</text>
-<text x="145" y="303" text-anchor="middle" class="st">5RH PRO · RT-910 · UV-32 · DM-32UV</text>
+<text x="145" y="303" text-anchor="middle" class="st">5RH PRO · RT-910 · UV-32 · DM-32UV · UV-5R</text>
 <text x="145" y="322" text-anchor="middle" class="st">2 m 144–148 · 70 cm 420–450</text>
 <path d="M270,262 Q350,230 418,206" class="ln l-ham" marker-end="url(#mHam)"/>
 <text x="285" y="226" class="st" style="fill:var(--ham)">up on the input</text>
@@ -193,6 +193,8 @@ footer{color:var(--mute);font-size:.8rem;text-align:center;padding:20px 0}
 <tr><td>RA87 ↔ GM-5RH / GXT1000</td><td>Yes. Same GMRS channels; RA87 is the 40 W base or car end</td></tr>
 <tr><td>DM-32UV ↔ ham HTs</td><td>Yes on analog FM. DMR digital only talks to other DMR radios</td></tr>
 <tr><td>DM-32UV ↔ RA87</td><td>No. Ham radio vs GMRS radio</td></tr>
+<tr><td>UV-5R ↔ ham HTs</td><td>Yes, analog FM on the same ham channels</td></tr>
+<tr><td>UV-5R ↔ GM-5RH / GXT1000 / RA87</td><td>Listen only. It can hear family Ch 3 and Ch 20 but must not transmit there</td></tr>
 <tr><td>5RH PRO ↔ GM-5RH</td><td>Same body, different jobs: ham vs GMRS. Check the knob and keypad print</td></tr></tbody></table></div></div>
 </section>
 
@@ -257,7 +259,7 @@ footer{color:var(--mute);font-size:.8rem;text-align:center;padding:20px 0}
 <tr><td>3</td><td>Usery Pass repeater</td><td>147.120, +600, 162.2</td></tr>
 <tr><td>4</td><td>NOAA KEC94 (receive)</td><td>162.550</td></tr>
 <tr><td>5</td><td>NOAA WWG41 Mt Ord (receive)</td><td>162.425</td></tr></tbody></table>
-<p class="sm">DM-32UV: these five go in its analog zone. Its digital (DMR) channels live in their own zones. See the <a href="dm32uv/#codeplug">DM-32UV codeplug plan</a>.</p></div></div>
+<p class="sm">DM-32UV: these five go in its analog zone. Its digital (DMR) channels live in their own zones. See the <a href="dm32uv/#codeplug">DM-32UV codeplug plan</a>. UV-5R: these five are memories 1 to 5, plus 6 and 7 to hear family GMRS Ch 3 and Ch 20, receive only. See the <a href="uv5r/#plan">UV-5R channel plan</a>.</p></div></div>
 <p class="sm">HF frequencies for the X6100 and PL-330 are in their own sections.</p></section>
 
 <section class="card" id="ready"><h2>Keep it ready</h2><ol>
@@ -282,6 +284,7 @@ ar152:[{src:'img/ar152-1.jpg',cap:'Our AR-152 PRO beside its manual',k:'unit'},{
 rt910:[{src:'img/rt910-1.jpg',cap:'Our RT-910 beside its manual',k:'unit'},{src:'img/rt910-2.jpg',cap:'RT-910 manual: buttons and knobs',k:'manual'}],
 uv32:[{src:'img/uv32-1.jpg',cap:'Amateur Radio User’s Manual cover',k:'manual'},{src:'img/uv32-2.jpg',cap:'Manual: radio overview',k:'manual'}],
 ra87:[{src:'img/ra87-1.jpg',cap:'RA87 GMRS mobile manual, with the DM-32UV beside it',k:'unit'},{src:'img/ra87-2.jpg',cap:'RA87 body: SO-239 antenna jack and the fused power lead plug',k:'unit'},{src:'img/ra87-m1.jpg',cap:'RA87 manual: display and back panel',k:'manual'},{src:'img/ra87-m2.jpg',cap:'RA87 manual: mic keys and the mobile bracket',k:'manual'},{src:'img/ra87-m3.jpg',cap:'RA87 manual: power, antenna, mic and programming hookup',k:'manual'},{src:'img/ra87-m4.jpg',cap:'RA87 manual: knobs, power level and the menu',k:'manual'}],
+uv5r:[{src:'img/uv5r-label.jpg',cap:'Our UV-5R label under the battery (serial number removed)',k:'unit'}],
 dm32uv:[{src:'img/dm32uv-1.jpg',cap:'Our DM-32UV keypad with its feature card',k:'unit'},{src:'img/dm32uv-2.jpg',cap:'DM-32UV beside the RA87 manual',k:'unit'}],
 rt97:[{src:'img/rpt-1.jpg',cap:'Retevis RT97 repeater manual cover',k:'manual'},{src:'img/rpt-2.jpg',cap:'RT97 manual: ports, display and basic operation',k:'manual'}]
 };
@@ -350,6 +353,12 @@ ra87:{vb:'0 0 700 410',deco:[['r',10,20,520,170,16],['r',550,20,140,170,12],['r'
  ['ptt','r',56,236,54,138,'PTT'],['up','r',126,240,74,30,'UP / #'],['down','r',126,280,74,30,'DWN / *'],
  ['num','r',216,240,200,134,'DTMF KEYPAD'],
  ['pfa','r',432,240,84,28,'CALL / A'],['pfb','r',432,274,84,28,'VFO / B'],['pfc','r',432,308,84,28,'MR / C'],['pfd','r',432,342,84,28,'PF / D']]},
+uv5r:{vb:'0 0 300 520',deco:[['r',72,100,156,400,22],['l',100,112,200,112],['l',100,120,200,120],['l',100,128,200,128]],
+ hs:[['ant','r',92,10,20,90,'ANT'],['light','r',136,86,28,12,'LIGHT'],['knobB','c',196,80,18,0,'VOL'],
+ ['screen','r',90,140,120,76,'SCREEN'],['vfo','r',82,224,44,24,'VFO/MR'],['ab','r',130,224,40,24,'A/B'],['band','r',174,224,44,24,'BAND'],
+ ['menu','r',82,256,32,26,'MENU'],['up','r',82,288,32,26,'▲'],['down','r',82,320,32,26,'▼'],['exit','r',82,352,32,26,'EXIT'],
+ ['num','r',118,256,100,90,'1–9'],['star','r',118,352,32,26,'*SCAN'],['k0','r',152,352,32,26,'0'],['hash','r',186,352,32,26,'#'],
+ ['ptt','r',48,140,22,66,'PTT'],['call','r',48,214,22,28,'CALL'],['moni','r',48,248,22,28,'MONI'],['jack','r',230,130,14,46,'JACK'],['batt','r',100,462,100,22,'BATTERY']]},
 dm32:{vb:'0 0 300 520',deco:[['r',72,100,156,400,22]],
  hs:[['ant','r',92,8,22,92,'ANT'],['knobA','c',150,80,16,0,'CH'],['knobB','c',196,80,18,0,'VOL'],['led','r',126,104,22,10,'LED'],
  ['screen','r',88,120,124,96,'SCREEN'],
@@ -457,6 +466,15 @@ var UNITS=[
  {t:'Change zone',s:[['menu','Press MENU.'],['down','Go to Zone. Exact menu name: confirm on yours.'],['menu','Press MENU to pick the zone.'],['exit','Press BACK to go home. The knob now runs that zone’s channels.']]}],
  specs:[['Transmit','144–148 and 420–450 MHz (US ham)'],['Receive','Adds airband AM, FM broadcast, NOAA'],['Power','10 / 4 / 1 W (bench tests show about 7 W high)'],['Memory','4,000 channels, 250 zones, 50,000 contacts'],['DMR','Tier II, 2 time slots, group and private calls, SMS'],['Programming','Baofeng CPS on a PC, Kenwood-style cable (sold separately)']],
  know:['No CHIRP. It programs with Baofeng’s own CPS only. Read the radio first and save that file before you change anything.','Its APRS is DMR APRS through BrandMeister, not the analog 144.390 kind.','Full DMR, codeplug, hotspot and APRS steps are in the DM-32UV SOP.']},
+{id:'uv5r',name:'Baofeng UV-5R',sub:'Dual-band ham handheld · keypad or CHIRP',tags:[['Ham 2 m','t-ham'],['Ham 70 cm','t-ham'],['NOAA','t-wx']],layout:'uv5r',status:['q','Label photo only · key layout from the common UV-5R manual, confirm on yours'],force:1,sop:'uv5r/',
+ job:'The cheap, simple ham handheld. Good loaner and practice radio: same ham channels as the others, CHIRP programming, and it can listen to the family GMRS net. It is not a GMRS radio, so it never talks there.',
+ ctl:{ant:'SMA antenna. Hand tight, on before you transmit.',light:'Flashlight. MONI turns it on.',knobB:'Power and volume.',screen:'Two lines, A on top and B below. Shows frequency, channel or name, battery.',vfo:'VFO/MR: frequency mode or channel mode.',ab:'A/B: picks the top or bottom line.',band:'BAND: VHF or UHF. In FM radio, switches the broadcast range.',menu:'MENU: opens the menu and confirms.',up:'▲: up.',down:'▼: down.',exit:'EXIT: backs out.',num:'Type a frequency or a menu number.',star:'*SCAN: press for reverse, hold to scan.',k0:'0: number entry.',hash:'#: hold to lock or unlock the keys.',ptt:'Hold to talk, let go to listen.',call:'CALL: press for FM broadcast radio. Hold sounds the alarm.',moni:'MONI: press for the flashlight. Hold to monitor (opens the squelch).',jack:'Kenwood 2-pin jack: speaker-mic, earpiece or the CHIRP cable.',batt:'7.4 V Li-ion. Press the latch and slide down to remove.'},
+ demos:[{t:'First power-on',s:[['batt','Slide the battery on until it clicks. Charge full: red while charging, green when full.'],['ant','Screw the antenna on, hand tight.'],['knobB','Turn the knob to switch on.'],['screen','Two lines show, A on top and B below.']]},
+ {t:'Talk on 146.520',s:[['vfo','Press VFO/MR until you are in channel mode.'],['up','Go to channel 1 (2M CALL).'],['ptt','Hold PTT, wait a beat, talk. Say your call sign.'],['ptt','Let go to listen.']]},
+ {t:'Hear the family net',s:[['vfo','Channel mode.'],['up','Go to channel 6 (FAM CH3).'],['screen','You hear family GMRS Ch 3. It is receive only.'],['ptt','Do not answer on this radio. Pick up a GMRS radio to talk.']]},
+ {t:'Save a channel from the keypad',s:[['vfo','Press VFO/MR for frequency mode.'],['num','Type 146520.'],['menu','Press MENU, type 27 (MEM-CH), MENU.'],['up','Pick the channel number.'],['menu','Press MENU to save, then EXIT.']]}],
+ specs:[['Transmit','144–148 and 420–450 MHz (US ham)'],['Receive','Adds NOAA weather and FM broadcast'],['Power','About 4 W high, 1 W low'],['Memory','128 channels'],['Battery','7.4 V Li-ion'],['Programming','Keypad or CHIRP, Kenwood 2-pin cable']],
+ know:['Ham license first. Without one it is a listen-only radio.','It is not certified for GMRS. Listen to the family net on channels 6 and 7, talk on a GMRS radio.','The full keypad, CHIRP and channel plan steps are in the UV-5R SOP.']},
 {id:'rt97',name:'Retevis RT97',sub:'Our own repeater · 16 channels',tags:[['Repeater','t-rpt']],layout:'rt97',status:['q','Manual only · photo of the unit and its label still needed'],
  job:'Listens on one frequency and re-sends on another, so weak handhelds reach each other over a much bigger area.',
  ctl:{disp:'Shows the channel or frequency, CT or DCS when a tone is set, N for narrow, H or L power, BUSY when a signal comes in, the key-lock icon, and a dashed line while it repeats.',plus:'+: next channel (1 to 16).',minus:'−: previous channel.',ant:'Antenna port. Connect the antenna or roof coax before power.',dc:'4-pin power and programming port. It turns on when you plug in the adapter, and the screen lights purple.'},
@@ -464,7 +482,7 @@ var UNITS=[
  specs:[['Channels','16, picked with + and −'],['Power in','DC 12–24 V'],['Size','200 × 85 × 240 mm, 2 kg'],['Versions','V/U (136–174 / 400–470) or GMRS. The label says which.'],['Ports','ANT, 4-pin power / program']],
  know:['GMRS version: it works with the GM-5RH. V/U version: it works with the ham handhelds.','Outdoor antenna: the manual says fit a lightning arrester and ground the chassis.']}
 ];
-var WHICH=[['Hear NOAA alerts',{er310:1,gxt1000:1,tdh3:1,gm5rh:1,rh5pro:1,ar152:1,rt910:1,uv32:1,dm32uv:1}],['AM / FM news',{x6100:'AM',pl330:1,er310:1,tdh3:'FM',gm5rh:'FM',rh5pro:'FM',ar152:'FM',rt910:'FM',dm32uv:'FM'}],['Neighborhood talk (GMRS)',{gxt1000:1,gm5rh:1,ra87:'40 W'}],['Through the RT97',{gm5rh:'if GMRS',tdh3:'if V/U',rh5pro:'if V/U',ar152:'if V/U',rt910:'if V/U',uv32:'if V/U',ra87:'if GMRS',dm32uv:'if V/U',rt97:'is it'}],['Valley ham repeaters',{tdh3:1,rh5pro:1,ar152:1,rt910:1,uv32:1,dm32uv:'+ DMR'}],['Car or house base',{ra87:'GMRS',x6100:'HF'}],['DMR talkgroups',{dm32uv:'hotspot / DMR rpt'}],['Coast to coast',{x6100:'talk',pl330:'listen'}],['No grid needed',{er310:'crank / solar'}]];
+var WHICH=[['Hear NOAA alerts',{er310:1,gxt1000:1,tdh3:1,gm5rh:1,rh5pro:1,ar152:1,rt910:1,uv32:1,dm32uv:1,uv5r:1}],['AM / FM news',{x6100:'AM',pl330:1,er310:1,tdh3:'FM',gm5rh:'FM',rh5pro:'FM',ar152:'FM',rt910:'FM',dm32uv:'FM',uv5r:'FM'}],['Neighborhood talk (GMRS)',{gxt1000:1,gm5rh:1,ra87:'40 W',uv5r:'listen only'}],['Through the RT97',{gm5rh:'if GMRS',tdh3:'if V/U',rh5pro:'if V/U',ar152:'if V/U',rt910:'if V/U',uv32:'if V/U',ra87:'if GMRS',dm32uv:'if V/U',uv5r:'if V/U',rt97:'is it'}],['Valley ham repeaters',{tdh3:1,rh5pro:1,ar152:1,rt910:1,uv32:1,dm32uv:'+ DMR',uv5r:1}],['Car or house base',{ra87:'GMRS',x6100:'HF'}],['DMR talkgroups',{dm32uv:'hotspot / DMR rpt'}],['Coast to coast',{x6100:'talk',pl330:'listen'}],['No grid needed',{er310:'crank / solar'}]];
 
 (function(){
 var d=document.documentElement;function sg(k){try{return localStorage.getItem(k)}catch(e){return null}}function ss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
