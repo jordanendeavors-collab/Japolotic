@@ -106,6 +106,19 @@ footer{max-width:1080px;margin:0 auto;padding:10px 16px 40px;color:var(--mute);f
   section.card{box-shadow:none;break-inside:avoid-page;border-color:#bbb}
   figure svg{border-color:#bbb}
 }
+
+/* cliff notes */
+.cliff{margin:6px 0 14px;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:10px;background:var(--chip);color:var(--ink)}
+.cliff>summary{cursor:pointer;padding:9px 12px;font-weight:700;min-height:44px;display:flex;align-items:center;gap:6px;list-style:none;font-family:Calibri,Arial,sans-serif;font-size:.95rem}
+.cliff>summary::-webkit-details-marker{display:none}
+.cliff>summary::after{content:'+';margin-left:auto;font-size:1.2rem;line-height:1;opacity:.7}
+.cliff[open]>summary::after{content:'\2212'}
+.cliff>p{margin:0;padding:0 12px 10px;font-size:.97rem;line-height:1.5}
+.cliff>p.cliff-f{font-size:.84rem;padding-bottom:10px;opacity:.85}
+.cliffbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0;padding:8px 10px;border:1px dashed var(--gold);border-radius:12px;background:var(--card);color:var(--ink);font-size:.9rem}
+.cliffbar b{margin-right:4px}
+.cliffbar button,.cliffbar a{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:99px;padding:6px 11px;font:inherit;font-size:.86rem;cursor:pointer;text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+@media print{.cliff{break-inside:avoid}.cliffbar{display:none}}
 </style>
 </head>
 <body>
@@ -135,8 +148,9 @@ footer{max-width:1080px;margin:0 auto;padding:10px 16px 40px;color:var(--mute);f
 <main>
 
 <!-- ============ START ============ -->
+<div class="cliffbar" role="group" aria-label="Cliff notes"><b>📝 Cliff notes</b><button type="button" data-c="open">Open all</button><button type="button" data-c="close">Close all</button><a href="/radios/help/">Plain-words help</a><a href="/radios/help/#glossary">Jargon list</a><a href="/radios/help/?from=Radio%20Training#ask">❓ Ask Wayne</a></div>
 <section class="card" id="start">
-  <h2>Start here: the 60-second version</h2>
+  <h2>Start here: the 60-second version</h2><details class="cliff"><summary>📝 Cliff notes</summary><p>This page is the whole family radio course, first steps to advanced. The short version: <b>GMRS</b> radios are for family and neighbors (one license covers the family, no test), <b>ham</b> radios reach across the Valley through mountaintop repeaters (each person needs their own license and a test), and the <b>HF</b> radio reaches family back East. Start with Your radios, then fill in the family card and run a drill.</p><p class="cliff-f"><a href="/radios/help/#glossary">Jargon list</a> · <a href="/radios/help/?from=Radio%20Training#ask">Ask a question</a></p></details>
   <p class="lead">You have three kinds of radio in this kit. Each one solves a different distance problem, and each one has its own license rule.</p>
   <div class="grid g3">
     <div class="box">
@@ -167,7 +181,7 @@ footer{max-width:1080px;margin:0 auto;padding:10px 16px 40px;color:var(--mute);f
 
 <!-- ============ RADIOS ============ -->
 <section class="card" id="radios">
-  <h2>Your radios, one by one</h2>
+  <h2>Your radios, one by one</h2><details class="cliff"><summary>📝 Cliff notes</summary><p>One card per radio: what it can talk on, what it is best at, and what to watch out for. The colored tags say which kind it is: GMRS (family), ham (needs a license with a test) or RX, which means receive only (listen, never talk). If a radio can tune to a channel, that does not mean you are allowed to talk there.</p><p class="cliff-f"><a href="/radios/help/#glossary">Jargon list</a> · <a href="/radios/help/?from=Radio%20Training#ask">Ask a question</a></p></details>
   <p class="muted small">Specs come from the manual pages you photographed. Where a page was missing, the line says where the number came from.</p>
 
   <div class="grid g2">
@@ -325,7 +339,7 @@ footer{max-width:1080px;margin:0 auto;padding:10px 16px 40px;color:var(--mute);f
 
 <!-- ============ BANDS ============ -->
 <section class="card" id="bands">
-  <h2>Bands, explained plainly</h2>
+  <h2>Bands, explained plainly</h2><details class="cliff"><summary>📝 Cliff notes</summary><p>A band is a range of radio channels, like one street with many house numbers. Lower numbers travel farther and bend around hills; higher numbers go in straight lines and need a clear view. You will mostly use GMRS for family, and the ham bands called 2 m and 70 cm (the names are just rough wave sizes) across town.</p><p class="cliff-f"><a href="/radios/help/#glossary">Jargon list</a> · <a href="/radios/help/?from=Radio%20Training#ask">Ask a question</a></p></details>
   <p>A band is a slice of the radio spectrum. Lower frequencies bend and bounce, so they go far. Higher frequencies travel in straight lines, so they need line of sight but fit in small antennas.</p>
 
   <figure>
@@ -394,7 +408,7 @@ footer{max-width:1080px;margin:0 auto;padding:10px 16px 40px;color:var(--mute);f
 
 <!-- ============ RANGE ============ -->
 <section class="card" id="range">
-  <h2>Range and coverage</h2>
+  <h2>Range and coverage</h2><details class="cliff"><summary>📝 Cliff notes</summary><p>Height beats power. A radio held up high, or an antenna on the roof, reaches much farther than turning up the watts. Handheld to handheld in a neighborhood is about 1 to 3 miles; a repeater on a mountain stretches that to 30 miles or more. Try the calculator to see your best case.</p><p class="cliff-f"><a href="/radios/help/#glossary">Jargon list</a> · <a href="/radios/help/?from=Radio%20Training#ask">Ask a question</a></p></details>
   <p>On VHF and UHF, range is mostly about <b>antenna height</b>, then antenna quality, then power. Doubling power buys you surprisingly little. Getting the antenna 20 feet higher buys you a lot.</p>
 
   <figure>
@@ -480,7 +494,7 @@ footer{max-width:1080px;margin:0 auto;padding:10px 16px 40px;color:var(--mute);f
 
 <!-- ============ REPEATER ============ -->
 <section class="card" id="repeater">
-  <h2>Repeaters: what they do and how to use one</h2>
+  <h2>Repeaters: what they do and how to use one</h2><details class="cliff"><summary>📝 Cliff notes</summary><p>A repeater is a radio on a hill that hears you and re-sends your voice farther. Your radio needs three things right: the channel, the <b>offset</b> (you talk on a slightly different channel than you listen on) and the <b>tone</b> (a hidden hum that unlocks it). If the tone or offset is wrong, the repeater just ignores you.</p><p class="cliff-f"><a href="/radios/help/#glossary">Jargon list</a> · <a href="/radios/help/?from=Radio%20Training#ask">Ask a question</a></p></details>
   <p>A repeater is a radio on a high spot that listens on one frequency (its <b>input</b>) and re-transmits on another (its <b>output</b>) at the same time. Your handheld talks up to the mountain, and the mountain talks down to the whole Valley.</p>
 
   <figure>
@@ -546,7 +560,7 @@ footer{max-width:1080px;margin:0 auto;padding:10px 16px 40px;color:var(--mute);f
 
 <!-- ============ OUTAGE ============ -->
 <section class="card" id="outage">
-  <h2>Outage plans</h2>
+  <h2>Outage plans</h2><details class="cliff"><summary>📝 Cliff notes</summary><p>Use the simplest thing that still works. While phones work, use them, and send texts instead of calls. When cell goes down, the family moves to the GMRS family channel at the next check-in time. When everything is down, go radio to radio with no repeater and get the antenna up high.</p><p class="cliff-f"><a href="/radios/help/#glossary">Jargon list</a> · <a href="/radios/help/?from=Radio%20Training#ask">Ask a question</a></p></details>
   <p>Work down the ladder. Use the simplest thing that still works, and move down only when it fails.</p>
 
   <figure>
@@ -631,7 +645,7 @@ footer{max-width:1080px;margin:0 auto;padding:10px 16px 40px;color:var(--mute);f
 
 <!-- ============ LOCAL ============ -->
 <section class="card" id="local">
-  <h2>Reaching just your people in Gilbert</h2>
+  <h2>Reaching just your people in Gilbert</h2><details class="cliff"><summary>📝 Cliff notes</summary><p>A family net is just four answers: who, which channel, what time, and where to meet if radios fail. Our channel plan on the radios page puts family <b>Ch 3</b> in memory 1 and <b>Ch 20</b> (backup) in memory 2. One GMRS license covers your immediate family, and neighbors with store walkie-talkies can join on Ch 3. Fill in the card and put a copy in every go-bag.</p><p class="cliff-f"><a href="/radios/help/#glossary">Jargon list</a> · <a href="/radios/help/?from=Radio%20Training#ask">Ask a question</a></p></details>
   <p>A radio plan that works has four parts: <b>who</b>, <b>where on the dial</b>, <b>when</b>, and <b>where to meet if radio fails</b>.</p>
 
   <figure>
@@ -701,7 +715,7 @@ footer{max-width:1080px;margin:0 auto;padding:10px 16px 40px;color:var(--mute);f
 
 <!-- ============ FREQS ============ -->
 <section class="card" id="freqs">
-  <h2>Frequencies</h2>
+  <h2>Frequencies</h2><details class="cliff"><summary>📝 Cliff notes</summary><p>These are the actual numbers to put in the radios. Repeaters (listed with an offset and a tone) reach across the Valley; <b>simplex</b> means radio to radio with nothing in between. 146.520 is the first place to call or listen on ham. Weather on 162.550 is listen-only and anyone can use it.</p><p class="cliff-f"><a href="/radios/help/#glossary">Jargon list</a> · <a href="/radios/help/?from=Radio%20Training#ask">Ask a question</a></p></details>
   <p class="muted small">Repeater details checked against RepeaterBook's Arizona listings on November 29, 2026. Repeaters change. Re-check before you rely on one, and listen before you transmit.</p>
 
   <h3>East Valley ham repeaters to program first</h3>
@@ -765,7 +779,7 @@ footer{max-width:1080px;margin:0 auto;padding:10px 16px 40px;color:var(--mute);f
 
 <!-- ============ HF ============ -->
 <section class="card" id="hf">
-  <h2>HF and the Xiegu X6100</h2>
+  <h2>HF and the Xiegu X6100</h2><details class="cliff"><summary>📝 Cliff notes</summary><p>HF is the long-distance radio. Its signal bounces off the upper sky, so it can cover Arizona or reach Pennsylvania and Maryland with no towers or internet. It needs a long wire antenna and the right time of day. The first ham license (Technician) allows very little HF voice; the next one (General) opens most of it.</p><p class="cliff-f"><a href="/radios/help/#glossary">Jargon list</a> · <a href="/radios/help/?from=Radio%20Training#ask">Ask a question</a></p></details>
   <p>The X6100 is a portable HF and 6 m radio: SSB, CW, AM, FM and digital, with a built-in battery and antenna tuner. It's the one radio in the kit that doesn't need line of sight or any tower.</p>
 
   <figure>
@@ -825,7 +839,7 @@ footer{max-width:1080px;margin:0 auto;padding:10px 16px 40px;color:var(--mute);f
 
 <!-- ============ LEGAL ============ -->
 <section class="card" id="legal">
-  <h2>Licensing and the legal line</h2>
+  <h2>Licensing and the legal line</h2><details class="cliff"><summary>📝 Cliff notes</summary><p>Three kinds of license: <b>FRS</b> (store walkie-talkies, no license), <b>GMRS</b> (one $35 license, no test, covers your immediate family) and <b>ham</b> (each person passes a test and gets a call sign). Say your call sign every so often, never use scrambling, and only talk where your license allows. In a real life-or-death emergency with no other way to get help, any radio on any channel is allowed.</p><p class="cliff-f"><a href="/radios/help/#glossary">Jargon list</a> · <a href="/radios/help/?from=Radio%20Training#ask">Ask a question</a></p></details>
   <div class="tw"><table>
     <tr><th>Service</th><th>License</th><th>Covers</th><th>Your radios</th></tr>
     <tr><td>FRS</td><td>None</td><td>Anyone</td><td>Store bubble-pack radios only (fixed antenna, 2 W max)</td></tr>
@@ -846,7 +860,7 @@ footer{max-width:1080px;margin:0 auto;padding:10px 16px 40px;color:var(--mute);f
 
 <!-- ============ WHEN ============ -->
 <section class="card" id="when">
-  <h2>When to use which radio</h2>
+  <h2>When to use which radio</h2><details class="cliff"><summary>📝 Cliff notes</summary><p>A quick pick list: find your situation on the left and grab the radio in the middle. Family nearby: a GMRS radio on the family channel. Across town: a ham radio through the Usery Pass repeater (licensed people only). Weather: any handheld on 162.550. Back East: the X6100 at the scheduled time.</p><p class="cliff-f"><a href="/radios/help/#glossary">Jargon list</a> · <a href="/radios/help/?from=Radio%20Training#ask">Ask a question</a></p></details>
   <div class="tw"><table>
     <tr><th>Situation</th><th>Grab this</th><th>Set it to</th></tr>
     <tr><td>Family in the house and yard</td><td>GM-5RH</td><td>FAMILY-1, low power</td></tr>
@@ -864,7 +878,7 @@ footer{max-width:1080px;margin:0 auto;padding:10px 16px 40px;color:var(--mute);f
 
 <!-- ============ GOTCHAS ============ -->
 <section class="card" id="gotchas">
-  <h2>Gotchas and advanced notes</h2>
+  <h2>Gotchas and advanced notes</h2><details class="cliff"><summary>📝 Cliff notes</summary><p>The common mistakes and how to dodge them. Most trouble is a stubby antenna, a battery cooked in a hot car, or a repeater saved with the wrong + or − offset or the wrong tone. Keep every radio programmed the same way, so "go to channel 2" works on all of them.</p><p class="cliff-f"><a href="/radios/help/#glossary">Jargon list</a> · <a href="/radios/help/?from=Radio%20Training#ask">Ask a question</a></p></details>
   <details open><summary>Antenna beats watts</summary><p>The stock rubber-duck antennas give up a lot of signal. A longer whip, or the radio on the roof feeding a real antenna, will out-talk a 10 W handheld inside the house. Good coax matters at UHF: cheap thin cable can lose half your power in 50 feet.</p></details>
   <details><summary>Phoenix heat kills batteries</summary><p>A car interior in July can pass 150°F. Lithium packs swell and fail. Keep radios out of a parked car, and rotate the go-bag batteries every few months.</p></details>
   <details><summary>Wrong offset direction</summary><p>Can hear the repeater perfectly but nobody answers? Check the + or − first, then the tone. This is the number-one programming mistake.</p></details>
@@ -879,7 +893,7 @@ footer{max-width:1080px;margin:0 auto;padding:10px 16px 40px;color:var(--mute);f
 
 <!-- ============ DRILLS ============ -->
 <section class="card" id="drills">
-  <h2>Drills: beginner to advanced</h2>
+  <h2>Drills: beginner to advanced</h2><details class="cliff"><summary>📝 Cliff notes</summary><p>Practice turns a plan into a habit. Level 1 is this week: label the radios, save weather and the family channel, and do a 5-minute family check-in. Levels 2 and 3 build up to nets, maps of where radios drop out, and long-distance contacts. Radio manners: listen first, press, pause, then talk.</p><p class="cliff-f"><a href="/radios/help/#glossary">Jargon list</a> · <a href="/radios/help/?from=Radio%20Training#ask">Ask a question</a></p></details>
   <div class="grid g3">
     <div class="box"><h4>Level 1: this week</h4><ul class="check small">
       <li>Label every radio and antenna by service</li>
@@ -952,6 +966,13 @@ footer{max-width:1080px;margin:0 auto;padding:10px 16px 40px;color:var(--mute);f
     try{localStorage.removeItem('ddh-radio-plan');}catch(e){}
     document.getElementById('planNote').textContent='Card cleared.';
   });
+})();
+</script>
+<script>
+(function(){var K='hd-cliff';function ls(v){try{if(v===undefined)return localStorage.getItem(K);localStorage.setItem(K,v)}catch(e){return null}}
+function set(o){[].forEach.call(document.querySelectorAll('details.cliff'),function(d){d.open=o})}
+if(ls()==='open')set(true);
+[].forEach.call(document.querySelectorAll('.cliffbar [data-c]'),function(b){b.addEventListener('click',function(){var o=b.getAttribute('data-c')==='open';set(o);ls(o?'open':'closed')})});
 })();
 </script>
 </body>

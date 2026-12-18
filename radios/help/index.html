@@ -1,0 +1,180 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Radio Help in Plain Words · Danddee Handdee</title>
+<meta name="description" content="Plain-words help for the family radio kit: how to add someone, which radios talk to which, what the buttons do, a jargon list, and a way to ask a question.">
+<link rel="icon" href="/icon-192.png">
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#18223b;--mute:#5a6684;--line:#dfe5ef;--navy:#1f3a68;--gold:#c9a648;--red:#c23b2f;--ok:#2e8b57;--chip:#eef2f8;--ham:#1f5fbf;--gmrs:#c86a10;--hf:#7a4fd0;--bc:#7b849b}
+:root[data-theme="dark"]{--bg:#0f1626;--card:#182238;--ink:#eef3ff;--mute:#a5b2d2;--line:#2c3a5e;--navy:#8fb0ff;--gold:#e6c46a;--red:#ff7a66;--ok:#59c48a;--chip:#212d48;--ham:#7aa7ff;--gmrs:#ffa552;--hf:#b495ff;--bc:#8e98b3;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Calibri,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+h1,h2,h3{font-family:Cambria,Georgia,serif;line-height:1.2;margin:.2em 0 .45em}h2{font-size:1.35rem}h3{font-size:1.05rem}
+a{color:var(--navy)}
+.wrap{max-width:900px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-left,0px)) 80px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0 10px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.05rem;text-decoration:none;color:inherit}
+.topbtns{display:flex;gap:6px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:7px 12px;text-decoration:none;cursor:pointer;font:inherit;font-size:.88rem;min-height:40px}
+.hero{background:linear-gradient(135deg,#1f3a68,#2c4f8c 55%,#b8322a);color:#fff;border-radius:18px;padding:22px 18px}
+.hero h1{font-size:1.7rem;margin:0 0 6px}.hero p{margin:.3em 0;opacity:.95}.hero a{color:#fff}
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.jump a{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:6px 11px;text-decoration:none;font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+.lead{color:var(--mute);margin-top:0}
+.sm{font-size:.86rem;color:var(--mute)}
+.callout{border-left:5px solid var(--gold);background:var(--chip);padding:10px 12px;border-radius:8px;margin:10px 0}
+.who{display:grid;grid-template-columns:1fr;gap:10px}@media(min-width:700px){.who{grid-template-columns:1fr 1fr}}
+.who>div{background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:12px}
+.who h3{margin-top:0}.who ol{margin:.3em 0 0;padding-left:1.2em}.who li{margin:.2em 0}
+.tag{display:inline-block;border-radius:99px;padding:1px 9px;font-size:.75rem;font-weight:700;margin:0 4px 4px 0;border:1px solid currentColor}
+.t-gmrs{color:var(--gmrs)}.t-ham{color:var(--ham)}.t-hf{color:var(--hf)}.t-rx{color:var(--bc)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+td:first-child{font-weight:700;min-width:120px}
+.yes{color:var(--ok);font-weight:700}.no{color:var(--red);font-weight:700}
+.feat{display:grid;grid-template-columns:1fr;gap:8px}@media(min-width:700px){.feat{grid-template-columns:1fr 1fr}}
+.feat div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.feat b{display:block}
+input[type=search],input[type=text],select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+textarea{min-height:120px;resize:vertical}
+label{display:block;font-weight:700;margin:10px 0 4px}
+dl{margin:10px 0 0}.term{border-bottom:1px solid var(--line);padding:8px 0}.term dt{font-weight:700}.term dd{margin:2px 0 0}
+.term:target{background:var(--chip);border-radius:8px;padding:8px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:10px;padding:10px 14px;font:inherit;cursor:pointer;min-height:44px}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+.msg{min-height:1.4em;margin-top:8px;font-size:.92rem}
+.hidden{display:none}
+footer{color:var(--mute);font-size:.82rem;margin-top:26px;text-align:center}
+@media print{.top .topbtns,.btns,#ask{display:none}.card{break-inside:avoid}}
+</style></head><body><div class="wrap">
+<div class="top"><a class="brand" href="/">📡 Danddee Handdee</a><div class="topbtns"><a class="pill" href="/radios/">📻 Radios</a><a class="pill" href="/radios/training/">🎓 Training</a><button class="pill" id="themeBtn" type="button" aria-label="Light or dark theme">🌓 Theme</button></div></div>
+
+<section class="hero"><h1>Radio help in plain words</h1>
+<p>The short answers people ask most: how to bring someone onto the family radios, which radios can talk to each other, what the buttons do, and what the jargon means. Still stuck? Ask Wayne at the bottom.</p>
+<div class="jump"><a href="#add">Add someone</a><a href="#talk">Which radios talk</a><a href="#features">Buttons and features</a><a href="#glossary">Jargon list</a><a href="#ask">Ask a question</a></div></section>
+
+<section class="card" id="add"><h2>How to add someone to the family net</h2>
+<p class="lead">Find the kind of person you are adding. The family net is GMRS <b>Ch 3</b> (memory 1, no tone) with <b>Ch 20</b> (memory 2) as the backup.</p>
+<div class="who">
+<div><h3>Family member here in town</h3><span class="tag t-gmrs">GMRS</span>
+<ol><li>Your GMRS license already covers immediate family, kids and in-laws included, even if they do not live with you. No test, nothing to sign up.</li>
+<li>Hand them a GMRS radio: the GM-5RH (black knob), a GXT1000, or the RA87 in the car.</li>
+<li>Set it to Ch 3. On the GM-5RH, one-touch pairing copies the setup from a radio that is already done.</li>
+<li>Do a radio check: "This is [your call sign], radio check." They answer. Then show them Ch 20.</li>
+<li>Add them to the check-in time on the family card.</li></ol></div>
+<div><h3>A neighbor with a store walkie-talkie</h3><span class="tag t-gmrs">FRS</span>
+<ol><li>No license needed on their side. Store radios (FRS) share channels 1 to 7 with GMRS.</li>
+<li>Set their radio to channel 3 with the privacy code off (code 0 or "off"). A code on their side would hide the family from them.</li>
+<li>Agree on a time to listen, then do a radio check.</li>
+<li>Their radios are low power, so expect a few blocks, not across town.</li></ol></div>
+<div><h3>Someone who wants the ham radios</h3><span class="tag t-ham">Ham</span>
+<ol><li>They need their own ham license. The first one, Technician, is a multiple-choice test; kids pass it all the time.</li>
+<li>Until then, they can talk on a ham radio only with a licensed person right there with them.</li>
+<li>Once they have a call sign, load the same ham channel plan into their radio (memory 1 is 146.520, memory 3 is the Usery Pass repeater).</li>
+<li>The RT-910 is a good first radio: it can only transmit on ham channels.</li></ol></div>
+<div><h3>Digital (DMR) on the DM-32UV</h3><span class="tag t-ham">Ham + DMR</span>
+<ol><li>They need a ham license first, then a free DMR ID from RadioID.net (up to a day).</li>
+<li>Add their ID as a contact in the codeplug, or just meet on an agreed talkgroup.</li>
+<li>Do a Parrot test, then call each other on the talkgroup.</li></ol></div>
+<div><h3>Family back East (PA, MD)</h3><span class="tag t-hf">HF</span><span class="tag t-ham">DMR</span>
+<ol><li>GMRS will not reach that far. Two ways do:</li>
+<li>HF: the X6100 at a scheduled time and frequency. They need a ham license and an HF radio, or a listen-only receiver to hear you.</li>
+<li>DMR: if they get a ham license, a DMR radio and a home hotspot, you meet on a talkgroup you agree on. This one uses the internet.</li></ol></div>
+<div><h3>A kid</h3><span class="tag t-gmrs">GMRS</span>
+<ol><li>Covered by the family GMRS license. Give them a GMRS radio on Ch 3.</li>
+<li>Teach three things: listen first, hold the button and pause before talking, let go to listen.</li>
+<li>Practice one check-in inside and one outside the house.</li></ol></div>
+</div></section>
+
+<section class="card" id="talk"><h2>Which radios talk to which</h2>
+<p class="lead">Rule of thumb: radios only talk to their own kind. GMRS talks to GMRS and store radios. Ham talks to ham. Digital (DMR) talks only to digital. HF talks to HF far away.</p>
+<div class="tw"><table>
+<thead><tr><th>If you hold</th><th>Talks with</th><th>Can only listen to</th><th>Cannot reach</th></tr></thead>
+<tbody>
+<tr><td><span class="tag t-gmrs">GMRS</span><br>GM-5RH handheld</td><td>GXT1000, RA87, store radios on Ch 3. The RT97 if its label says GMRS.</td><td>Weather</td><td>Any ham or digital radio</td></tr>
+<tr><td><span class="tag t-gmrs">GMRS</span><br>GXT1000 pair</td><td>GM-5RH, RA87, store radios on Ch 3</td><td>Weather</td><td>Any repeater (it has no repeater mode), ham radios</td></tr>
+<tr><td><span class="tag t-gmrs">GMRS</span><br>RA87 car / house</td><td>GM-5RH, GXT1000, store radios on Ch 3. The RT97 if GMRS.</td><td>Nothing extra (no weather)</td><td>Ham radios, DM-32UV</td></tr>
+<tr><td><span class="tag t-ham">Ham</span><br>TD-H3, AR-152, 5RH PRO, RT-910, UV-32</td><td>Each other, the UV-5R and the DM-32UV on analog. Valley ham repeaters. The RT97 if its label says V/U.</td><td>GMRS channels, weather, FM news</td><td>Talking to GMRS radios, digital (DMR)</td></tr>
+<tr><td><span class="tag t-ham">Ham</span><br>UV-5R</td><td>The other ham handhelds and the DM-32UV on analog. Usery Pass repeater.</td><td>Family Ch 3 and Ch 20 (memories 6 and 7), weather, FM news</td><td>Talking on GMRS, digital (DMR)</td></tr>
+<tr><td><span class="tag t-ham">Ham + DMR</span><br>DM-32UV</td><td>Analog: the other ham radios. Digital: other DMR radios, hotspots and DMR repeaters.</td><td>Weather, FM news, airband</td><td>GMRS radios (RA87, GM-5RH, GXT1000)</td></tr>
+<tr><td><span class="tag t-hf">HF</span><br>X6100</td><td>HF ham stations across the state and the country</td><td>Shortwave, AM</td><td>The local handhelds (different band)</td></tr>
+<tr><td><span class="tag t-rx">RX</span><br>PL-330, ER310</td><td>Nobody. They never transmit.</td><td>HF and shortwave (PL-330), weather alerts (ER310), AM / FM news</td><td>Talking to anyone</td></tr>
+<tr><td><span class="tag t-gmrs">FRS</span><br>Store walkie-talkies</td><td>Our GMRS radios on Ch 3 (channels 1 to 7 are shared)</td><td>-</td><td>Repeaters, ham radios</td></tr>
+<tr><td>PoC radio<br><span class="sm">not in our kit</span></td><td>Only other PoC radios on the same service, over cell or Wi-Fi</td><td>-</td><td>Every radio above</td></tr>
+</tbody></table></div>
+<p class="sm">The full drawing is on the <a href="/radios/#connect">radios page</a>. The family channel plan, memory by memory, is in the <a href="/radios/#plan">channel plan</a>.</p>
+</section>
+
+<section class="card" id="features"><h2>Buttons and features, in plain words</h2>
+<p class="lead">Most handhelds have the same handful of buttons, just named a little differently. If a radio's own page says something different, go by that page.</p>
+<div class="feat">
+<div><b>PTT (side button)</b>Hold to talk, let go to listen. Wait half a second after pressing before you speak.</div>
+<div><b>VFO/MR</b>Switches between typing in a frequency (VFO) and picking a saved channel (MR). Most of the time you want saved channels.</div>
+<div><b>A/B and dual watch</b>Shows two channels at once. You only talk on the one with the arrow next to it.</div>
+<div><b>MENU and EXIT</b>Menu opens settings and saves them. Exit backs out without changing anything.</div>
+<div><b>Squelch (SQL)</b>The hiss filter. Turn it up until the hiss stops, no higher.</div>
+<div><b>Monitor (MONI)</b>Opens the squelch for a moment so you can hear a weak voice. On some radios it is also the flashlight.</div>
+<div><b>Scan</b>Hops through channels and stops when someone talks. Press talk or Exit to stop.</div>
+<div><b>Power H / L</b>High or low transmit power. Start on low: it saves battery and is enough nearby.</div>
+<div><b>Tone</b>A hidden hum that unlocks a repeater or keeps your radio quiet until your group talks. It is not privacy.</div>
+<div><b>Key lock</b>Stops the buttons changing in a pocket. Usually hold # or the lock key.</div>
+<div><b>NOAA weather</b>Listen-only weather broadcast. 162.550 here. Some radios can sound an alert.</div>
+<div><b>VOX</b>Hands-free talk. It also picks up wind and the TV, so leave it off unless you use a headset.</div>
+<div><b>Alarm / SOS key</b>A loud siren. On some radios it can also transmit, so set it to sound on the radio only.</div>
+<div><b>Scramble / privacy codes</b>Not real privacy, and not allowed on ham. Leave them off so the family can hear each other.</div>
+</div></section>
+
+<section class="card" id="glossary"><h2>Jargon list</h2>
+<p class="lead">Type a word to find it. Every page's cliff notes link here.</p>
+<label for="gq" class="sm" style="font-weight:400">Find a word</label>
+<input type="search" id="gq" placeholder="repeater, tone, simplex..." autocomplete="off">
+<dl id="gl"><div class="term" id="g-analog"><dt>Analog (FM)</dt><dd>Normal voice radio, the kind every handheld here speaks. Any analog radio on the same channel hears you.</dd></div><div class="term" id="g-aprs"><dt>APRS</dt><dd>Sending your location by radio so it shows on a public map. The DM-32UV does the digital kind only.</dd></div><div class="term" id="g-band"><dt>Band</dt><dd>A range of radio frequencies, like one street with many house numbers. 2 m, 70 cm and GMRS are bands.</dd></div><div class="term" id="g-bandwidth"><dt>Bandwidth (wide / narrow)</dt><dd>How wide your signal is. Arizona ham repeaters use wide. Set it wrong and you sound quiet and thin.</dd></div><div class="term" id="g-callsign"><dt>Call sign</dt><dd>Your license ID, like W7XXX. Say it every 10 minutes on ham, every 15 on GMRS, and when you finish.</dd></div><div class="term" id="g-channel"><dt>Channel / memory</dt><dd>A saved spot in the radio holding a frequency and its settings, so you pick "3" instead of typing numbers.</dd></div><div class="term" id="g-chirp"><dt>CHIRP</dt><dd>Free computer software that programs a radio's channels all at once through a cable.</dd></div><div class="term" id="g-codeplug"><dt>Codeplug</dt><dd>The whole saved setup file for a digital radio: your ID, contacts, channels and zones.</dd></div><div class="term" id="g-colorcode"><dt>Color code (CC)</dt><dd>A number from 0 to 15 that works like a tone for digital radio. Both ends must match. Most use CC1.</dd></div><div class="term" id="g-cps"><dt>CPS</dt><dd>The maker's computer program for setting up a radio (the DM-32UV uses one).</dd></div><div class="term" id="g-dmr"><dt>DMR</dt><dd>Digital radio. Talks only to other DMR radios, using talkgroups, color codes and time slots.</dd></div><div class="term" id="g-dmrid"><dt>DMR ID</dt><dd>A free 7-digit number tied to your ham call sign, from RadioID.net. Digital radios need it.</dd></div><div class="term" id="g-dualwatch"><dt>Dual watch (A/B)</dt><dd>Listening to two channels at once. You still talk only on the one that is selected.</dd></div><div class="term" id="g-frs"><dt>FRS</dt><dd>Store-bought walkie-talkies. No license. They share channels 1 to 7 with GMRS, so they can talk to our family radios on Ch 3.</dd></div><div class="term" id="g-general"><dt>General</dt><dd>The second ham license. Opens most long-distance HF voice.</dd></div><div class="term" id="g-gmrs"><dt>GMRS</dt><dd>The family radio service. One $35 FCC license, no test, covers your immediate family for 10 years.</dd></div><div class="term" id="g-ham"><dt>Ham (amateur radio)</dt><dd>Radio for licensed operators. Each person passes a test and gets a call sign. Reaches across the Valley through repeaters.</dd></div><div class="term" id="g-hf"><dt>HF</dt><dd>Long-distance radio that bounces off the upper sky. Can reach Arizona-wide or the East Coast with no towers. The X6100 is our HF radio.</dd></div><div class="term" id="g-hotspot"><dt>Hotspot</dt><dd>A small box on home Wi-Fi that links a digital radio to the internet network, so you can use DMR with no repeater nearby.</dd></div><div class="term" id="g-kerchunk"><dt>Kerchunk</dt><dd>Pressing talk for a second to see if a repeater answers. Do it once, not over and over.</dd></div><div class="term" id="g-net"><dt>Net</dt><dd>A scheduled on-air check-in run by one person. Listen, wait your turn, give your call sign.</dd></div><div class="term" id="g-noaa"><dt>NOAA weather</dt><dd>The government weather broadcast, 162.550 here. Listen-only, anyone can use it.</dd></div><div class="term" id="g-nvis"><dt>NVIS</dt><dd>Aiming HF almost straight up so it comes down within a few hundred miles. Covers Arizona behind the mountains.</dd></div><div class="term" id="g-offset"><dt>Offset (shift)</dt><dd>A repeater listens on one frequency and talks on another. The offset is the gap: 0.6 MHz on 2 m, 5 MHz on 70 cm and GMRS. It has a + or − direction.</dd></div><div class="term" id="g-over"><dt>Over</dt><dd>One turn of talking. Keep them short and leave a gap so others can get in.</dd></div><div class="term" id="g-parrot"><dt>Parrot</dt><dd>A digital test that plays your voice back to you a few seconds later. If you hear yourself, your setup works.</dd></div><div class="term" id="g-poc"><dt>PoC radio</dt><dd>Push-to-talk over cellular. Looks like a walkie-talkie but runs on the phone network or Wi-Fi, and talks only to other PoC radios on the same service. Not in our kit, and it does not talk to any radio here.</dd></div><div class="term" id="g-power"><dt>Power (H / L, watts)</dt><dd>How strong you transmit. Start on low. Height and a better antenna help more than more watts.</dd></div><div class="term" id="g-ptt"><dt>PTT</dt><dd>Push to talk: the button on the side. Hold to talk, let go to listen.</dd></div><div class="term" id="g-repeater"><dt>Repeater</dt><dd>A radio on a high spot that hears you and re-sends your voice farther. Needs the right offset and tone.</dd></div><div class="term" id="g-reverse"><dt>Reverse</dt><dd>Listening on the repeater's input. If you can hear the other person there, you can talk direct without the repeater.</dd></div><div class="term" id="g-rx"><dt>RX / receive only</dt><dd>Listen only. A radio or channel marked RX must never be used to talk.</dd></div><div class="term" id="g-scan"><dt>Scan</dt><dd>The radio hops through channels and stops when someone talks.</dd></div><div class="term" id="g-simplex"><dt>Simplex</dt><dd>Radio to radio on one channel, with no repeater. Always works within range, even when everything else is down.</dd></div><div class="term" id="g-squelch"><dt>Squelch (SQL)</dt><dd>The hiss filter. Turn it up until the hiss just goes quiet. Too high and you miss weak voices.</dd></div><div class="term" id="g-ssb"><dt>SSB</dt><dd>A voice mode used on HF. It goes far on little power. LSB below 10 MHz, USB above.</dd></div><div class="term" id="g-swr"><dt>SWR</dt><dd>A test that your antenna and cable are working. Under 1.5 is great, over 2 means fix it before high power.</dd></div><div class="term" id="g-talkgroup"><dt>Talkgroup (TG)</dt><dd>On digital radio, the group you are talking to, like a chat room. Arizona is TG 3104.</dd></div><div class="term" id="g-technician"><dt>Technician</dt><dd>The first ham license. Opens the local ham bands and repeaters.</dd></div><div class="term" id="g-timeslot"><dt>Time slot (TS1 / TS2)</dt><dd>One digital channel carries two separate lanes. Your radio and the repeater must use the same one.</dd></div><div class="term" id="g-tone"><dt>Tone (CTCSS, DCS, PL)</dt><dd>A hidden hum under your voice. It unlocks a repeater, or keeps your radio quiet until your group talks. It does not make you private.</dd></div><div class="term" id="g-tot"><dt>TOT (time-out timer)</dt><dd>Cuts off your transmit after a set time so a stuck talk button does not tie up the channel.</dd></div><div class="term" id="g-vfomr"><dt>VFO / MR</dt><dd>VFO is typing in a frequency. MR is picking a saved channel. The VFO/MR key switches between them.</dd></div><div class="term" id="g-bands-named"><dt>VHF, UHF, 2 m, 70 cm</dt><dd>Names for ham bands. 2 m is about 144 to 148 MHz, 70 cm is about 420 to 450 MHz. The names are rough wave sizes.</dd></div><div class="term" id="g-vox"><dt>VOX</dt><dd>Hands-free talk: the radio transmits when it hears sound. It also keys up on wind, kids and the TV, so leave it off.</dd></div><div class="term" id="g-zone"><dt>Zone</dt><dd>A folder of channels on a digital radio. The knob scrolls through one zone at a time.</dd></div></dl>
+<p class="sm hidden" id="gnone">No match. Try a shorter word, or ask below.</p>
+</section>
+
+<section class="card" id="ask"><h2>Ask Wayne a question</h2>
+<p class="lead">Type your question and it opens in your own text or email app, ready to send. Nothing is sent from this page and nothing is stored anywhere but your own phone.</p>
+<label for="qname">Your name</label><input type="text" id="qname" autocomplete="name">
+<label for="qtopic">What it is about</label>
+<select id="qtopic"><option>General question</option><option>Adding someone to the family net</option><option>Which radios talk to which</option><option>GM-5RH or GXT1000 (family radios)</option><option>RA87 (car / house)</option><option>DM-32UV (digital)</option><option>UV-5R</option><option>Ham handhelds</option><option>Repeater / RT97</option><option>Licensing</option><option>Something on the site is confusing</option></select>
+<label for="qtext">Your question</label><textarea id="qtext" placeholder="Example: My radio shows Ch 3 but I can't hear anyone. What do I check?"></textarea>
+<div class="btns"><button class="btn pri" type="button" id="qsms">💬 Text it</button><button class="btn" type="button" id="qmail">✉️ Email it</button><button class="btn" type="button" id="qcopy">📋 Copy it</button><button class="btn" type="button" id="qclear">Clear</button></div>
+<p class="msg" id="qmsg" role="status"></p>
+<p class="sm" id="qhint"></p>
+</section>
+
+<footer>Danddee Handdee · www.ybcy.app/radios/help/ · Plain-words help for the family radio kit. Where a radio in your hand differs from this page, the radio wins.</footer>
+</div>
+<script>
+(function(){
+var ASK_TEXT_TO='';   // Wayne: put the phone number for questions here, digits only, e.g. '15551234567'
+var ASK_EMAIL_TO='';  // Wayne: put the email address for questions here
+var d=document.documentElement;
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+var t=ls('hd-theme');if(t==='dark'||t==='light')d.setAttribute('data-theme',t);
+document.getElementById('themeBtn').onclick=function(){var n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);ls('hd-theme',n)};
+// glossary filter
+var gq=document.getElementById('gq'),terms=[].slice.call(document.querySelectorAll('#gl .term')),gnone=document.getElementById('gnone');
+gq.addEventListener('input',function(){var q=gq.value.trim().toLowerCase(),n=0;terms.forEach(function(el){var hit=!q||el.textContent.toLowerCase().indexOf(q)>-1;el.style.display=hit?'':'none';if(hit)n++});gnone.classList.toggle('hidden',n>0)});
+// ask box
+var nm=document.getElementById('qname'),tp=document.getElementById('qtopic'),tx=document.getElementById('qtext'),msg=document.getElementById('qmsg');
+var KEY='radio-ask-draft';
+try{var dr=JSON.parse(ls(KEY)||'{}');if(dr.n)nm.value=dr.n;if(dr.t)tx.value=dr.t;if(dr.p)tp.value=dr.p}catch(e){}
+var from=null;try{from=new URLSearchParams(location.search).get('from')}catch(e){}
+if(from){from=from.slice(0,60);var o=document.createElement('option');o.textContent='Page: '+from;tp.insertBefore(o,tp.firstChild);tp.value=o.textContent}
+function save(){ls(KEY,JSON.stringify({n:nm.value,t:tx.value,p:tp.value}))}
+[nm,tx,tp].forEach(function(el){el.addEventListener('input',save);el.addEventListener('change',save)});
+function body(){return 'Radio question'+(nm.value.trim()?' from '+nm.value.trim():'')+'\nAbout: '+tp.value+'\n\n'+tx.value.trim()}
+function ready(){if(!tx.value.trim()){msg.textContent='Type your question first.';tx.focus();return false}return true}
+document.getElementById('qhint').textContent=(ASK_TEXT_TO||ASK_EMAIL_TO)?'It goes to Wayne. You still press Send in your own app.':'Your phone will ask who to send it to. Pick Wayne, then press Send.';
+document.getElementById('qsms').onclick=function(){if(!ready())return;location.href='sms:'+ASK_TEXT_TO+'?&body='+encodeURIComponent(body());msg.textContent='Opening your text app…'};
+document.getElementById('qmail').onclick=function(){if(!ready())return;location.href='mailto:'+ASK_EMAIL_TO+'?subject='+encodeURIComponent('Radio question: '+tp.value)+'&body='+encodeURIComponent(body());msg.textContent='Opening your email app…'};
+document.getElementById('qcopy').onclick=function(){if(!ready())return;var s=body();function done(){msg.textContent='Copied. Paste it into a text or email to Wayne.'}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(done,fb)}else fb();
+ function fb(){var a=document.createElement('textarea');a.value=s;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){msg.textContent='Could not copy. Select the text and copy it by hand.'}document.body.removeChild(a)}};
+document.getElementById('qclear').onclick=function(){tx.value='';save();msg.textContent='Cleared.'};
+})();
+</script>
+</body></html>

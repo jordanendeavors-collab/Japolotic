@@ -101,15 +101,29 @@ figcaption{font-size:.82rem;color:var(--mute);margin-top:4px}
 .chkbox .sm{margin:0 0 4px}
 .dia{margin:10px 0}.dia svg{min-width:560px}
 .card ol>li::marker{font-weight:700;color:var(--navy)}
+
+/* cliff notes */
+.cliff{margin:6px 0 14px;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:10px;background:var(--chip);color:var(--ink)}
+.cliff>summary{cursor:pointer;padding:9px 12px;font-weight:700;min-height:44px;display:flex;align-items:center;gap:6px;list-style:none;font-family:Calibri,Arial,sans-serif;font-size:.95rem}
+.cliff>summary::-webkit-details-marker{display:none}
+.cliff>summary::after{content:'+';margin-left:auto;font-size:1.2rem;line-height:1;opacity:.7}
+.cliff[open]>summary::after{content:'\2212'}
+.cliff>p{margin:0;padding:0 12px 10px;font-size:.97rem;line-height:1.5}
+.cliff>p.cliff-f{font-size:.84rem;padding-bottom:10px;opacity:.85}
+.cliffbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0;padding:8px 10px;border:1px dashed var(--gold);border-radius:12px;background:var(--card);color:var(--ink);font-size:.9rem}
+.cliffbar b{margin-right:4px}
+.cliffbar button,.cliffbar a{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:99px;padding:6px 11px;font:inherit;font-size:.86rem;cursor:pointer;text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+@media print{.cliff{break-inside:avoid}.cliffbar{display:none}}
 </style></head><body><div class="wrap">
 <div class="top"><a class="brand" href="/">📡 Danddee Handdee</a>
 <div class="topbtns"><a class="pill" href="/radios/">📻 Radios</a><a class="pill" href="/radios/training/">🎓 Training</a><a class="pill" href="/radios/dm32uv/">DM-32UV SOP</a><button class="pill" id="themeBtn" type="button" aria-label="Light or dark theme">🌓</button></div></div>
 <section class="hero"><h1>Baofeng UV-5R: setup and use</h1><p>The classic dual-band ham handheld: 2 m and 70 cm FM, about 4 W, keypad or CHIRP programming. This SOP runs in the order you do the job: know what it is, charge, learn the keys, set it up, load our channels, then daily use and fixes.</p>
 <p class="sm" style="color:#fff;opacity:.9">Button map and Show me / Test me drills: <a style="color:#fff" href="/radios/#u-uv5r">practice on the radios page</a>.</p>
 <div class="req">Requirement: an amateur radio license (Technician or higher) before you transmit. Without one, it is a listen-only radio.</div></section>
+<div class="cliffbar" role="group" aria-label="Cliff notes"><b>📝 Cliff notes</b><button type="button" data-c="open">Open all</button><button type="button" data-c="close">Close all</button><a href="/radios/help/">Plain-words help</a><a href="/radios/help/#glossary">Jargon list</a><a href="/radios/help/?from=UV-5R#ask">❓ Ask Wayne</a></div>
 <section class="card"><h2>Steps</h2><div class="toc"><a class="pill" href="#what">1. What it is, and what it is not</a><a class="pill" href="#setup">2. Out of the box</a><a class="pill" href="#keys">3. The keys</a><a class="pill" href="#menu">4. The menu numbers</a><a class="pill" href="#ours">5. Our settings</a><a class="pill" href="#keypad">6. Save a channel from the keypad</a><a class="pill" href="#chirp">7. Program with CHIRP</a><a class="pill" href="#plan">8. Load our channel plan</a><a class="pill" href="#daily">9. Daily use</a><a class="pill" href="#trouble">10. Troubleshooting</a><a class="pill" href="#care">11. Care and the monthly check</a></div></section>
 
-<section class="card" id="what"><h2>1. What it is, and what it is not</h2>
+<section class="card" id="what"><h2>1. What it is, and what it is not</h2><details class="cliff"><summary>📝 Cliff notes</summary><p>This is a ham radio. With a license it works the ham channels, and anyone can use it to listen to weather, FM news and family Ch 3 and Ch 20. It must never talk on the family GMRS channels, and it cannot do digital.</p><p class="cliff-f"><a href="/radios/help/#glossary">Jargon list</a> · <a href="/radios/help/?from=UV-5R#ask">Ask a question</a></p></details>
 <p>The label on ours reads <b>Baofeng Amateur Radio, Model UV-5R, DC 7.4 V, FCC ID 2AJGM-UV5R</b>. Amateur Radio is the key word. It is a ham radio.</p>
 <figure><img loading="lazy" src="../img/uv5r-label.jpg" alt="Label under the battery of our UV-5R, serial number removed" data-cap="Label under the battery of our UV-5R. Serial number removed for the web."><figcaption>Label under the battery of our UV-5R. Serial number removed for the web.</figcaption></figure>
 <div class="tw"><table class="ctl"><thead><tr><th>Job</th><th>UV-5R</th></tr></thead><tbody>
@@ -131,7 +145,7 @@ figcaption{font-size:.82rem;color:var(--mute);margin-top:4px}
 </svg></div></div>
 <div class="warn">Keypad entry will let a UV-5R transmit almost anywhere from 136 to 174 and 400 to 520 MHz. The license and the FCC only allow ham bands. Our channel plan keeps every transmit memory inside the ham bands and sets the GMRS memories to receive only.</div></section>
 
-<section class="card" id="setup"><h2>2. Out of the box</h2><ol>
+<section class="card" id="setup"><h2>2. Out of the box</h2><details class="cliff"><summary>📝 Cliff notes</summary><p>Click the battery on, charge it 4 to 5 hours (red is charging, green is full), screw on the antenna, and turn the top knob to switch on. If you will use CHIRP, do not change anything else yet.</p><p class="cliff-f"><a href="/radios/help/#glossary">Jargon list</a> · <a href="/radios/help/?from=UV-5R#ask">Ask a question</a></p></details><ol>
 <li>Slide the battery onto the back until it clicks. To take it off, press the latch at the bottom and slide it down.</li>
 <li>Charge it full before first use. Stand the radio in the desktop cradle: red light while charging, green when full. A full charge takes about 4 to 5 hours.</li>
 <li>Screw the antenna onto the SMA jack, hand tight. Never transmit without an antenna.</li>
@@ -140,7 +154,7 @@ figcaption{font-size:.82rem;color:var(--mute);margin-top:4px}
 <li>If you plan to use CHIRP, do not change anything else yet. Read the radio first and save that file (step 7).</li></ol>
 <div class="callout">The UV-5R has many look-alikes (UV-5RA, UV-5R Plus, 5R+). Menus are close but not always the same. The label under the battery is the truth.</div></section>
 
-<section class="card" id="keys"><h2>3. The keys</h2>
+<section class="card" id="keys"><h2>3. The keys</h2><details class="cliff"><summary>📝 Cliff notes</summary><p>PTT is the talk button: hold to talk, let go to listen. VFO/MR switches between typing a frequency and picking a saved channel. A/B picks the top or bottom line. MONI is the flashlight, and holding it lets you hear weak signals. Hold # to lock the keys.</p><p class="cliff-f"><a href="/radios/help/#glossary">Jargon list</a> · <a href="/radios/help/?from=UV-5R#ask">Ask a question</a></p></details>
 <div class="tw"><table class="ctl"><thead><tr><th>Key</th><th>Press</th><th>Hold</th></tr></thead><tbody>
 <tr><td>Top knob</td><td>Power on / off and volume</td><td></td></tr>
 <tr><td>Flashlight</td><td>The LED on top. MONI turns it on</td><td></td></tr>
@@ -158,7 +172,7 @@ figcaption{font-size:.82rem;color:var(--mute);margin-top:4px}
 <tr><td># (lock)</td><td></td><td>Lock or unlock the keypad</td></tr>
 <tr><td>Side jack</td><td colspan="2">Kenwood 2-pin: speaker mic, earpiece, or the CHIRP programming cable</td></tr></tbody></table></div></section>
 
-<section class="card" id="menu"><h2>4. The menu numbers</h2>
+<section class="card" id="menu"><h2>4. The menu numbers</h2><details class="cliff"><summary>📝 Cliff notes</summary><p>To change a setting: press MENU, type its number, press MENU, use the arrows, press MENU to save and EXIT to leave. These are the common numbers; if your radio shows something different, go by the radio.</p><p class="cliff-f"><a href="/radios/help/#glossary">Jargon list</a> · <a href="/radios/help/?from=UV-5R#ask">Ask a question</a></p></details>
 <p>Press <span class="key">MENU</span>, type the number, press <span class="key">MENU</span> to open it, use <span class="key">▲</span> <span class="key">▼</span> to change, <span class="key">MENU</span> to save, <span class="key">EXIT</span> to leave. These are the common UV-5R numbers. If yours differ, the radio wins.</p>
 <div class="tw"><table class="ctl"><thead><tr><th>No.</th><th>Name</th><th>What it does</th></tr></thead><tbody>
 <tr><td>0</td><td>SQL</td><td>Squelch level 0–9. Higher hides weak signals</td></tr>
@@ -187,7 +201,7 @@ figcaption{font-size:.82rem;color:var(--mute);margin-top:4px}
 <tr><td>40</td><td>RESET</td><td>Factory reset (VFO or ALL)</td></tr></tbody></table></div>
 <details><summary>The rest (15–20, 29–31, 33–34, 36–38)</summary><p class="sm">15 ANI-ID, 16 DTMFST, 17 S-CODE, 18 SC-REV (scan resume), 19 PTT-ID, 20 PTT-LT, 29 WT-LED, 30 RX-LED, 31 TX-LED (backlight colors), 33 BAND, 34 TDR-AB, 36 RP-STE, 37 RPT-RL, 38 PONMSG. Leave them at factory unless a step here says otherwise.</p></details></section>
 
-<section class="card" id="ours"><h2>5. Our settings</h2>
+<section class="card" id="ours"><h2>5. Our settings</h2><details class="cliff"><summary>📝 Cliff notes</summary><p>Set these once so every UV-5R works the same: squelch 3, low power to start, wide FM, a 60-second talk limit, keypad auto-lock on, and the alarm set to beep on the radio only, never transmit.</p><p class="cliff-f"><a href="/radios/help/#glossary">Jargon list</a> · <a href="/radios/help/?from=UV-5R#ask">Ask a question</a></p></details>
 <p>Set these once so every UV-5R in the family behaves the same.</p>
 <div class="tw"><table class="ctl"><thead><tr><th>Menu</th><th>Set to</th><th>Why</th></tr></thead><tbody>
 <tr><td>0 SQL</td><td>3</td><td>Quiet, still hears normal signals</td></tr>
@@ -201,7 +215,7 @@ figcaption{font-size:.82rem;color:var(--mute);margin-top:4px}
 <tr><td>32 AL-MOD</td><td>SITE</td><td>The alarm sounds on the radio only, it does not transmit</td></tr>
 <tr><td>39 ROGER</td><td>OFF</td><td>No beep at the end of each over</td></tr></tbody></table></div></section>
 
-<section class="card" id="keypad"><h2>6. Save a channel from the keypad</h2>
+<section class="card" id="keypad"><h2>6. Save a channel from the keypad</h2><details class="cliff"><summary>📝 Cliff notes</summary><p>Use this in the field when you do not have a computer. A plain channel takes one save. A repeater takes two saves on the same channel number: first the listen frequency, then the talk frequency, plus the tone 162.2.</p><p class="cliff-f"><a href="/radios/help/#glossary">Jargon list</a> · <a href="/radios/help/?from=UV-5R#ask">Ask a question</a></p></details>
 <p>Use this in the field. At home, CHIRP (step 7) is faster and names the channels.</p>
 <h3>Simplex (no repeater): 146.520</h3><ol>
 <li>Press <span class="key">VFO/MR</span> until you see a frequency (VFO mode). Press <span class="key">A/B</span> so the arrow is on the top line.</li>
@@ -217,7 +231,7 @@ figcaption{font-size:.82rem;color:var(--mute);margin-top:4px}
 <li>Press <span class="key">VFO/MR</span> for channel mode, go to 3, key up for a second and let go. A short tail means the repeater heard you.</li></ol>
 <h3>NOAA weather (receive)</h3><p>Same as simplex: type <span class="key">1</span><span class="key">6</span><span class="key">2</span><span class="key">5</span><span class="key">5</span><span class="key">0</span> and save to channel 4. Do not transmit on it. In CHIRP, set it to receive only.</p></section>
 
-<section class="card" id="chirp"><h2>7. Program with CHIRP</h2><ol>
+<section class="card" id="chirp"><h2>7. Program with CHIRP</h2><details class="cliff"><summary>📝 Cliff notes</summary><p>CHIRP is free computer software that loads all the channels at once and names them. Download from the radio first and save that as the factory backup. Set the GMRS and weather rows so the radio cannot transmit on them.</p><p class="cliff-f"><a href="/radios/help/#glossary">Jargon list</a> · <a href="/radios/help/?from=UV-5R#ask">Ask a question</a></p></details><ol>
 <li>Get the cable: USB to Kenwood 2-pin. One with an FTDI chip saves you a night of driver trouble.</li>
 <li>Install CHIRP (the "next" build) on the PC from chirpmyradio.com.</li>
 <li>Radio off. Plug the cable into the side jack and push hard until it clicks in fully. A half-seated plug is the number one reason it fails.</li>
@@ -228,7 +242,7 @@ figcaption{font-size:.82rem;color:var(--mute);margin-top:4px}
 <li>Radio, Upload To Radio. Wait for it to finish, then switch the radio off and on and check channels 1 to 7.</li></ol>
 <div class="callout">"Radio did not respond": reseat the plug, check the COM port, try another USB port, and make sure the radio is on. Cheap cables with a fake Prolific chip often need an older driver or a new cable.</div></section>
 
-<section class="card" id="plan"><h2>8. Load our channel plan</h2>
+<section class="card" id="plan"><h2>8. Load our channel plan</h2><details class="cliff"><summary>📝 Cliff notes</summary><p>Same channel numbers as every ham radio here: 1 and 2 are the calling channels, 3 is the Usery Pass repeater, 4 and 5 are weather, and 6 and 7 let you hear family Ch 3 and Ch 20 without talking there.</p><p class="cliff-f"><a href="/radios/help/#glossary">Jargon list</a> · <a href="/radios/help/?from=UV-5R#ask">Ask a question</a></p></details>
 <p>Same numbers as every ham handheld in the kit, so "go to 3" means the same thing on all of them. Channels 6 and 7 let a UV-5R hear the family GMRS net without transmitting on it.</p>
 <div class="tw"><table class="ctl"><thead><tr><th>Mem</th><th>Name</th><th>Freq</th><th>Duplex / offset</th><th>Tone</th><th>Use</th></tr></thead><tbody>
 <tr><td>1</td><td>2M CALL</td><td>146.520</td><td>none</td><td>none</td><td>2 m simplex calling</td></tr>
@@ -240,7 +254,7 @@ figcaption{font-size:.82rem;color:var(--mute);margin-top:4px}
 <tr><td>7</td><td>FAM CH20</td><td>462.675</td><td>off (receive only)</td><td>none</td><td>Hear family GMRS Ch 20</td></tr></tbody></table></div>
 <p class="sm">Set Mode to FM (wide) on all seven. Channels 6 and 7 need CHIRP, because the keypad cannot make a receive-only channel.</p></section>
 
-<section class="card" id="daily"><h2>9. Daily use</h2><ol>
+<section class="card" id="daily"><h2>9. Daily use</h2><details class="cliff"><summary>📝 Cliff notes</summary><p>Pick the channel, listen first, hold PTT, pause, talk, let go. Say your call sign every 10 minutes. To hear the family net go to channel 6; to answer, pick up a GMRS radio. Weather is on 4 or 5.</p><p class="cliff-f"><a href="/radios/help/#glossary">Jargon list</a> · <a href="/radios/help/?from=UV-5R#ask">Ask a question</a></p></details><ol>
 <li><b>Talk:</b> channel mode, pick the channel, listen first. Hold PTT, wait a beat, talk with the radio a couple of inches from your mouth, let go to listen. Say your call sign at the start and at least every 10 minutes.</li>
 <li><b>Scan:</b> hold <span class="key">* SCAN</span>. It stops on activity. Press <span class="key">EXIT</span> to stop.</li>
 <li><b>Hear the family net:</b> go to channel 6. You hear Ch 3. To answer, pick up a GMRS radio.</li>
@@ -250,7 +264,7 @@ figcaption{font-size:.82rem;color:var(--mute);margin-top:4px}
 <li><b>Lock the keys:</b> hold <span class="key">#</span>.</li></ol>
 <div class="warn">The label says this radio is for occupational use to meet FCC RF exposure rules. In plain terms: keep the antenna a couple of inches from your face and body, keep overs short, and use low power when it is enough.</div></section>
 
-<section class="card" id="trouble"><h2>10. Troubleshooting</h2><div class="tw"><table class="ctl"><thead><tr><th>Symptom</th><th>Check first</th><th>Then</th></tr></thead><tbody>
+<section class="card" id="trouble"><h2>10. Troubleshooting</h2><details class="cliff"><summary>📝 Cliff notes</summary><p>Find the problem on the left. No sound? Check volume and squelch. Repeater will not answer? Check tone 162.2 and the + offset. Keys dead? Hold # to unlock.</p><p class="cliff-f"><a href="/radios/help/#glossary">Jargon list</a> · <a href="/radios/help/?from=UV-5R#ask">Ask a question</a></p></details><div class="tw"><table class="ctl"><thead><tr><th>Symptom</th><th>Check first</th><th>Then</th></tr></thead><tbody>
 <tr><td>No sound at all</td><td>Volume, squelch (menu 0)</td><td>Hold MONI to open the squelch</td></tr>
 <tr><td>Repeater won't answer</td><td>Tone 162.2 on transmit, + 600 offset</td><td>Redo the two-pass save; try high power</td></tr>
 <tr><td>Keys do nothing</td><td>Key lock icon</td><td>Hold #</td></tr>
@@ -261,7 +275,7 @@ figcaption{font-size:.82rem;color:var(--mute);margin-top:4px}
 <tr><td>Battery dies fast</td><td>High power, dual watch on</td><td>Low power, TDR off, new battery</td></tr>
 <tr><td>Siren went off</td><td>CALL was held</td><td>Press any key; set menu 32 to SITE</td></tr></tbody></table></div></section>
 
-<section class="card" id="care"><h2>11. Care and the monthly check</h2><div class="chkbox"><p class="sm">Checklist. Ticks are saved on this device.</p><ul class="chk" data-k="hd-chk-uv5r-month"><li><label><input type="checkbox"><span>Charge to full, then store about half charged if it sits</span></label></li><li><label><input type="checkbox"><span>Antenna hand tight on the SMA</span></label></li><li><label><input type="checkbox"><span>Listen on channel 4: weather comes in</span></label></li><li><label><input type="checkbox"><span>Radio check on 146.520 or through Usery Pass (licensed)</span></label></li><li><label><input type="checkbox"><span>CHIRP file current in Drive</span></label></li></ul><button class="btn" type="button" data-reset>Clear ticks</button></div>
+<section class="card" id="care"><h2>11. Care and the monthly check</h2><details class="cliff"><summary>📝 Cliff notes</summary><p>Once a month: charge it, check the antenna is snug, listen to weather on channel 4, do a radio check if you are licensed, and keep the CHIRP file in Drive. A better antenna helps more than high power.</p><p class="cliff-f"><a href="/radios/help/#glossary">Jargon list</a> · <a href="/radios/help/?from=UV-5R#ask">Ask a question</a></p></details><div class="chkbox"><p class="sm">Checklist. Ticks are saved on this device.</p><ul class="chk" data-k="hd-chk-uv5r-month"><li><label><input type="checkbox"><span>Charge to full, then store about half charged if it sits</span></label></li><li><label><input type="checkbox"><span>Antenna hand tight on the SMA</span></label></li><li><label><input type="checkbox"><span>Listen on channel 4: weather comes in</span></label></li><li><label><input type="checkbox"><span>Radio check on 146.520 or through Usery Pass (licensed)</span></label></li><li><label><input type="checkbox"><span>CHIRP file current in Drive</span></label></li></ul><button class="btn" type="button" data-reset>Clear ticks</button></div>
 <p>Worth adding: a better antenna than the stock stubby one, a spare battery, and the FTDI programming cable. A good antenna does more for range than high power.</p></section>
 <footer>Danddee Handdee · www.ybcy.app/radios/uv5r/ · Steps from the common UV-5R manual, CHIRP and our own unit's label. Where a step differs from the radio in your hand, the radio wins.</footer>
 </div>
@@ -279,6 +293,13 @@ document.addEventListener('click',function(e){var im=e.target.closest&&e.target.
 lb.addEventListener('click',function(e){if(e.target!==li)lb.classList.remove('on')});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on')});
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&/ybcy\.app$/.test(location.hostname))navigator.serviceWorker.register('/sw.js',{scope:'/'})}catch(e){}
+})();
+</script>
+<script>
+(function(){var K='hd-cliff';function ls(v){try{if(v===undefined)return localStorage.getItem(K);localStorage.setItem(K,v)}catch(e){return null}}
+function set(o){[].forEach.call(document.querySelectorAll('details.cliff'),function(d){d.open=o})}
+if(ls()==='open')set(true);
+[].forEach.call(document.querySelectorAll('.cliffbar [data-c]'),function(b){b.addEventListener('click',function(){var o=b.getAttribute('data-c')==='open';set(o);ls(o?'open':'closed')})});
 })();
 </script>
 </body></html>

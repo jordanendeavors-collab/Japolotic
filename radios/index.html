@@ -89,6 +89,19 @@ ol,ul{padding-left:1.25em;margin:.3em 0}li{margin:4px 0}
 .btn:focus-visible,.pill:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 footer{color:var(--mute);font-size:.8rem;text-align:center;padding:20px 0}
 @media print{.top,.row,#lb{display:none!important}.card{break-inside:avoid-page}}
+
+/* cliff notes */
+.cliff{margin:6px 0 14px;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:10px;background:var(--chip);color:var(--ink)}
+.cliff>summary{cursor:pointer;padding:9px 12px;font-weight:700;min-height:44px;display:flex;align-items:center;gap:6px;list-style:none;font-family:Calibri,Arial,sans-serif;font-size:.95rem}
+.cliff>summary::-webkit-details-marker{display:none}
+.cliff>summary::after{content:'+';margin-left:auto;font-size:1.2rem;line-height:1;opacity:.7}
+.cliff[open]>summary::after{content:'\2212'}
+.cliff>p{margin:0;padding:0 12px 10px;font-size:.97rem;line-height:1.5}
+.cliff>p.cliff-f{font-size:.84rem;padding-bottom:10px;opacity:.85}
+.cliffbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0;padding:8px 10px;border:1px dashed var(--gold);border-radius:12px;background:var(--card);color:var(--ink);font-size:.9rem}
+.cliffbar b{margin-right:4px}
+.cliffbar button,.cliffbar a{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:99px;padding:6px 11px;font:inherit;font-size:.86rem;cursor:pointer;text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+@media print{.cliff{break-inside:avoid}.cliffbar{display:none}}
 </style></head><body><div class="wrap">
 
 <div class="top"><a class="brand" href="/">📡 Danddee Handdee</a>
@@ -98,14 +111,15 @@ footer{color:var(--mute);font-size:.8rem;text-align:center;padding:20px 0}
 <p>Every radio in the family kit: what it looks like, what each button does, and a practice mode that walks you through real use one step at a time.</p>
 <p class="sm" id="courseLink">The full course (bands, range, licensing, outage plans, drills and the family comms card) is in <a href="training/">Radio Training</a>.</p>
 <p class="sm">New in the kit: full install and use SOPs for the <a href="ra87/">Retevis RA87 GMRS mobile</a> the <a href="dm32uv/">Baofeng DM-32UV DMR handheld</a>, and the <a href="uv5r/">Baofeng UV-5R ham handheld</a>.</p></section>
+<div class="cliffbar" role="group" aria-label="Cliff notes"><b>📝 Cliff notes</b><button type="button" data-c="open">Open all</button><button type="button" data-c="close">Close all</button><a href="/radios/help/">Plain-words help</a><a href="/radios/help/#glossary">Jargon list</a><a href="/radios/help/?from=Radios#ask">❓ Ask Wayne</a></div>
 
-<section class="card" id="kit"><h2>The kit</h2>
+<section class="card" id="kit"><h2>The kit</h2><details class="cliff"><summary>📝 Cliff notes</summary><p>Every radio we own, in one list. Tap a name to jump to its photos, buttons and practice drills. The tag under each name says whether it has been checked against our own radio yet, or is still drawn from the manual.</p><p class="cliff-f"><a href="/radios/help/#glossary">Jargon list</a> · <a href="/radios/help/?from=Radios#ask">Ask a question</a></p></details>
 <p class="sm">Tap a radio to jump to it. The tag under each name says whether it has been checked against our own unit yet.</p>
 <div class="kitgrid" id="kitGrid"></div>
 <div class="row" style="margin-top:12px"><a class="pill" href="#connect">How it all connects</a><a class="pill" href="#repeater">The repeater</a><a class="pill" href="#which">Which radio for what</a><a class="pill" href="#plan">Channel plan</a><a class="pill" href="#ready">Keep it ready</a></div>
 </section>
 
-<section class="card dia" id="connect"><h2>How it all connects</h2>
+<section class="card dia" id="connect"><h2>How it all connects</h2><details class="cliff"><summary>📝 Cliff notes</summary><p>Each color is a different kind of radio path. Orange GMRS is the family layer, blue ham reaches across the Valley through repeaters, purple HF reaches back East, and weather and news are listen-only. The table under the drawing answers the most common question: can this radio talk to that one?</p><p class="cliff-f"><a href="/radios/help/#glossary">Jargon list</a> · <a href="/radios/help/?from=Radios#ask">Ask a question</a></p></details>
 <p class="sm">Five paths, one color each. Follow a line from the radio in your hand to who hears you.</p>
 <div class="legend"><span><i style="background:var(--hf)"></i>HF skywave (ham)</span><span><i style="background:var(--ham)"></i>Ham 2 m / 70 cm</span><span><i style="background:var(--gmrs)"></i>GMRS</span><span><i style="background:var(--wx)"></i>NOAA weather</span><span><i style="background:var(--bc)"></i>AM / FM news</span></div>
 <div class="tw"><svg viewBox="0 0 900 650" role="img" aria-label="Diagram of how every radio in the kit connects" style="min-width:640px">
@@ -198,7 +212,7 @@ footer{color:var(--mute);font-size:.8rem;text-align:center;padding:20px 0}
 <tr><td>5RH PRO ↔ GM-5RH</td><td>Same body, different jobs: ham vs GMRS. Check the knob and keypad print</td></tr></tbody></table></div></div>
 </section>
 
-<section class="card dia" id="repeater"><h2>The repeater: how it works and how to use it</h2>
+<section class="card dia" id="repeater"><h2>The repeater: how it works and how to use it</h2><details class="cliff"><summary>📝 Cliff notes</summary><p>Our RT97 is a small repeater: it hears a radio and re-sends it farther. To use any repeater you need its listen channel, its <b>offset</b> (the talk channel is a set step away) and its <b>tone</b> (a hidden hum that unlocks it). First job for the RT97: read the back label, because it says whether it is for GMRS family radios or for ham radios (V/U).</p><p class="cliff-f"><a href="/radios/help/#glossary">Jargon list</a> · <a href="/radios/help/?from=Radios#ask">Ask a question</a></p></details>
 <svg viewBox="0 0 900 300" role="img" aria-label="Inside a repeater: antenna, duplexer, receiver, controller and transmitter">
 <defs><marker id="mI" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="f-ink"/></marker></defs>
 <rect x="20" y="110" width="150" height="70" rx="12" class="box"/><text x="95" y="140" text-anchor="middle" class="tx">You press PTT</text><text x="95" y="160" text-anchor="middle" class="st">on the INPUT + tone</text>
@@ -243,10 +257,10 @@ footer{color:var(--mute);font-size:.8rem;text-align:center;padding:20px 0}
 
 <div id="units"></div>
 
-<section class="card" id="which"><h2>Which radio for what</h2><div class="tw" id="whichTbl"></div>
+<section class="card" id="which"><h2>Which radio for what</h2><details class="cliff"><summary>📝 Cliff notes</summary><p>Every radio across the top, every job down the side. A mark means that radio can do that job, and a word in the box tells you the catch. No one radio does it all.</p><p class="cliff-f"><a href="/radios/help/#glossary">Jargon list</a> · <a href="/radios/help/?from=Radios#ask">Ask a question</a></p></details><div class="tw" id="whichTbl"></div>
 <p class="sm">No single radio does it all. Together they cover alerts, news, neighborhood talk, Valley-wide talk and the East Coast.</p></section>
 
-<section class="card" id="plan"><h2>Channel plan: same order in every radio</h2>
+<section class="card" id="plan"><h2>Channel plan: same order in every radio</h2><details class="cliff"><summary>📝 Cliff notes</summary><p>Every radio of the same kind gets the same channels in the same slots, so "go to 1" means the same thing on every radio. On GMRS radios, memory 1 is family Ch 3 and memory 2 is Ch 20. On ham radios, memory 3 is the Usery Pass repeater. Weather is saved in all of them.</p><p class="cliff-f"><a href="/radios/help/#glossary">Jargon list</a> · <a href="/radios/help/?from=Radios#ask">Ask a question</a></p></details>
 <p class="sm">Load these into the same memory numbers on every radio of that type, so "go to 3" means the same thing to everyone.</p>
 <div class="grid"><div><h3>GMRS radios (GM-5RH, GXT1000, RA87)</h3><table class="ctl"><thead><tr><th>Mem</th><th>Use</th><th>Freq</th></tr></thead><tbody>
 <tr><td>1</td><td>Family main, Ch 3, no code</td><td>462.6125</td></tr>
@@ -262,7 +276,7 @@ footer{color:var(--mute);font-size:.8rem;text-align:center;padding:20px 0}
 <p class="sm">DM-32UV: these five go in its analog zone. Its digital (DMR) channels live in their own zones. See the <a href="dm32uv/#codeplug">DM-32UV codeplug plan</a>. UV-5R: these five are memories 1 to 5, plus 6 and 7 to hear family GMRS Ch 3 and Ch 20, receive only. See the <a href="uv5r/#plan">UV-5R channel plan</a>.</p></div></div>
 <p class="sm">HF frequencies for the X6100 and PL-330 are in their own sections.</p></section>
 
-<section class="card" id="ready"><h2>Keep it ready</h2><ol>
+<section class="card" id="ready"><h2>Keep it ready</h2><details class="cliff"><summary>📝 Cliff notes</summary><p>Charge everything on the 1st of each month, keep a spare battery with each handheld, and run one short drill a month. Orange tape on the antenna means a GMRS radio, blue means a ham radio.</p><p class="cliff-f"><a href="/radios/help/#glossary">Jargon list</a> · <a href="/radios/help/?from=Radios#ask">Ask a question</a></p></details><ol>
 <li>Charge every radio on the 1st of the month. Crank or sun the ER310.</li>
 <li>Store a spare battery or AA pack with each handheld.</li>
 <li>Tape the channel plan to the back of each radio. Color tape on the antenna: orange GMRS, blue ham.</li>
@@ -375,6 +389,7 @@ function hamDemos(k,extra){return [
 {t:'Talk on 2 m simplex (146.520)',s:[['knobB','Turn the power / volume knob to switch the radio on.'],[k.vfo,k.vfoW],['num','Type 1 4 6 5 2 0. The screen shows 146.520.'],['ptt','Hold PTT, wait one second, then talk. Say your call sign.'],['ptt','Let go to listen.']]},
 {t:'Hit the Usery Pass repeater',s:[[k.vfo,k.vfoW],['num','Type the repeater output: 1 4 7 1 2 0.'],['menu','MENU: set the offset direction to + and the offset to 0.600 MHz.'],['menu','MENU: set the transmit tone (CTCSS) to 162.2.'],[k.exit,k.exitW],['screen','Listen first. Make sure no one is talking.'],['ptt','Key up, pause, then: "this is [your call], testing." Let go and listen for the tail.']]}
 ].concat(extra||[])}
+var CLIFFU={"x6100": "<details class=\"cliff\"><summary>📝 Cliff notes</summary><p>The long-distance radio. It reaches ham stations across the state or the country by bouncing off the sky, no towers needed. Licensed ham operators only. Use it at the scheduled time to reach family back East.</p><p class=\"cliff-f\"><a href=\"/radios/help/#glossary\">Jargon list</a> · <a href=\"/radios/help/?from=Radios#ask\">Ask a question</a></p></details>", "pl330": "<details class=\"cliff\"><summary>📝 Cliff notes</summary><p>A listen-only radio. It hears HF (including the X6100), AM and FM news and shortwave. It never transmits, so anyone can use it with no license.</p><p class=\"cliff-f\"><a href=\"/radios/help/#glossary\">Jargon list</a> · <a href=\"/radios/help/?from=Radios#ask\">Ask a question</a></p></details>", "er310": "<details class=\"cliff\"><summary>📝 Cliff notes</summary><p>The power-out radio. Wind the crank or set it in the sun, and it plays weather alerts and news with no power or cell signal. Listen-only, no license.</p><p class=\"cliff-f\"><a href=\"/radios/help/#glossary\">Jargon list</a> · <a href=\"/radios/help/?from=Radios#ask\">Ask a question</a></p></details>", "gxt1000": "<details class=\"cliff\"><summary>📝 Cliff notes</summary><p>Simple walkie-talkies for family and neighbors. They talk with the GM-5RH and the RA87 on the same channels, like Ch 3. They cannot use a repeater. The family GMRS license covers them.</p><p class=\"cliff-f\"><a href=\"/radios/help/#glossary\">Jargon list</a> · <a href=\"/radios/help/?from=Radios#ask\">Ask a question</a></p></details>", "tdh3": "<details class=\"cliff\"><summary>📝 Cliff notes</summary><p>The everyday ham handheld. Use it across the Valley through the Usery Pass repeater, or radio to radio on 146.520. Needs a ham license to talk. You can program it from a phone over Bluetooth.</p><p class=\"cliff-f\"><a href=\"/radios/help/#glossary\">Jargon list</a> · <a href=\"/radios/help/?from=Radios#ask\">Ask a question</a></p></details>", "gm5rh": "<details class=\"cliff\"><summary>📝 Cliff notes</summary><p>The main family radio (black knob). Ch 3 is family, Ch 20 is the backup. It talks with the GXT1000 pair and the RA87. The family GMRS license covers it, kids included.</p><p class=\"cliff-f\"><a href=\"/radios/help/#glossary\">Jargon list</a> · <a href=\"/radios/help/?from=Radios#ask\">Ask a question</a></p></details>", "rh5pro": "<details class=\"cliff\"><summary>📝 Cliff notes</summary><p>Looks just like the GM-5RH, but the orange ring means it is a ham radio. It does not talk on the family GMRS channels. Use it on the ham channels with a ham license.</p><p class=\"cliff-f\"><a href=\"/radios/help/#glossary\">Jargon list</a> · <a href=\"/radios/help/?from=Radios#ask\">Ask a question</a></p></details>", "ar152": "<details class=\"cliff\"><summary>📝 Cliff notes</summary><p>The strongest ham handheld, with the biggest battery and loudest speaker. Good on the counter or in the truck during a long outage. Needs a ham license to talk.</p><p class=\"cliff-f\"><a href=\"/radios/help/#glossary\">Jargon list</a> · <a href=\"/radios/help/?from=Radios#ask\">Ask a question</a></p></details>", "rt910": "<details class=\"cliff\"><summary>📝 Cliff notes</summary><p>A ham radio that can only transmit on ham channels, so a newly licensed family member cannot talk somewhere they should not. Needs a ham license to talk.</p><p class=\"cliff-f\"><a href=\"/radios/help/#glossary\">Jargon list</a> · <a href=\"/radios/help/?from=Radios#ask\">Ask a question</a></p></details>", "uv32": "<details class=\"cliff\"><summary>📝 Cliff notes</summary><p>We only have its manual so far, so the button map comes from that manual. Treat it like the other ham handhelds until we see the radio itself.</p><p class=\"cliff-f\"><a href=\"/radios/help/#glossary\">Jargon list</a> · <a href=\"/radios/help/?from=Radios#ask\">Ask a question</a></p></details>", "ra87": "<details class=\"cliff\"><summary>📝 Cliff notes</summary><p>The big family radio for the car or the house. It talks on the same GMRS channels as the handhelds (Ch 3, Ch 20) with more power and a real antenna. The family GMRS license covers it. Full setup steps are on its own page.</p><p class=\"cliff-f\"><a href=\"/radios/help/#glossary\">Jargon list</a> · <a href=\"/radios/help/?from=Radios#ask\">Ask a question</a></p></details>", "dm32uv": "<details class=\"cliff\"><summary>📝 Cliff notes</summary><p>A ham radio that does two things: normal talk (analog) with the other ham radios, and digital (DMR) with other digital radios. Digital needs extra setup: an ID number and a programmed file. Ham license required.</p><p class=\"cliff-f\"><a href=\"/radios/help/#glossary\">Jargon list</a> · <a href=\"/radios/help/?from=Radios#ask\">Ask a question</a></p></details>", "uv5r": "<details class=\"cliff\"><summary>📝 Cliff notes</summary><p>A cheap, simple ham radio, good as a loaner or practice radio. It can listen to family Ch 3 and Ch 20 but must never talk there. Ham license required to talk.</p><p class=\"cliff-f\"><a href=\"/radios/help/#glossary\">Jargon list</a> · <a href=\"/radios/help/?from=Radios#ask\">Ask a question</a></p></details>", "rt97": "<details class=\"cliff\"><summary>📝 Cliff notes</summary><p>Our own repeater. It hears a radio and re-sends it, so handhelds reach farther. The back label decides who can use it: GMRS means the family radios, V/U means the ham radios.</p><p class=\"cliff-f\"><a href=\"/radios/help/#glossary\">Jargon list</a> · <a href=\"/radios/help/?from=Radios#ask\">Ask a question</a></p></details>"};
 var UNITS=[
 {id:'x6100',name:'Xiegu X6100',sub:'HF + 6 m ham transceiver',tags:[['HF ham','t-hf'],['6 m','t-hf'],['AM / SW RX','t-rx']],layout:'hf',status:['q','Not in the photo folders yet · general control names'],
  job:'The base and go-kit rig. Talks state to state and coast to coast on HF with no towers and no internet.',
@@ -503,7 +518,7 @@ function mapSvg(u){var L=LAYOUT[u.layout],s='<svg viewBox="'+L.vb+'" role="img" 
 function gal(list){var o='<div class="gal">';list.forEach(function(p){o+='<button type="button" data-src="'+esc(p.src)+'" data-cap="'+esc(p.cap)+'"><img loading="lazy" src="'+esc(p.src)+'" alt="'+esc(p.cap)+'"></button>'});return o+'</div>'}
 var out='';UNITS.forEach(function(u){
  var ph=PH[u.id]||[],unitP=ph.filter(function(p){return p.k!=='manual'}),manP=ph.filter(function(p){return p.k==='manual'});
- out+='<section class="card" id="u-'+u.id+'"><h2>'+esc(u.name)+'</h2><p class="sm">'+esc(u.sub)+'</p><div>';
+ out+='<section class="card" id="u-'+u.id+'"><h2>'+esc(u.name)+'</h2><p class="sm">'+esc(u.sub)+'</p>'+(CLIFFU[u.id]||'')+'<div>';
  u.tags.forEach(function(t){out+='<span class="tag '+t[1]+'">'+esc(t[0])+'</span>'});
  var okS=unitP.length&&!u.force;out+='</div><span class="status '+(okS?'ok':u.status[0])+'">'+esc(okS?'Checked against our own unit photos':u.status[1])+'</span><p>'+esc(u.job)+'</p>';if(u.sop)out+='<p><a class="btn pri" href="'+esc(u.sop)+'">Full install and use SOP →</a></p>';
  out+=unitP.length?gal(unitP):'<div class="nophoto">📷 Our photos of this unit go here: front, top, side buttons and the label under the battery.</div>';
@@ -553,6 +568,13 @@ lb.addEventListener('click',function(e){if(e.target!==li)lb.classList.remove('on
 document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on')});
 if(location.hash){var h=document.getElementById(location.hash.slice(1))||document.getElementById('u-'+location.hash.slice(1));if(h)setTimeout(function(){h.scrollIntoView()},50)}
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&/ybcy\.app$/.test(location.hostname))navigator.serviceWorker.register('/sw.js',{scope:'/'})}catch(e){}
+})();
+</script>
+<script>
+(function(){var K='hd-cliff';function ls(v){try{if(v===undefined)return localStorage.getItem(K);localStorage.setItem(K,v)}catch(e){return null}}
+function set(o){[].forEach.call(document.querySelectorAll('details.cliff'),function(d){d.open=o})}
+if(ls()==='open')set(true);
+[].forEach.call(document.querySelectorAll('.cliffbar [data-c]'),function(b){b.addEventListener('click',function(){var o=b.getAttribute('data-c')==='open';set(o);ls(o?'open':'closed')})});
 })();
 </script>
 </body></html>
