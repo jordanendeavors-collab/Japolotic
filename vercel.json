@@ -19,6 +19,16 @@
    "source": "/radio/",
    "destination": "/radios/",
    "permanent": false
+  },
+  {
+   "source": "/radios/uv21hb",
+   "destination": "/radios/gm21/",
+   "permanent": false
+  },
+  {
+   "source": "/radios/uv21hb/",
+   "destination": "/radios/gm21/",
+   "permanent": false
   }
  ],
  "headers": [
