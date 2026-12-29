@@ -64,7 +64,7 @@ footer{color:var(--mute);font-size:.82rem;margin-top:26px;text-align:center}
  body{font-size:12px}.top,.btns,.jump,.noprint{display:none!important}.card{break-inside:avoid;border-color:#999}
  .hero{background:none;color:#000;padding:0}.hero a{color:#000}
  body.pc .wrap>*:not(#checklist){display:none!important}
- body.pc #checklist{border:0;margin:0;padding:0;font-size:11px;line-height:1.3}
+ body.pc #checklist{border:0;margin:0;padding:0;font-size:10px;line-height:1.25}body.pc #checklist h3{margin:.35em 0 .1em;font-size:11px}
  body.pc #checklist h2{font-size:16px}body.pc #checklist .ck li{padding:1px 0 1px 18px}body.pc #checklist .ck li:before{width:10px;height:10px;top:3px}
  @page{margin:12mm}
 }
@@ -72,12 +72,12 @@ footer{color:var(--mute);font-size:.82rem;margin-top:26px;text-align:center}
 <div class="top"><a class="brand" href="/family/">🏠 YBCY</a><div class="topbtns"><a class="pill" href="/family/">Family plan</a><button class="pill" id="printCk" type="button">🖨️ Checklist</button><button class="pill" id="themeBtn" type="button" aria-label="Light or dark theme">🌓 Theme</button></div></div>
 
 <section class="hero"><h1>Dad's house: when the power goes out</h1>
-<p>The last outage ran two days with no backup. This page gets the furnace, the fridge, lights and phones running on a generator the safe, legal way, and gives Dad a one-page checklist for the first hours.</p>
-<div class="jump"><a href="#facts">House facts</a><a href="#hookup">Hookup options</a><a href="#furnace">Furnace on the generator</a><a href="#sizing">Size it</a><a href="#co">CO safety</a><a href="#permit">Permit</a><a href="#first">First hours</a><a href="#checklist">Print checklist</a></div></section>
+<p>The last outage ran two days with no backup. This page keeps home oxygen equipment, the furnace, the fridge, lights and phones running on a generator the safe, legal way, covers the gas fireplace as backup heat for a two-story house, and gives Dad a one-page checklist for the first hours.</p>
+<div class="jump"><a href="#facts">House facts</a><a href="#hookup">Hookup options</a><a href="#oxygen">Home oxygen</a><a href="#furnace">Furnace on the generator</a><a href="#fireplace">Gas fireplace</a><a href="#sizing">Size it</a><a href="#co">CO safety</a><a href="#permit">Permit</a><a href="#first">First hours</a><a href="#checklist">Print checklist</a></div></section>
 
 <section class="card" id="facts"><h2>Dad's house facts</h2>
 <p class="lead">Fill these in once you look at the generator, the panel and the furnace. Dashed boxes are still unknown. They save on this phone only.</p>
-<div class="callout">Until these are filled in, this page assumes: <b>gas furnace</b> (needs power for its blower), <b>portable gas generator</b> of unknown size, and a <b>standard breaker panel</b>. Every step below works with those defaults.</div>
+<div class="callout">Known: <b>two-story house</b>, <b>gas fireplace</b> (standing pilot, to confirm), <b>home oxygen concentrator plus tanks</b>, and a <b>nebulizer</b>. Assumed until filled in: <b>gas furnace</b>, a <b>portable generator</b> of unknown size, a <b>standard breaker panel</b>, and upstairs heat not yet known. Every step below works with those defaults.</div>
 <div class="facts">
 <div><label for="f_gen">Generator make and model</label><input type="text" id="f_gen" data-k="gen" placeholder="Ask Dad: label on the generator"></div>
 <div><label for="f_run">Generator running watts</label><input type="number" id="f_run" data-k="run" inputmode="numeric" placeholder="e.g. 5500"></div>
@@ -90,6 +90,14 @@ footer{color:var(--mute);font-size:.82rem;margin-top:26px;text-align:center}
 <div><label for="f_heat">Heat</label><select id="f_heat" data-k="heat"><option value="">Gas furnace (assumed)</option><option>Gas furnace, confirmed</option><option>Gas boiler (radiators)</option><option>Heat pump with gas backup</option><option>Other</option></select></div>
 <div><label for="f_well">Water</label><select id="f_well" data-k="well"><option value="">Not known yet</option><option>Well pump</option><option>County / public water</option></select></div>
 <div><label for="f_sump">Sump pump?</label><select id="f_sump" data-k="sump"><option value="">Not known yet</option><option>Yes</option><option>No</option></select></div>
+<div><label for="f_upheat">Upstairs heat</label><select id="f_upheat" data-k="upheat"><option value="">Not known yet</option><option>One furnace heats both floors</option><option>Second furnace or upstairs air handler</option><option>One furnace with zone dampers</option></select></div>
+<div><label for="f_fpign">Fireplace ignition</label><select id="f_fpign" data-k="fpign"><option value="">Standing pilot (probably, confirm)</option><option>Standing pilot, confirmed</option><option>Electronic ignition with battery backup</option><option>Electronic ignition, no battery backup</option></select></div>
+<div><label for="f_fpvent">Fireplace venting</label><select id="f_fpvent" data-k="fpvent"><option value="">Not known yet</option><option>Direct-vent (sealed glass, pipe outside)</option><option>Vent-free (no flue)</option><option>Old chimney or B-vent</option></select></div>
+<div><label for="f_fpfan">Fireplace blower fan?</label><select id="f_fpfan" data-k="fpfan"><option value="">Not known yet</option><option>Yes</option><option>No</option></select></div>
+<div><label for="f_conw">Oxygen concentrator watts</label><input type="number" id="f_conw" data-k="conw" inputmode="numeric" placeholder="Label on the back, typical 300-600"></div>
+<div><label for="f_nebw">Nebulizer watts</label><input type="number" id="f_nebw" data-k="nebw" inputmode="numeric" placeholder="Label, typical 80-150"></div>
+<div><label for="f_tanks">Full oxygen tanks on hand</label><input type="number" id="f_tanks" data-k="tanks" inputmode="numeric" placeholder="Count them"></div>
+<div><label for="f_tankh">Hours one tank lasts at the prescribed flow</label><input type="number" id="f_tankh" data-k="tankh" inputmode="decimal" step="0.5" placeholder="Ask the oxygen supplier"></div>
 <div><label for="f_elec">Electrician (name and phone)</label><input type="text" id="f_elec" data-k="elec" placeholder="Pick a Maryland-licensed master electrician"></div>
 </div>
 <div class="btns noprint"><button class="btn" id="factsClear" type="button">Clear facts</button></div>
@@ -125,6 +133,37 @@ footer{color:var(--mute);font-size:.82rem;margin-top:26px;text-align:center}
 <li>Label the panel: "Generator interlock. Main OFF before generator ON."</li></ul></details>
 </section>
 
+<section class="card" id="oxygen"><h2>Home oxygen comes first</h2>
+<p class="lead">For a home oxygen user, the concentrator and nebulizer are the most important things on the generator, ahead of heat. The tanks are the bridge until the generator is running, and the backup if it isn't.</p>
+<div class="two">
+<div><h3>Oxygen concentrator</h3><p>Needs power. Plan on <span class="ph" id="ph_conw">300 to 600 W, check the label</span>. It is generator load <b>#1</b>, on its own outlet or circuit. Use clean power (inverter generator or THD under 5%), like the furnace.</p></div>
+<div><h3>Nebulizer</h3><p>Short runs of about <span class="ph" id="ph_nebw">80 to 150 W, check the label</span>. Load <b>#2</b>. Keep a battery or 12 V car-adapter nebulizer as the backup when there's no generator.</p></div>
+</div>
+<h3>Tank supply</h3>
+<p class="big" id="tankOut">Fill in tanks on hand and hours per tank in House facts.</p>
+<p class="sm">Tanks need no power. How long each lasts depends on its size and the prescribed flow, so ask the oxygen supplier and write it in. Call the supplier for more tanks early in a long outage, not when the last one is low.</p>
+<h3>Switchover order when the power goes out</h3>
+<ol class="steps">
+<li>The concentrator stops or alarms. Switch to a tank right away at the prescribed flow.</li>
+<li>Note the time and the tank gauge on the checklist.</li>
+<li>Get the generator running (see First hours). Turn on the medical circuit first.</li>
+<li>Plug in the concentrator, let it come up as its manual says, then switch from the tank back to the concentrator. Close the tank valve.</li>
+<li>Before shutting the generator down to refuel, switch back to a tank first.</li>
+<li>If tanks are running short and power isn't back, call the supplier. Trouble breathing: call 911.</li>
+</ol>
+<div class="danger"><b>Oxygen and flame don't mix.</b> Oxygen makes anything burn hotter and faster. Keep the oxygen, tubing and tanks at least <b>6 feet</b> from the gas fireplace, its pilot flame (it burns even when the fireplace is off), the gas stove, candles and space heaters. Farther is better. Keep tanks well away from the generator and never refuel the generator with oxygen nearby. No smoking anywhere near it.</div>
+<ul>
+<li>Store tanks upright and secured, in a room where air moves. Not in a closet, car trunk or box.</li>
+<li>Put the concentrator and nebulizer manuals and the supplier's phone number with this checklist.</li>
+</ul>
+<h3>SMECO and the county</h3>
+<ul>
+<li>SMECO does not promise faster repair for homes with medical equipment. It says to plan ahead for backup power or another place to stay.</li>
+<li>SMECO accepts a doctor's certificate for life-support equipment, which holds off a shutoff for an unpaid bill. Ask SMECO at <a href="tel:+18884403311">888-440-3311</a> whether to put one on file.</li>
+<li>Sign up for the county's Regroup emergency alerts, and listen for warming center announcements during big storms.</li>
+</ul>
+</section>
+
 <section class="card" id="furnace"><h2>Getting the gas furnace on the generator</h2>
 <p class="lead">Gas heat still needs electricity. The blower, the draft fan, the igniter, the control board and the thermostat all run on power. No power, no heat, even with a full gas line.</p>
 <div class="callout"><b>Furnace draw:</b> plan on roughly <b>800 to 1,200 watts</b> running with a surge of about <b>2,300 watts</b> when the blower starts. The nameplate inside the furnace door gives the real amps <span class="ph">check nameplate</span>.</div>
@@ -137,6 +176,14 @@ footer{color:var(--mute);font-size:.82rem;margin-top:26px;text-align:center}
 <li>With the heat calling, turn that breaker off. The furnace and thermostat should go dead. If not, it's the wrong breaker. Turn it back on and try the next.</li>
 <li>Label it on the panel door: <b>FURNACE: generator circuit #1</b>. Write the number on the checklist below.</li>
 </ol>
+<h3>Second floor heat</h3>
+<p>Two-story houses often have a <b>second furnace or an upstairs air handler</b>, or one furnace with <b>zone dampers</b>. <span class="ph" id="ph_upheat">upstairs heat unknown</span></p>
+<ul>
+<li>Second furnace or air handler: it has its own breaker. Find and label it the same way (<b>generator circuit #2</b>) and add its watts to the worksheet.</li>
+<li>Zone dampers: the zone panel is usually powered from the furnace, so one circuit covers both floors. Confirm upstairs vents blow warm on the generator test.</li>
+<li>Heat pump air handler with electric heat strips: the strips draw far more than a portable generator can carry. Keep it in fan or gas mode only.</li>
+<li>Small generator? Heat downstairs only and sleep downstairs. Heat rises, so the second floor stays warmer than you'd think.</li>
+</ul>
 <h3>Three ways to feed it</h3>
 <div class="two">
 <div><h3>Best: through the panel</h3><p>With option A or B above, the furnace runs on its normal circuit. The house's own ground and neutral bond keep the flame sensor happy. Nothing extra to buy.</p></div>
@@ -146,6 +193,22 @@ footer{color:var(--mute);font-size:.82rem;margin-top:26px;text-align:center}
 <p>Some inspectors allow swapping the furnace's hard-wired feed for a receptacle and a plug, so it can plug into a generator cord. Many do not, because the furnace isn't listed for cord connection. Ask the county inspector before anyone does this, and never do it without a permit.</p>
 <p class="sm">If it is allowed, the receptacle must be on the furnace's own circuit, the cord short, and the generator end of the cord must have a proper ground. A floating-neutral generator on a cord can make the furnace light then shut off after a few seconds (no flame signal). That's the giveaway.</p></details>
 <div class="good">Test it before winter: run the furnace on the generator for 15 minutes with the main off. If it heats the whole time, you're set.</div>
+</section>
+
+<section class="card" id="fireplace"><h2>Gas fireplace as backup heat</h2>
+<p class="lead">Dad's fireplace was converted to gas. If it lights from a standing pilot, it makes heat with no power at all, which makes it the backup if the generator fails.</p>
+<div class="two">
+<div><h3>Standing pilot (likely)</h3><p>A small flame burns all the time, even with the fireplace off. The valve has Off, Pilot and On. A thermopile makes its own millivolts, so it works in an outage. <span class="ph" id="ph_fpign">confirm: look for the pilot flame</span></p></div>
+<div><h3>Electronic ignition</h3><p>No flame until it's turned on. Needs power, or a battery backup pack. If it has one, keep fresh batteries in it before winter.</p></div>
+</div>
+<ul>
+<li><b>Blower fan</b> <span class="ph" id="ph_fpfan">fitted? unknown</span>: needs power. On the generator it's a small load. Without it the fireplace still heats, just slower.</li>
+<li><b>Venting</b> <span class="ph" id="ph_fpvent">venting unknown</span>: a <b>direct-vent</b> unit (sealed glass front, pipe through the wall or roof) is the safe one for long runs.</li>
+<li><b>Vent-free</b> units (no flue) put their exhaust and moisture into the room. Follow the run-time limit on the label, crack a window, and don't run one for long stretches.</li>
+<li>Put a CO alarm in the fireplace room. Keep the glass in place and nothing on top of it.</li>
+<li>Oxygen stays at least 6 feet from the fireplace and its pilot. Set up the oxygen user in the next room or the far side of the room.</li>
+<li>Never use the gas stove or oven to heat the house.</li>
+</ul>
 </section>
 
 <section class="card" id="sizing"><h2>Size it: what can run at once</h2>
@@ -161,8 +224,8 @@ footer{color:var(--mute);font-size:.82rem;margin-top:26px;text-align:center}
 <div class="danger big">Generator outside only, at least 20 feet from the house, exhaust pointed away. Never in the garage, even with the door open.</div>
 <ul>
 <li>Not in the house, basement, crawl space, shed, attached garage, or on the porch.</li>
-<li>Keep it away from windows, doors and vents. CO drifts inside through them.</li>
-<li>Put <b>battery or battery-backup CO alarms</b> on every floor and outside the bedrooms. Test them before every storm and monthly <span class="ph">alarms present? ask Dad</span>.</li>
+<li>Keep it away from windows, doors and vents, <b>including the upstairs windows</b>. Never set it under a bedroom window. CO drifts inside through them.</li>
+<li>Put <b>battery or battery-backup CO alarms</b> on <b>both floors</b>, outside the upstairs bedrooms, and in the fireplace room. Test them before every storm and monthly <span class="ph">alarms present? ask Dad</span>.</li>
 <li>If a CO alarm sounds, or anyone gets a headache, dizzy or sick to the stomach: everyone outside now, then call 911.</li>
 <li>Shut the generator off and let it cool before refueling. Store fuel away from the house in approved cans.</li>
 <li>Rain: use a generator tent or canopy made for it, open on the sides. Don't move it closer to the house to keep it dry.</li>
@@ -196,12 +259,13 @@ footer{color:var(--mute);font-size:.82rem;margin-top:26px;text-align:center}
 <li>Keep the fridge and freezer shut. Fridge food stays safe about 4 hours, a full freezer about 48 hours (24 if half full).</li></ul></div>
 </div>
 <ol class="steps">
+<li><span class="when">Right away</span><br>Home oxygen: switch from the concentrator to a tank at the prescribed flow. Note the time and the gauge.</li>
 <li><span class="when">First 15 minutes</span><br>Check if neighbors are out too. If only Dad's house, check the main breaker. Report to SMECO. Note the time.</li>
 <li><span class="when">First 30 minutes</span><br>Unplug TVs and computers. Leave one lamp switched on so you know when power is back. Charge phones from the car if needed.</li>
 <li><span class="when">If it looks long, or it's cold</span><br>Roll the generator out to its spot, 20+ feet from the house, exhaust away. Check oil and fuel. CO alarms tested.</li>
 <li><span class="when">Hook up</span><br>Main breaker <b>OFF</b>. Slide the interlock to generator (or set the transfer switch). Turn all branch breakers off. Plug cord into generator, then into the inlet.</li>
-<li><span class="when">Power up</span><br>Start the generator, let it run 2 minutes. Generator breaker <b>ON</b>. Then turn on circuits one at a time, biggest first: furnace, then well pump, fridge, lights, outlets for phones.</li>
-<li><span class="when">Every few hours</span><br>Check fuel. To refuel: circuits off, generator off, let it cool, refuel, restart. Check CO alarms.</li>
+<li><span class="when">Power up</span><br>Start the generator, let it run 2 minutes. Generator breaker <b>ON</b>. Then turn on circuits one at a time: <b>medical circuit first</b> (concentrator, nebulizer), then the furnace (and upstairs unit), well pump, fridge, lights, outlets for phones. Switch from the tank back to the concentrator once it's running.</li>
+<li><span class="when">Every few hours</span><br>Check fuel. To refuel: oxygen user back on a tank, circuits off, generator off, let it cool, refuel, restart. Check CO alarms on both floors.</li>
 <li><span class="when">Power comes back</span><br>Check the SMECO outage map or the neighbors' lights. With the main off, the house lamps can't tell you. Generator breaker <b>OFF</b>, slide interlock back, main <b>ON</b>. Shut the generator down, let it cool, unplug the cord.</li>
 </ol>
 </section>
@@ -211,25 +275,29 @@ footer{color:var(--mute);font-size:.82rem;margin-top:26px;text-align:center}
 <div class="btns noprint"><button class="btn pri" id="printCk2" type="button">🖨️ Print this page only</button></div>
 <div class="ckgrid">
 <div>
+<h3>Oxygen first</h3>
+<ul class="ck"><li>Switch to a tank at the prescribed flow. Time: ______</li><li>Tanks on hand ____ x ____ hours each</li><li>O2 6+ ft from fireplace, pilot, stove, generator</li><li>Supplier phone: ______________</li></ul>
 <h3>Report</h3>
 <ul class="ck"><li>Text OUT to 76326, or call 877-747-6326</li><li>Downed wire: stay away, call 888-440-3311</li><li>Write the time power went out: ________</li></ul>
 <h3>Before you start the generator</h3>
-<ul class="ck"><li>Generator outside, 20+ ft from the house, exhaust away</li><li>Never in the garage or on the porch</li><li>CO alarms tested (every floor, by bedrooms)</li><li>Oil checked, fuel full, extra fuel stored away from house</li></ul>
+<ul class="ck"><li>Generator outside, 20+ ft from the house and all windows, exhaust away</li><li>Never in the garage or on the porch</li><li>CO alarms tested (both floors, bedrooms, fireplace room)</li><li>Oil checked, fuel full, extra fuel stored away from house</li></ul>
 <h3>Hook up</h3>
 <ul class="ck"><li>Main breaker OFF</li><li>Interlock slid to generator / transfer switch set</li><li>All branch breakers OFF</li><li>Cord: generator end first, then house inlet</li></ul>
 </div>
 <div>
 <h3>Power up, one at a time</h3>
-<ul class="ck"><li>Start generator, wait 2 minutes, generator breaker ON</li><li>Furnace, breaker # ____</li><li>Well pump (if any), breaker # ____</li><li>Fridge, breaker # ____</li><li>Lights and phone charging, breaker # ____</li><li>Don't run more than ______ watts at once</li></ul>
+<ul class="ck"><li>Start generator, wait 2 minutes, generator breaker ON</li><li>Medical: concentrator, nebulizer, breaker # ____</li><li>Furnace # ____ &nbsp; Upstairs unit # ____</li><li>Well pump (if any), breaker # ____</li><li>Fridge, breaker # ____</li><li>Lights and phone charging, breaker # ____</li><li>Don't run more than ______ watts at once</li></ul>
 <h3>Refuel</h3>
-<ul class="ck"><li>Circuits off, generator off, let it cool, then refuel</li></ul>
+<ul class="ck"><li>Oxygen on a tank, circuits off, generator off, cool, refuel</li></ul>
+<h3>No generator?</h3>
+<ul class="ck"><li>Gas fireplace (pilot) for heat, CO alarm on, O2 6+ ft away</li><li>Battery or car-adapter nebulizer</li></ul>
 <h3>Power is back</h3>
 <ul class="ck"><li>Generator breaker OFF</li><li>Interlock back, main breaker ON</li><li>Generator off, cool, unplug cord, store</li></ul>
 <h3>CO alarm sounds or anyone feels sick</h3>
 <ul class="ck"><li>Everyone outside now, then call 911</li></ul>
 </div>
 </div>
-<p class="sm">Electrician: ______________________ &nbsp; Phone: ______________ &nbsp; Wayne: ______________</p>
+<p class="sm">Electrician: ________________ &nbsp; Phone: ____________ &nbsp; Wayne: ____________ &nbsp; Oxygen supplier: ____________</p>
 </section>
 
 <footer>YBCY family plan · Dad's house power page · Not a substitute for the licensed electrician and the county inspection.</footer>
@@ -251,12 +319,21 @@ fels.forEach(function(el){var k=el.getAttribute('data-k');if(facts[k]!=null)el.v
 function saveFacts(){fels.forEach(function(el){facts[el.getAttribute('data-k')]=el.value});ls(FK,JSON.stringify(facts));syncPh();calc()}
 document.getElementById('factsClear').onclick=function(){if(!confirm('Clear the house facts on this phone?'))return;facts={};ls(FK,null);fels.forEach(function(el){el.value=''});syncPh();calc()};
 function setPh(id,val,empty){var e=document.getElementById(id);if(!e)return;if(val){e.textContent=val;e.style.borderStyle='solid'}else{e.textContent=empty;e.style.borderStyle='dashed'}}
-function syncPh(){setPh('ph_panel1',facts.panel,'panel unknown');setPh('ph_out1',facts.out,'outlet unknown');setPh('ph_inv',facts.inv,'generator power quality unknown')}
+function syncPh(){setPh('ph_panel1',facts.panel,'panel unknown');setPh('ph_out1',facts.out,'outlet unknown');setPh('ph_inv',facts.inv,'generator power quality unknown');
+ setPh('ph_conw',facts.conw?facts.conw+' W':'','300 to 600 W, check the label');setPh('ph_nebw',facts.nebw?facts.nebw+' W':'','80 to 150 W, check the label');
+ setPh('ph_upheat',facts.upheat,'upstairs heat unknown');setPh('ph_fpign',facts.fpign,'confirm: look for the pilot flame');setPh('ph_fpfan',facts.fpfan,'fitted? unknown');setPh('ph_fpvent',facts.fpvent,'venting unknown');
+ var tn=parseFloat(facts.tanks),th=parseFloat(facts.tankh),to=document.getElementById('tankOut');
+ if(tn>0&&th>0){var h=tn*th;to.textContent='Tanks on hand cover about '+(Math.round(h*10)/10)+' hours ('+(Math.round(h/24*10)/10)+' days) without power.';to.style.color=h<48?'var(--red)':'var(--ok)'}
+ else{to.textContent='Fill in tanks on hand and hours per tank in House facts.';to.style.color=''}}
 
 // worksheet
-var WK='ybcy-dad-power-ws';
+var WK='ybcy-dad-power-ws-v2';
 var BASE=[
+ {n:'Oxygen concentrator (load #1)',r:450,s:900,on:1},
+ {n:'Nebulizer (short runs, load #2)',r:120,s:150,on:1},
  {n:'Gas furnace blower + controls',r:900,s:2300,on:1},
+ {n:'Second furnace / upstairs air handler',r:700,s:2000,on:0},
+ {n:'Gas fireplace blower fan',r:100,s:150,on:0},
  {n:'Refrigerator',r:700,s:2200,on:1},
  {n:'Chest freezer',r:500,s:1500,on:0},
  {n:'Well pump (240 V, 1/2 HP)',r:1000,s:2100,on:0,k:'well'},
@@ -285,7 +362,7 @@ function calc(){var run=0,kick=0;rows.forEach(function(r){if(!r.on)return;run+=r
  var gr=parseInt(facts.run,10)||0,gs=parseInt(facts.start,10)||0,v=document.getElementById('verdict');
  if(!gr){v.textContent='Add the generator running watts in House facts to see if it can carry this.';v.style.color='var(--mute)';return}
  var okRun=gr>=run*1.2,okStart=(gs||gr)>=run+kick;
- if(okRun&&okStart){v.textContent='Dad\u2019s '+fmt(gr)+' W generator can carry this list. Start the furnace first.';v.style.color='var(--ok)'}
+ if(okRun&&okStart){v.textContent='Dad\u2019s '+fmt(gr)+' W generator can carry this list. Medical circuit first, then the furnace.';v.style.color='var(--ok)'}
  else{v.textContent='Too much for a '+fmt(gr)+' W generator. Untick something, or run the extras one at a time.';v.style.color='var(--red)'}}
 document.getElementById('wsReset').onclick=function(){rows=JSON.parse(JSON.stringify(BASE));ls(WK,null);draw()};
 
