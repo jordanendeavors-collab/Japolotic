@@ -58,8 +58,24 @@ summary{cursor:pointer;font-weight:700}
 .ck{list-style:none;padding:0;margin:.3em 0}.ck li{padding:3px 0 3px 26px;position:relative}.ck li:before{content:"";position:absolute;left:0;top:6px;width:15px;height:15px;border:2px solid var(--ink);border-radius:3px}
 .ckgrid{display:grid;grid-template-columns:1fr;gap:4px 18px}@media(min-width:700px){.ckgrid{grid-template-columns:1fr 1fr}}
 #checklist h3{margin:.6em 0 .2em;font-size:1rem}
+.cliff{margin:6px 0 14px;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:10px;background:var(--chip);color:var(--ink)}
+.cliff>summary{cursor:pointer;padding:9px 12px;font-weight:700;min-height:44px;display:flex;align-items:center;gap:6px;list-style:none;font-size:.95rem}
+.cliff>summary::-webkit-details-marker{display:none}
+.cliff>summary::after{content:'+';margin-left:auto;font-size:1.2rem;line-height:1;opacity:.7}
+.cliff[open]>summary::after{content:'\2212'}
+.cliff>p{margin:0;padding:0 12px 10px;font-size:.97rem;line-height:1.5}
+.cliff>p.cliff-f{font-size:.84rem;opacity:.85}
+.cliffbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0;padding:8px 10px;border:1px dashed var(--gold);border-radius:12px;background:var(--card);font-size:.9rem}
+.cliffbar button{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:99px;padding:6px 11px;font:inherit;font-size:.86rem;cursor:pointer;min-height:36px}
+.pics{list-style:none;padding:0;margin:8px 0;display:grid;grid-template-columns:1fr;gap:10px;counter-reset:p}@media(min-width:640px){.pics{grid-template-columns:1fr 1fr}}
+.pics li{counter-increment:p;display:flex;gap:12px;align-items:center;background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:10px}
+.pics svg{flex:0 0 72px;width:72px;height:72px;color:var(--ink)}
+.pics b:before{content:counter(p) ". "}
+.pics .on{fill:var(--ok)}.pics .off{fill:var(--red)}.pics .med{fill:var(--gold)}
+.gl dt{font-weight:700;margin-top:10px}.gl dd{margin:2px 0 0}
 footer{color:var(--mute);font-size:.82rem;margin-top:26px;text-align:center}
 @media print{
+ .cliff{break-inside:avoid}.cliffbar{display:none!important}
  :root,:root[data-theme="dark"]{--bg:#fff;--card:#fff;--ink:#000;--mute:#333;--line:#999;--chip:#fff;--navy:#000}
  body{font-size:12px}.top,.btns,.jump,.noprint{display:none!important}.card{break-inside:avoid;border-color:#999}
  .hero{background:none;color:#000;padding:0}.hero a{color:#000}
@@ -73,9 +89,12 @@ footer{color:var(--mute);font-size:.82rem;margin-top:26px;text-align:center}
 
 <section class="hero"><h1>Dad's house: when the power goes out</h1>
 <p>The last outage ran two days with no backup. This page keeps home oxygen equipment, the furnace, the fridge, lights and phones running on a generator the safe, legal way, covers the gas fireplace as backup heat for a two-story house, and gives Dad a one-page checklist for the first hours.</p>
-<div class="jump"><a href="#facts">House facts</a><a href="#hookup">Hookup options</a><a href="#oxygen">Home oxygen</a><a href="#furnace">Furnace on the generator</a><a href="#fireplace">Gas fireplace</a><a href="#sizing">Size it</a><a href="#co">CO safety</a><a href="#permit">Permit</a><a href="#first">First hours</a><a href="#checklist">Print checklist</a></div></section>
+<div class="jump"><a href="#facts">House facts</a><a href="#steps">Step by step</a><a href="#hookup">Hookup options</a><a href="#oxygen">Home oxygen</a><a href="#furnace">Furnace on the generator</a><a href="#fireplace">Gas fireplace</a><a href="#sizing">Size it</a><a href="#co">CO safety</a><a href="#permit">Permit</a><a href="#first">First hours</a><a href="#glossary">Jargon</a><a href="#checklist">Print checklist</a></div></section>
+
+<div class="cliffbar noprint"><b>📝 Cliff notes:</b> plain words under each section. <button type="button" id="cliffOpen">Open all</button><button type="button" id="cliffClose">Close all</button></div>
 
 <section class="card" id="facts"><h2>Dad's house facts</h2>
+<details class="cliff"><summary>📝 Cliff notes</summary><p>This is the cheat sheet for Dad's own gear. Read the labels on the generator, inside the panel door and inside the furnace door, and type what they say. Anything still in a dashed box is a guess.</p><p class="cliff-f"><a href="#glossary">Jargon list</a></p></details>
 <p class="lead">Fill these in once you look at the generator, the panel and the furnace. Dashed boxes are still unknown. They save on this phone only.</p>
 <div class="callout">Known: <b>two-story house</b>, <b>gas fireplace</b> (standing pilot, to confirm), <b>home oxygen concentrator plus tanks</b>, and a <b>nebulizer</b>. Assumed until filled in: <b>gas furnace</b>, a <b>portable generator</b> of unknown size, a <b>standard breaker panel</b>, and upstairs heat not yet known. Every step below works with those defaults.</div>
 <div class="facts">
@@ -103,7 +122,22 @@ footer{color:var(--mute);font-size:.82rem;margin-top:26px;text-align:center}
 <div class="btns noprint"><button class="btn" id="factsClear" type="button">Clear facts</button></div>
 </section>
 
+<section class="card" id="steps"><h2>Outage switchover, step by step</h2>
+<details class="cliff"><summary>📝 Cliff notes</summary><p>This is the whole job for Dad, in order, once the electrician has installed the inlet and interlock. Power out: steps 1 to 9. Power back: the five steps at the bottom.</p><p class="cliff-f"><a href="#glossary">Jargon list</a></p></details>
+<div class="callout">The install is the electrician's job. These steps are only for using it.</div>
+<h3>Power goes out</h3>
+<ol class="pics">
+<li><svg viewBox="0 0 72 72" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="26" y="16" width="20" height="46" rx="9"/><path d="M32 16v-6h8v6M30 10h12"/><path d="M46 30h10c4 0 6 3 6 6v20" /></svg><div><b>Oxygen to a tank</b><br>Switch from the concentrator to a tank at the prescribed flow.</div></li><li><svg viewBox="0 0 72 72" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="22" width="40" height="28" rx="4"/><circle cx="18" cy="56" r="6"/><circle cx="42" cy="56" r="6"/><path d="M50 30h10M50 40h6"/><path d="M14 16h12" /><path d="M58 14l6 0M61 11v6"/><text x="30" y="40" font-size="8" text-anchor="middle" fill="currentColor" stroke="none" font-weight="700">GEN</text></svg><div><b>Roll the generator out</b><br>20+ feet from the house and all windows, exhaust pointed away. Check oil and fuel.</div></li><li><svg viewBox="0 0 72 72" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="6" width="44" height="60" rx="4"/><text x="36" y="20" font-size="9" text-anchor="middle" fill="currentColor" stroke="none" font-weight="700">MAIN</text><rect x="26" y="24" width="20" height="12" rx="2"/><rect class="off" x="28" y="30" width="16" height="5" stroke="none"/><text x="36" y="50" font-size="10" text-anchor="middle" fill="currentColor" stroke="none" font-weight="700">OFF</text></svg><div><b>Main breaker OFF</b><br>The big breaker at the top of the panel. This cuts the house off from SMECO.</div></li><li><svg viewBox="0 0 72 72" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="6" width="44" height="60" rx="4"/><rect x="20" y="22" width="14" height="10" rx="2"/><rect x="38" y="22" width="14" height="10" rx="2"/><rect x="18" y="38" width="22" height="8" rx="2" fill="currentColor" opacity=".25"/><path d="M42 42h12m-4-4 4 4-4 4"/><text x="36" y="60" font-size="8" text-anchor="middle" fill="currentColor" stroke="none" font-weight="700">SLIDE</text></svg><div><b>Slide the interlock</b><br>Slide the plate over the main so the generator breaker can turn on.</div></li><li><svg viewBox="0 0 72 72" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="6" width="44" height="60" rx="4"/><rect x="22" y="14" width="11" height="7" rx="1"/><rect class="off" x="23" y="15" width="4" height="5" stroke="none"/><rect x="39" y="14" width="11" height="7" rx="1"/><rect class="off" x="40" y="15" width="4" height="5" stroke="none"/><rect x="22" y="26" width="11" height="7" rx="1"/><rect class="off" x="23" y="27" width="4" height="5" stroke="none"/><rect x="39" y="26" width="11" height="7" rx="1"/><rect class="off" x="40" y="27" width="4" height="5" stroke="none"/><rect x="22" y="38" width="11" height="7" rx="1"/><rect class="off" x="23" y="39" width="4" height="5" stroke="none"/><rect x="39" y="38" width="11" height="7" rx="1"/><rect class="off" x="40" y="39" width="4" height="5" stroke="none"/><rect x="22" y="50" width="11" height="7" rx="1"/><rect class="off" x="23" y="51" width="4" height="5" stroke="none"/><rect x="39" y="50" width="11" height="7" rx="1"/><rect class="off" x="40" y="51" width="4" height="5" stroke="none"/></svg><div><b>All other breakers OFF</b><br>So nothing starts at once when the generator comes on.</div></li><li><svg viewBox="0 0 72 72" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="20" width="22" height="30" rx="3"/><circle cx="17" cy="35" r="7"/><path d="M28 35h16c6 0 8 4 8 9v14"/><rect x="46" y="56" width="14" height="10" rx="2"/><path d="M60 8v20M52 8v20"/><text x="56" y="38" font-size="7" text-anchor="middle" fill="currentColor" stroke="none">WALL</text></svg><div><b>Plug in the cord</b><br>Generator end first, then the inlet on the outside wall. Twist to lock.</div></li><li><svg viewBox="0 0 72 72" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="22" width="40" height="28" rx="4"/><circle cx="18" cy="56" r="6"/><circle cx="42" cy="56" r="6"/><path d="M50 30h10M50 40h6"/><path d="M14 16h12" /><path d="M58 14l6 0M61 11v6"/><text x="30" y="40" font-size="8" text-anchor="middle" fill="currentColor" stroke="none" font-weight="700">GEN</text></svg><div><b>Start the generator</b><br>Let it run 2 minutes.</div></li><li><svg viewBox="0 0 72 72" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="6" width="44" height="60" rx="4"/><text x="36" y="20" font-size="8" text-anchor="middle" fill="currentColor" stroke="none" font-weight="700">GEN</text><rect x="26" y="24" width="20" height="12" rx="2"/><rect class="on" x="28" y="25" width="16" height="5" stroke="none"/><text x="36" y="50" font-size="10" text-anchor="middle" fill="currentColor" stroke="none" font-weight="700">ON</text></svg><div><b>Generator breaker ON</b><br>The breaker next to the main, now uncovered by the interlock.</div></li><li><svg viewBox="0 0 72 72" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="6" width="44" height="60" rx="4"/><rect x="20" y="14" width="13" height="8" rx="1"/><rect class="med" x="21" y="15" width="11" height="3" stroke="none"/><text x="44" y="21" font-size="8" fill="currentColor" stroke="none" font-weight="700">1 O2</text><rect x="20" y="30" width="13" height="8" rx="1"/><text x="44" y="37" font-size="8" fill="currentColor" stroke="none" font-weight="700">2 HEAT</text><rect x="20" y="46" width="13" height="8" rx="1"/><text x="44" y="53" font-size="8" fill="currentColor" stroke="none" font-weight="700">3 ...</text></svg><div><b>Circuits on, one at a time</b><br>1 medical (concentrator, nebulizer), 2 furnace, then upstairs unit, fridge, lights. Wait a few seconds between each. Then switch the oxygen from tank back to concentrator.</div></li>
+</ol>
+<h3>Power comes back</h3>
+<p class="sm">Check the SMECO outage map or the neighbors' lights first. House lamps can't tell you while the main is off.</p>
+<ol class="pics">
+<li><svg viewBox="0 0 72 72" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="26" y="16" width="20" height="46" rx="9"/><path d="M32 16v-6h8v6M30 10h12"/><path d="M46 30h10c4 0 6 3 6 6v20" /></svg><div><b>Oxygen to a tank</b><br>Before anything is switched off.</div></li><li><svg viewBox="0 0 72 72" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 36a22 22 0 1 0 8-17"/><path d="M14 10v10h10"/><text x="36" y="40" font-size="9" text-anchor="middle" fill="currentColor" stroke="none" font-weight="700">BACK</text></svg><div><b>Generator breaker OFF</b><br>Then slide the interlock back over the generator breaker.</div></li><li><svg viewBox="0 0 72 72" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="6" width="44" height="60" rx="4"/><text x="36" y="20" font-size="9" text-anchor="middle" fill="currentColor" stroke="none" font-weight="700">MAIN</text><rect x="26" y="24" width="20" height="12" rx="2"/><rect class="off" x="28" y="30" width="16" height="5" stroke="none"/><text x="36" y="50" font-size="10" text-anchor="middle" fill="currentColor" stroke="none" font-weight="700">OFF</text></svg><div><b>Main breaker ON</b><br>The house is back on SMECO. Switch oxygen back to the concentrator.</div></li><li><svg viewBox="0 0 72 72" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="22" width="40" height="28" rx="4"/><circle cx="18" cy="56" r="6"/><circle cx="42" cy="56" r="6"/><path d="M50 30h10M50 40h6"/><path d="M14 16h12" /><path d="M58 14l6 0M61 11v6"/><text x="30" y="40" font-size="8" text-anchor="middle" fill="currentColor" stroke="none" font-weight="700">GEN</text></svg><div><b>Generator off</b><br>Let it cool before touching fuel.</div></li><li><svg viewBox="0 0 72 72" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="20" width="22" height="30" rx="3"/><circle cx="17" cy="35" r="7"/><path d="M28 35h16c6 0 8 4 8 9v14"/><rect x="46" y="56" width="14" height="10" rx="2"/><path d="M60 8v20M52 8v20"/><text x="56" y="38" font-size="7" text-anchor="middle" fill="currentColor" stroke="none">WALL</text></svg><div><b>Unplug the cord</b><br>Inlet end first, then the generator. Close the inlet cover. Store the cord dry.</div></li>
+</ol>
+</section>
+
 <section class="card" id="hookup"><h2>Two good ways to connect the generator</h2>
+<details class="cliff"><summary>📝 Cliff notes</summary><p>Think of the interlock as a lock that only lets one switch be on: either SMECO feeds the house, or the generator does, never both. The inlet is a plug socket on the outside wall where the generator cord goes in. The electrician installs all of it. Dad only flips switches and plugs in the cord.</p><p class="cliff-f"><a href="#glossary">Jargon list</a></p></details>
 <p class="lead">Both feed the house panel through a legal switch so the generator can never push power back onto the SMECO line. That backfeed can kill a lineman working on the outage.</p>
 <div class="danger"><b>Never</b> use a cord with plugs on both ends to feed a wall outlet or dryer outlet. It backfeeds the grid, can electrocute whoever touches the other end, and can burn the house when the power comes back.</div>
 <div class="two">
@@ -134,6 +168,7 @@ footer{color:var(--mute);font-size:.82rem;margin-top:26px;text-align:center}
 </section>
 
 <section class="card" id="oxygen"><h2>Home oxygen comes first</h2>
+<details class="cliff"><summary>📝 Cliff notes</summary><p>The oxygen machine gets power first, before anything else. Tanks need no power, so they keep oxygen flowing while the generator gets started. Keep oxygen far from any flame, including the fireplace pilot.</p><p class="cliff-f"><a href="#glossary">Jargon list</a></p></details>
 <p class="lead">For a home oxygen user, the concentrator and nebulizer are the most important things on the generator, ahead of heat. The tanks are the bridge until the generator is running, and the backup if it isn't.</p>
 <div class="two">
 <div><h3>Oxygen concentrator</h3><p>Needs power. Plan on <span class="ph" id="ph_conw">300 to 600 W, check the label</span>. It is generator load <b>#1</b>, on its own outlet or circuit. Use clean power (inverter generator or THD under 5%), like the furnace.</p></div>
@@ -165,6 +200,7 @@ footer{color:var(--mute);font-size:.82rem;margin-top:26px;text-align:center}
 </section>
 
 <section class="card" id="furnace"><h2>Getting the gas furnace on the generator</h2>
+<details class="cliff"><summary>📝 Cliff notes</summary><p>A gas furnace still needs electricity for its fan and controls. Find the breaker that turns it off, write its number on the panel door, and turn it on right after the medical circuit.</p><p class="cliff-f"><a href="#glossary">Jargon list</a></p></details>
 <p class="lead">Gas heat still needs electricity. The blower, the draft fan, the igniter, the control board and the thermostat all run on power. No power, no heat, even with a full gas line.</p>
 <div class="callout"><b>Furnace draw:</b> plan on roughly <b>800 to 1,200 watts</b> running with a surge of about <b>2,300 watts</b> when the blower starts. The nameplate inside the furnace door gives the real amps <span class="ph">check nameplate</span>.</div>
 <h3>Clean power matters</h3>
@@ -196,6 +232,7 @@ footer{color:var(--mute);font-size:.82rem;margin-top:26px;text-align:center}
 </section>
 
 <section class="card" id="fireplace"><h2>Gas fireplace as backup heat</h2>
+<details class="cliff"><summary>📝 Cliff notes</summary><p>If a tiny flame burns while the fireplace is off, it will make heat with no power. That's the backup heat if the generator quits. Keep the oxygen 6 feet away from it.</p><p class="cliff-f"><a href="#glossary">Jargon list</a></p></details>
 <p class="lead">Dad's fireplace was converted to gas. If it lights from a standing pilot, it makes heat with no power at all, which makes it the backup if the generator fails.</p>
 <div class="two">
 <div><h3>Standing pilot (likely)</h3><p>A small flame burns all the time, even with the fireplace off. The valve has Off, Pilot and On. A thermopile makes its own millivolts, so it works in an outage. <span class="ph" id="ph_fpign">confirm: look for the pilot flame</span></p></div>
@@ -212,6 +249,7 @@ footer{color:var(--mute);font-size:.82rem;margin-top:26px;text-align:center}
 </section>
 
 <section class="card" id="sizing"><h2>Size it: what can run at once</h2>
+<details class="cliff"><summary>📝 Cliff notes</summary><p>The generator can only push so many watts. Tick what you want running. If the 'Need at least' number is bigger than the generator's label, turn something off.</p><p class="cliff-f"><a href="#glossary">Jargon list</a></p></details>
 <p class="lead">Tick what Dad wants running. Change watts if you read different numbers off the labels. The numbers here are typical, not his exact units.</p>
 <div class="tw"><table class="ws" id="ws"><thead><tr><th>Run</th><th>Item</th><th>Running W</th><th>Starting W</th></tr></thead><tbody></tbody></table></div>
 <div class="total"><div>Running<b id="tRun">0</b></div><div>Biggest start<b id="tStart">0</b></div><div>Need at least<b id="tNeed">0</b></div></div>
@@ -221,6 +259,7 @@ footer{color:var(--mute);font-size:.82rem;margin-top:26px;text-align:center}
 </section>
 
 <section class="card" id="co"><h2>Carbon monoxide: the part that kills people</h2>
+<details class="cliff"><summary>📝 Cliff notes</summary><p>Generator exhaust carries a gas you can't see or smell, and it kills. Generator outside, far from the house and every window, and CO alarms with batteries on both floors.</p><p class="cliff-f"><a href="#glossary">Jargon list</a></p></details>
 <div class="danger big">Generator outside only, at least 20 feet from the house, exhaust pointed away. Never in the garage, even with the door open.</div>
 <ul>
 <li>Not in the house, basement, crawl space, shed, attached garage, or on the porch.</li>
@@ -234,6 +273,7 @@ footer{color:var(--mute);font-size:.82rem;margin-top:26px;text-align:center}
 </section>
 
 <section class="card" id="permit"><h2>Permit and electrician in St. Mary's County</h2>
+<details class="cliff"><summary>📝 Cliff notes</summary><p>Dad doesn't do this wiring. A licensed electrician gets the county permit, installs it, and a county inspector checks it.</p><p class="cliff-f"><a href="#glossary">Jargon list</a></p></details>
 <p class="lead">An inlet with an interlock, or a transfer switch, is a permit job. SMECO also says the transfer switch must be installed by a licensed electrician and inspected.</p>
 <ol class="steps">
 <li><b>Hire a Maryland state-licensed master electrician.</b> In St. Mary's County the permit is requested with the master's Maryland license number. Ask for the license number and check it.</li>
@@ -246,6 +286,7 @@ footer{color:var(--mute);font-size:.82rem;margin-top:26px;text-align:center}
 </section>
 
 <section class="card" id="first"><h2>First hours of an outage</h2>
+<details class="cliff"><summary>📝 Cliff notes</summary><p>Oxygen to a tank, report the outage, then follow the picture steps. When the power comes back, do the steps backwards.</p><p class="cliff-f"><a href="#glossary">Jargon list</a></p></details>
 <div class="two">
 <div><h3>Report it to SMECO</h3>
 <ul><li>Text <b>OUT</b> to <a href="sms:76326?&amp;body=OUT">76326</a></li>
@@ -270,7 +311,29 @@ footer{color:var(--mute);font-size:.82rem;margin-top:26px;text-align:center}
 </ol>
 </section>
 
+<section class="card" id="glossary"><h2>Jargon list</h2>
+<dl class="gl">
+<dt>Inlet (power inlet box)</dt><dd>A plug socket on the outside wall. The generator cord plugs in here instead of into the house's outlets.</dd>
+<dt>Interlock</dt><dd>A sliding metal plate on the panel. It lets the main breaker or the generator breaker be on, never both at the same time.</dd>
+<dt>Transfer switch</dt><dd>A separate box of switches beside the panel. Each switch moves one circuit from SMECO power to generator power.</dd>
+<dt>Backfeed</dt><dd>Generator power flowing backward out of the house onto the power lines. It can kill a lineman. The interlock or transfer switch stops it.</dd>
+<dt>Main breaker</dt><dd>The big breaker at the top of the panel that connects the whole house to SMECO.</dd>
+<dt>Double-pole breaker (2-pole)</dt><dd>A breaker twice as wide as a normal one, for 240 volts. The generator breaker is one.</dd>
+<dt>Circuit / branch breaker</dt><dd>One breaker for one part of the house, like the furnace or the kitchen.</dd>
+<dt>Running watts / starting watts</dt><dd>What a machine uses while it runs, and the bigger kick it needs for a second or two when a motor starts.</dd>
+<dt>Inverter generator</dt><dd>A generator that makes smooth, clean power, safe for furnace boards and medical machines.</dd>
+<dt>THD</dt><dd>Total harmonic distortion, how rough a generator's power is. Under 5% is clean enough for electronics.</dd>
+<dt>L14-30</dt><dd>A common 30-amp, 4-prong twist-lock generator outlet and plug.</dd>
+<dt>CO</dt><dd>Carbon monoxide, a gas in engine and burner exhaust. No color or smell. It causes headaches, sleepiness and death.</dd>
+<dt>Standing pilot</dt><dd>A small gas flame that burns all the time in the fireplace, so it lights without electricity.</dd>
+<dt>Direct-vent / vent-free</dt><dd>Direct-vent fireplaces pipe their exhaust outside. Vent-free ones let it into the room.</dd>
+<dt>Concentrator</dt><dd>An electric machine that makes oxygen from room air. Tanks hold oxygen already made and need no power.</dd>
+<dt>Permit / inspection</dt><dd>County approval for the wiring job, then a county check that it was done right.</dd>
+</dl>
+</section>
+
 <section class="card" id="checklist"><h2>Dad's power outage checklist</h2>
+<details class="cliff"><summary>📝 Cliff notes</summary><p>Print it, tape it inside the panel door, and fill in the breaker numbers with a pen.</p><p class="cliff-f"><a href="#glossary">Jargon list</a></p></details>
 <p class="sm">Print this and tape it inside the panel door or by the generator. Fill in the blanks with a pen.</p>
 <div class="btns noprint"><button class="btn pri" id="printCk2" type="button">🖨️ Print this page only</button></div>
 <div class="ckgrid">
@@ -371,6 +434,9 @@ function printCk(){document.body.classList.add('pc');setTimeout(function(){windo
 window.addEventListener('afterprint',function(){document.body.classList.remove('pc')});
 document.getElementById('printCk').onclick=printCk;document.getElementById('printCk2').onclick=printCk;
 
+var CK='ybcy-dad-cliff';function setCliff(o){[].forEach.call(document.querySelectorAll('details.cliff'),function(d){d.open=o})}
+if(ls(CK)==='open')setCliff(true);
+document.getElementById('cliffOpen').onclick=function(){setCliff(true);ls(CK,'open')};document.getElementById('cliffClose').onclick=function(){setCliff(false);ls(CK,'closed')};
 syncPh();draw();
 if('serviceWorker' in navigator){try{navigator.serviceWorker.register('/family/sw.js',{scope:'/family/'})}catch(e){}}
 })();
